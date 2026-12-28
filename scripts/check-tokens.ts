@@ -285,12 +285,13 @@ const bpNote = readFileSync(
 );
 assert.equal(bpNote.includes("aria-hidden=\"true\""), true);
 assert.equal(bpNote.includes('bp-note'), true);
+assert.equal(bpNote.includes("split(' · ')"), true);
 
 const selectedWork = readFileSync(
   new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
   'utf8',
 );
-assert.equal(selectedWork.includes('empty col 9'), true);
+assert.equal(selectedWork.includes('empty · 9'), true);
 assert.equal(selectedWork.includes('::first-letter { color:'), true);
 assert.equal(selectedWork.includes('#EDEDED'), true);
 assert.equal(selectedWork.includes("variant === 'index'"), true);
@@ -334,6 +335,8 @@ assert.equal(css.includes('border: 1px solid var(--line)'), true);
 assert.equal(css.includes('.lab-thumb:hover'), true);
 assert.equal(/\.lab-thumb \{[^}]*box-shadow/.test(css), false);
 assert.equal(existsSync(new URL('../public/images/work/kinecta.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/kinecta-patient-mobile.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/kinecta-plan-builder.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/calculizky.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/bitacorizky.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/lab/izkito.png', import.meta.url)), true);

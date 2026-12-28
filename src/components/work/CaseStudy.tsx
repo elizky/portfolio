@@ -48,8 +48,8 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           </p>
         </div>
 
-        <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-          empty col 8
+        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+          empty · 8
         </BlueprintNote>
 
         <dl className="col-span-4 lg:col-span-4">
@@ -122,8 +122,8 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               </BlueprintNote>
               {tWork(section)}
             </h2>
-            <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-              empty col 4
+            <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+              empty · 4
             </BlueprintNote>
             <p className="col-span-4 max-w-[40em] text-[16px] leading-[1.6] text-fg-muted lg:col-span-8">
               <BlueprintNote className="mb-2 hidden lg:block">
@@ -140,18 +140,39 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           label={tWork('screenshot')}
           className="col-span-4 lg:col-span-6"
           ratio="4 / 3"
-          note="col 1–6 · aspect: 4/3 · bg: #232323"
+          note={
+            project.gallery
+              ? 'col 1–6 · 4:3 · patient mobile view'
+              : 'col 1–6 · aspect: 4/3 · bg: #232323'
+          }
           noteClassName="hidden lg:block"
+          src={project.gallery?.patient.src}
+          alt={
+            tCase.has('galleryPatientAlt')
+              ? tCase('galleryPatientAlt')
+              : tWork('screenshot')
+          }
+          fit="contain"
         />
-        <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-          empty col 7
+        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+          empty · 7
         </BlueprintNote>
         <MediaSlot
           label={tWork('screenshot')}
           className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
           ratio="4 / 3"
-          note="col 8–12 · aspect: 4/3 · +80"
+          note={
+            project.gallery
+              ? 'col 8–12 · 4:3 · +80 · plan builder UI'
+              : 'col 8–12 · aspect: 4/3 · +80'
+          }
           noteClassName="hidden lg:block"
+          src={project.gallery?.plan.src}
+          alt={
+            tCase.has('galleryPlanAlt')
+              ? tCase('galleryPlanAlt')
+              : tWork('screenshot')
+          }
         />
       </div>
 

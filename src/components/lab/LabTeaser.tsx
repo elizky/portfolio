@@ -26,8 +26,8 @@ export function LabTeaser() {
           </Link>
         </div>
 
-        <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-          empty col 4
+        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+          empty · 4
         </BlueprintNote>
 
         <div className="col-span-4 lg:col-span-4">
@@ -46,8 +46,8 @@ export function LabTeaser() {
           </p>
         </div>
 
-        <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-          empty col 9
+        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+          empty · 9
         </BlueprintNote>
 
         <div className="col-span-4 flex flex-col gap-10 lg:col-span-3">

@@ -10,6 +10,7 @@ export function MediaSlot({
   noteClassName,
   src,
   alt = '',
+  fit = 'cover',
 }: {
   label: string;
   className?: string;
@@ -18,6 +19,7 @@ export function MediaSlot({
   noteClassName?: string;
   src?: string;
   alt?: string;
+  fit?: 'cover' | 'contain';
 }) {
   return (
     <div className={cn('min-w-0', className)}>
@@ -27,18 +29,29 @@ export function MediaSlot({
         </BlueprintNote>
       ) : null}
       <div
-        className="media-slot"
+        className={cn('media-slot', fit === 'contain' && 'media-slot--matte')}
         style={{ aspectRatio: ratio }}
         aria-hidden={src ? undefined : true}
       >
         {src ? (
-          <Image
-            src={src}
-            alt={alt || label}
-            fill
-            sizes="(min-width: 1024px) 66vw, 100vw"
-            className="object-cover object-top"
-          />
+          <span
+            className={cn(
+              'media-slot-media',
+              fit === 'contain' && 'media-slot-media--padded',
+            )}
+          >
+            <Image
+              src={src}
+              alt={alt || label}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className={
+                fit === 'contain'
+                  ? 'object-contain object-center'
+                  : 'object-cover object-top'
+              }
+            />
+          </span>
         ) : (
           <span className="ed-meta px-4 text-center">{label}</span>
         )}

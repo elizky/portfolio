@@ -228,7 +228,9 @@
       "context": "Una aplicación web clínica en producción para fisioterapeutas y sus pacientes — no es una app de fitness genérica. El fisio gestiona pacientes, planes e historiales; el paciente registra cada ejercicio con datos obligatorios y comentarios.",
       "problem": "El Excel compartido no tenía validaciones. Los datos clínicos (cargas, RPE, RIR, sensaciones) se podían editar por error o perder, y el registro dependía por completo de la disciplina del paciente.",
       "built": "Lado fisio: pacientes, historial clínico, planes y días, biblioteca de ejercicios con YouTube, drag-and-drop, RPE/RIR, superseries, baja lógica de ejercicios e historial comparativo de carga y sensación. Lado paciente: entrenamiento ejercicio a ejercicio con datos obligatorios, motivo de salteo, retomar a mitad de sesión, resumen 1–10 con comentarios, y aviso de fin de plan.",
-      "outcome": "En producción y en evolución. El Excel queda reemplazado por un flujo clínico validado y trazable."
+      "outcome": "En producción y en evolución. El Excel queda reemplazado por un flujo clínico validado y trazable.",
+      "galleryPatientAlt": "Vista mobile del paciente en Kinecta — sesión de entrenamiento en el teléfono",
+      "galleryPlanAlt": "Constructor de planes de Kinecta — encabezado del plan, pestañas de días y bloque Movilidad"
     },
     "calculizky": {
       "role": "Diseño e ingeniería",

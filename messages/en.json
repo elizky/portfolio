@@ -228,7 +228,9 @@
       "context": "A production clinical web app for physiotherapists and their patients — not a generic fitness app. Physios manage patients, training plans and session history; patients log each exercise with required data and notes.",
       "problem": "Shared Excel tracking had no validations. Clinical data (loads, RPE, RIR, feelings) could be edited by accident or lost, and the whole record depended on patient discipline.",
       "built": "Physio side: patients, clinical history, plans and days, a YouTube exercise library, drag-and-drop ordering, RPE/RIR, supersets, soft-delete for exercises, and comparative load and feeling history. Patient side: exercise-by-exercise workouts with required data, a skip reason, resume mid-session, a 1–10 session summary with comments, and an end-of-plan notice.",
-      "outcome": "In production and still evolving. Excel is replaced by a validated, traceable clinical flow."
+      "outcome": "In production and still evolving. Excel is replaced by a validated, traceable clinical flow.",
+      "galleryPatientAlt": "Kinecta patient mobile view — workout session on a phone",
+      "galleryPlanAlt": "Kinecta plan builder — plan header, day tabs, and Movilidad block"
     },
     "calculizky": {
       "role": "Design & engineering",

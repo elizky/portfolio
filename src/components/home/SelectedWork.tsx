@@ -217,8 +217,8 @@ export function SelectedWork({
             src={featured.image?.src}
             alt={t(`${featured.i18nKey}.name`)}
           />
-          <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-            empty col 9
+          <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+            empty · 9
           </BlueprintNote>
           <div className="col-span-4 lg:col-span-3">
             <BlueprintNote className="mb-2 hidden lg:block">
@@ -260,8 +260,8 @@ export function SelectedWork({
               {t('other')}
             </h3>
           </div>
-          <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
-            empty col 4
+          <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
+            empty · 4
           </BlueprintNote>
           <ul className="col-span-4 mt-8 lg:col-span-8 lg:col-start-5 lg:mt-0">
             {otherWork.map((project) => (

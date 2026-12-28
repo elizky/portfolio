@@ -7,9 +7,26 @@ export function BlueprintNote({
   children: string;
   className?: string;
 }) {
+  const parts = children.split(' · ');
+  const lock = className?.includes('whitespace-nowrap');
   return (
     <span className={cn('bp-note', className)} aria-hidden="true">
-      {children}
+      {parts.length === 1 ? (
+        children
+      ) : (
+        <span
+          className={cn(
+            'inline-flex max-w-full gap-x-1.5',
+            lock ? 'flex-nowrap' : 'flex-wrap',
+          )}
+        >
+          {parts.map((part, index) => (
+            <span key={`${index}-${part}`} className="whitespace-nowrap">
+              {index > 0 ? `· ${part}` : part}
+            </span>
+          ))}
+        </span>
+      )}
     </span>
   );
 }

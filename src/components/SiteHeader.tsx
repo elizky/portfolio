@@ -191,7 +191,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   className="col-span-3 flex flex-col gap-5"
                   linkClassName="menu-overlay-link"
                 />
-                <BlueprintNote className="col-span-1 pt-2 whitespace-nowrap">
+                <BlueprintNote className="col-span-4 pt-2">
                   flex-col · gap: 20px
                 </BlueprintNote>
               </div>

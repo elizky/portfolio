@@ -889,6 +889,12 @@ html[data-lab-view='list'] .lab-view-list,
   color: var(--tech);
   pointer-events: none;
   user-select: none;
+  max-width: 100%;
+}
+
+.bp-note-empty {
+  font-size: 9px;
+  letter-spacing: 0.02em;
 }
 
 .media-slot {
@@ -902,6 +908,19 @@ html[data-lab-view='list'] .lab-view-list,
   background: var(--surface);
   color: var(--tech);
   transition: border-color 150ms ease-out;
+}
+
+.media-slot--matte {
+  background: #0b0b0b;
+}
+
+.media-slot-media {
+  position: absolute;
+  inset: 0;
+}
+
+.media-slot-media--padded {
+  inset: 12px;
 }
 
 .meta-row {

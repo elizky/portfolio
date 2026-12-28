@@ -25,6 +25,10 @@ export type WorkProject = {
   liveLabel?: string;
   accent?: string;
   image?: WorkImage;
+  gallery?: {
+    patient: WorkImage;
+    plan: WorkImage;
+  };
 };
 
 export const WORK: WorkProject[] = [
@@ -39,6 +43,18 @@ export const WORK: WorkProject[] = [
       src: '/images/work/kinecta.png',
       width: 1200,
       height: 675,
+    },
+    gallery: {
+      patient: {
+        src: '/images/work/kinecta-patient-mobile.png',
+        width: 780,
+        height: 1688,
+      },
+      plan: {
+        src: '/images/work/kinecta-plan-builder.png',
+        width: 2880,
+        height: 4182,
+      },
     },
   },
   {
