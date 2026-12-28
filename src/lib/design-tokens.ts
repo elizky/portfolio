@@ -138,6 +138,9 @@ export const designTokens = {
     surface: { dark: '#232323', light: '#F2F2F2' },
     annotationColor: '#525252',
   },
+  brand: {
+    izkito: '#00D4FF',
+  },
   colors: {
     dark: {
       bg: '#1C1C1C',

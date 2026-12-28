@@ -80,6 +80,29 @@ export const LAB_TEASER_IDS: readonly LabItemId[] = [
   'designSystem',
 ];
 
+export const LAB_GALLERY = {
+  izkito: {
+    className: 'col-span-4 md:col-start-1 md:col-span-6',
+    note: 'col 1–6',
+  },
+  vlogs: {
+    className: 'col-span-4 md:col-start-8 md:col-span-5 lg:mt-[72px]',
+    note: 'empty col 7 · col 8–12 · +72',
+  },
+  music: {
+    className: 'col-span-4 md:col-start-1 md:col-span-4',
+    note: 'col 1–4',
+  },
+  drawings: {
+    className: 'col-span-4 md:col-start-6 md:col-span-5 lg:mt-[56px]',
+    note: 'empty col 5 · col 6–10 · +56',
+  },
+  designSystem: {
+    className: 'col-span-4 md:col-start-2 md:col-span-7 lg:mt-[40px]',
+    note: 'col 2–8',
+  },
+} as const;
+
 export function isLabView(value: string | null | undefined): value is LabView {
   return value === 'gallery' || value === 'list';
 }

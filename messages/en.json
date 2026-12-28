@@ -187,6 +187,7 @@
     "viewLabel": "View",
     "viewGallery": "Gallery",
     "viewList": "List",
+    "viewHint": "onClick → change view",
     "filtersLabel": "Filter",
     "empty": "Nothing matches this filter.",
     "filters": {

@@ -13,6 +13,7 @@
   --color-grid-edge: var(--grid-edge);
   --color-tech: var(--tech);
   --color-ruler: var(--ruler);
+  --color-brand-izkito: var(--brand-izkito);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -53,6 +54,7 @@
   --grid-edge: rgba(255, 255, 255, 0.055);
   --tech: #525252;
   --ruler: #4a4a4a;
+  --brand-izkito: #00d4ff;
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
@@ -461,15 +463,32 @@ html[data-lab-view='list'] .lab-view-list,
 }
 
 .lab-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--grid-gutter);
+  row-gap: 40px;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
   .lab-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 64px;
   }
+}
+
+.lab-view-hint {
+  color: var(--tech);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+}
+
+.ds-meta {
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
 }
 
 .lab-list {

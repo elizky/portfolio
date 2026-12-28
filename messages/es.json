@@ -187,6 +187,7 @@
     "viewLabel": "Vista",
     "viewGallery": "Galería",
     "viewList": "Lista",
+    "viewHint": "onClick → change view",
     "filtersLabel": "Filtro",
     "empty": "Nada coincide con este filtro.",
     "filters": {

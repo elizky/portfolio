@@ -22,7 +22,11 @@ const COLOR_KEYS = [
 ] as const;
 
 function Spec({ children }: { children: React.ReactNode }) {
-  return <p className="ds-spec">{children}</p>;
+  return (
+    <p className="ds-spec" aria-hidden="true">
+      {children}
+    </p>
+  );
 }
 
 function typeSpec(role: {
@@ -63,9 +67,7 @@ function GridDiagram({
           />
         ))}
       </div>
-      <figcaption className="mt-3">
-        <Spec>{caption}</Spec>
-      </figcaption>
+      <figcaption className="ds-meta mt-3">{caption}</figcaption>
     </figure>
   );
 }
@@ -85,8 +87,8 @@ function Swatch({
       />
       <figcaption className="mt-2 flex flex-col gap-0.5">
         <span className="text-[14px] font-medium text-fg">{name}</span>
-        <span className="ds-spec">--{name}</span>
-        <span className="ds-spec">{hex}</span>
+        <span className="ds-meta">--{name}</span>
+        <span className="ds-meta">{hex}</span>
       </figcaption>
     </figure>
   );
@@ -102,7 +104,9 @@ function Annotated({
   return (
     <figure className="ds-annotated">
       <div>{children}</div>
-      <figcaption className="ds-spec mt-2">{spec}</figcaption>
+      <figcaption className="ds-spec mt-2" aria-hidden="true">
+        {spec}
+      </figcaption>
     </figure>
   );
 }
@@ -122,7 +126,7 @@ export async function DesignSystem() {
       </p>
 
       <header className="mt-8 max-w-[36em]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-tech">
+        <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-fg-muted">
           {tLab('title')}
         </p>
         <h1 className="mt-3 text-[32px] font-medium leading-[1.25] tracking-[-0.02em] text-fg md:text-[40px] md:leading-[1.2]">
@@ -248,7 +252,7 @@ export async function DesignSystem() {
           <StateStrip />
           <FilterTabsDemo />
           <div>
-            <p className="ds-spec mb-3">{t('menuPattern')}</p>
+            <p className="ds-meta mb-3">{t('menuPattern')}</p>
             <MobileMenuDemo />
           </div>
         </div>

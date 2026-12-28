@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import {
   LAB_FILTERS,
+  LAB_GALLERY,
   LAB_ITEMS,
   readLabView,
   subscribeLabView,
@@ -14,6 +15,7 @@ import {
   type LabItem,
   type LabView,
 } from '@/lib/lab';
+import { BrandName } from '@/components/lab/BrandName';
 import { LabThumb } from '@/components/lab/LabThumb';
 import { LabItemLinks } from '@/components/lab/LabItemLinks';
 
@@ -26,12 +28,12 @@ function LabCard({ item }: { item: LabItem }) {
       <LabThumb label={t(`${item.id}.name`)} />
       <div className="mt-3 flex min-w-0 flex-col gap-1">
         <h2 className="text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
-          {t(`${item.id}.name`)}
+          <BrandName id={item.id} name={t(`${item.id}.name`)} />
         </h2>
         <p className="text-[14px] font-normal leading-[1.35] text-fg-muted">
           {t(`${item.id}.description`)}
         </p>
-        <p className="font-mono text-[11px] tracking-[0.04em] text-tech">
+        <p className="font-mono text-[11px] tracking-[0.04em] text-fg-muted">
           {t(`${item.id}.detail`)}
         </p>
         <LabItemLinks item={item} />
@@ -53,15 +55,19 @@ function LabCard({ item }: { item: LabItem }) {
 function LabRow({ item }: { item: LabItem }) {
   const t = useTranslations('lab');
   const type = t(`type.${item.type}`);
+  const description =
+    item.id === 'izkito'
+      ? `${t('izkito.description')} ${t('izkito.detail')}`
+      : t(`${item.id}.description`);
   const inner = (
     <>
       <LabThumb label={t(`${item.id}.name`)} className="lab-thumb--row" />
       <div className="min-w-0">
         <h2 className="text-[16px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
-          {t(`${item.id}.name`)}
+          <BrandName id={item.id} name={t(`${item.id}.name`)} />
         </h2>
         <p className="mt-1 text-[14px] leading-[1.35] text-fg-muted">
-          {t(`${item.id}.description`)}
+          {description}
         </p>
         <p className="mt-2 font-mono text-[11px] tracking-[0.04em] text-fg-muted md:hidden">
           {type} · {item.year}
@@ -142,39 +148,7 @@ export function LabExplorer() {
         </p>
       </header>
 
-      <div className="mt-10 flex flex-col gap-6 md:mt-14 md:flex-row md:items-center md:justify-between">
-        <div
-          className="flex items-center gap-2 text-[15px] font-medium leading-none"
-          role="group"
-          aria-label={t('viewLabel')}
-        >
-          <button
-            type="button"
-            className={cn(
-              'pressable',
-              view === 'gallery' ? 'text-fg' : 'text-fg-muted',
-            )}
-            aria-pressed={view === 'gallery'}
-            onClick={() => onView('gallery')}
-          >
-            {t('viewGallery')}
-          </button>
-          <span className="text-fg-muted" aria-hidden="true">
-            /
-          </span>
-          <button
-            type="button"
-            className={cn(
-              'pressable',
-              view === 'list' ? 'text-fg' : 'text-fg-muted',
-            )}
-            aria-pressed={view === 'list'}
-            onClick={() => onView('list')}
-          >
-            {t('viewList')}
-          </button>
-        </div>
-
+      <div className="mt-10 flex flex-col gap-6 md:mt-14 md:flex-row md:items-start md:justify-between">
         <div
           className="flex flex-wrap gap-x-5 gap-y-2"
           role="tablist"
@@ -193,6 +167,43 @@ export function LabExplorer() {
             </button>
           ))}
         </div>
+
+        <div className="flex flex-col gap-2 md:items-end">
+          <div
+            className="flex items-center gap-2 text-[15px] font-medium leading-none"
+            role="group"
+            aria-label={t('viewLabel')}
+          >
+            <button
+              type="button"
+              className={cn(
+                'pressable',
+                view === 'gallery' ? 'text-fg' : 'text-fg-muted',
+              )}
+              aria-pressed={view === 'gallery'}
+              onClick={() => onView('gallery')}
+            >
+              {t('viewGallery')}
+            </button>
+            <span className="text-fg-muted" aria-hidden="true">
+              /
+            </span>
+            <button
+              type="button"
+              className={cn(
+                'pressable',
+                view === 'list' ? 'text-fg' : 'text-fg-muted',
+              )}
+              aria-pressed={view === 'list'}
+              onClick={() => onView('list')}
+            >
+              {t('viewList')}
+            </button>
+          </div>
+          <p className="lab-view-hint" aria-hidden="true">
+            {t('viewHint')}
+          </p>
+        </div>
       </div>
 
       <div
@@ -205,9 +216,17 @@ export function LabExplorer() {
         ) : (
           <div className={cn('lab-views', view === 'list' && 'is-list')}>
             <div className="lab-view lab-view-gallery">
-              <div className="lab-gallery">
+              <div className="site-grid lab-gallery">
                 {items.map((item) => (
-                  <LabCard key={item.id} item={item} />
+                  <div
+                    key={item.id}
+                    className={cn('min-w-0', LAB_GALLERY[item.id].className)}
+                  >
+                    <p className="lab-view-hint mb-2 hidden md:block" aria-hidden="true">
+                      {LAB_GALLERY[item.id].note}
+                    </p>
+                    <LabCard item={item} />
+                  </div>
                 ))}
               </div>
             </div>

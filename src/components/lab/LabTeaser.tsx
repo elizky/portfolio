@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { LAB_ITEMS, LAB_TEASER_IDS } from '@/lib/lab';
+import { BrandName } from '@/components/lab/BrandName';
 import { LabThumb } from '@/components/lab/LabThumb';
 
 export function LabTeaser() {
@@ -20,9 +21,9 @@ export function LabTeaser() {
           <li key={item.id} className="min-w-0">
             <LabThumb label={t(`${item.id}.name`)} />
             <p className="mt-3 text-[15px] font-medium leading-[1.27] text-fg">
-              {t(`${item.id}.name`)}
+              <BrandName id={item.id} name={t(`${item.id}.name`)} />
             </p>
-            <p className="mt-1 font-mono text-[11px] tracking-[0.04em] text-tech">
+            <p className="mt-1 font-mono text-[11px] tracking-[0.04em] text-fg-muted">
               {t(`${item.id}.detail`)}
             </p>
           </li>

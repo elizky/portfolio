@@ -38,7 +38,7 @@ export function FilterTabsDemo() {
 
   return (
     <div>
-      <p className="ds-spec mb-3">{tDs('filterDemoLabel')}</p>
+      <p className="ds-meta mb-3">{tDs('filterDemoLabel')}</p>
       <div
         className="flex flex-wrap gap-x-5 gap-y-2"
         role="tablist"
@@ -88,7 +88,7 @@ export function MobileMenuDemo() {
           <span className="nav-link">{tNav('contact')}</span>
         </div>
       ) : null}
-      <p className="border-t border-line px-4 py-3 ds-spec">
+      <p className="ds-meta border-t border-line px-4 py-3">
         {t('menuPatternBody')}
       </p>
     </div>
@@ -131,7 +131,7 @@ export function StateStrip() {
     <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
       {states.map((state) => (
         <li key={state.id} className="min-w-0">
-          <p className="ds-spec mb-2">{state.label}</p>
+          <p className="ds-meta mb-2">{state.label}</p>
           <button
             type="button"
             tabIndex={-1}
