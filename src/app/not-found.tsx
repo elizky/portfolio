@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 
-const error = () => {
+export default function NotFound() {
   const t = useTranslations("notFound");
 
   return (
@@ -34,6 +34,4 @@ const error = () => {
       <Footer />
     </Card>
   );
-};
-
-export default error;
+}

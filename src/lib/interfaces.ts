@@ -6,34 +6,14 @@ export interface SideProjects {
   link: string;
   techStack: string[];
 }
+
 export interface ProjectDetailPageProps {
   project: SideProjects;
   relatedProjects: SideProjects[];
 }
 
-export interface Post {
-  article: any;
-  title: string;
-  createdBy: string;
-  date: string;
-}
 export interface AboutMessage {
-  AboutMe: Record<string, Post>;
-}
-
-export interface BlogMessages {
-  BlogList: {
-    posts: Record<string, Post>;
-  };
-}
-
-export interface BlogListProps {
-  title: string;
-  aboutProjects: string;
-}
-
-export interface ProjectMessages {
-  BlogList: {
-    posts: Record<string, Post>;
+  AboutMe: {
+    bio: Record<string, string>;
   };
 }

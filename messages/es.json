@@ -8,7 +8,6 @@
     "resumeBadge": "OBTENER MI CV",
     "heading": "Soy Izky 👋🏾",
     "description": "Front End Dev de Córdoba, ARG.\nActualmente trabajando en Globant.",
-    "hireMeButton": "Contrátame",
     "copyEmailButton": "Copiar Email",
     "copiedEmailButton": "Copiado "
   },
@@ -84,73 +83,10 @@
         "otherProjects": "Otros Proyectos",
         "goTo": "Ir al sitio"
       }
-    },
-    "planizky": {
-      "name": "Planizky - WIP 🚧",
-      "description": "Rastreador de gimnasio",
-      "article": {
-        "longDescription": "Welcome to Calculizky! Calculizky is a financial management application designed to provide insightful tools that help you better understand and manage your personal finances. With the perfect blend of simplicity and advanced features, it's your comprehensive solution for financial well-being.",
-        "problemSubtitle": "The problem to solve",
-        "solutionSubtitle": "Our solution",
-        "stackSubtitle": "Tech Stack",
-        "problemContent": "The idea behind Calculizky stems from the challenges many individuals face when tracking their financial activities. With diverse income sources, varied expenses, and complex financial goals, a unified platform was needed that would provide clear insights and facilitate informed decision-making.",
-        "solutionContent": "Bitacorizky provides a user-friendly interface for daily journaling, coupled with robust security measures to ensure user privacy. The application allows users to create entries, attach photos, and even record their location for each entry. We implemented end-to-end encryption to protect user data, ensuring that only the user can access their journal entries. The application also offers features like language switching and cloud backup for added convenience and peace of mind.",
-        "stackContent": "Calculizky leverages cutting-edge technologies to deliver a seamless user experience. The frontend is developed using React for its flexibility and efficiency, and Recharts is employed to visualize financial data intuitively. On the backend, Node.js with Express powers the server, and Prisma is used as the database toolkit for efficient data management. Authentication is securely handled with NextAuth.js to ensure user privacy and data protection.",
-        "featuresSubtitle": "Explore the powerful features Calculizky puts at your fingertips:",
-        "featuresContent": {
-          "1": "Effortlessly record and categorize your expenses and income, providing a comprehensive view of your financial transactions.",
-          "2": "Dynamic charts and tables offer visualizations of your spending patterns, helping you identify trends and make informed financial decisions.",
-          "3": "Customizable budgeting tools allow you to set financial goals and track your progress over time.",
-          "4": "Secure authentication and data encryption to ensure the confidentiality and privacy of your financial information."
-        },
-        "otherProjects": "Otros Proyectos",
-        "goTo": "Ir al sitio"
-      }
-    },
-
-    "adp_atp": {
-      "name": "ADP ATP",
-      "description": "Una plataforma para gestionar un ranking de tenis entre amigos",
-      "article": {
-        "longDescription": "ADP ATP es una plataforma diseñada para gestionar de manera sencilla y eficiente un ranking de tenis entre amigos. Permite registrar partidos, actualizar posiciones y visualizar estadísticas detalladas en tiempo real. Además, integra inteligencia artificial para generar automáticamente noticias sobre cada partido registrado.",
-        "problemSubtitle": "El problema a resolver",
-        "problemContent": "Llevar el control de un ranking de tenis de forma manual puede ser complicado y poco preciso. Sin una plataforma automatizada, es difícil registrar los resultados, actualizar correctamente el ranking y llevar un historial detallado de cada jugador. Además, compartir actualizaciones de los partidos con los participantes requiere esfuerzo adicional.",
-        "solutionSubtitle": "La solución",
-        "solutionContent": "ADP ATP automatiza la gestión del ranking, permitiendo que los jugadores registren partidos y vean actualizaciones en tiempo real. Se aplican reglas específicas de desafíos para garantizar un sistema justo y transparente. Además, la plataforma genera automáticamente noticias con inteligencia artificial, proporcionando resúmenes atractivos de cada encuentro.",
-        "stackSubtitle": "Stack Tecnológico",
-        "stackContent": "El frontend está desarrollado con Next.js 15, utilizando Server Actions para una experiencia fluida. Tailwind CSS se emplea para un diseño moderno y responsive. Prisma gestiona la base de datos en Neon, mientras que la autenticación está implementada con Auth.js y Google OAuth. La generación de noticias se realiza con inteligencia artificial integrada con Vercel AI y Gemini.",
-        "featuresSubtitle": "Características principales de ADP ATP",
-        "featuresContent": {
-          "1": "Registro automatizado de partidos",
-          "2": "Actualización dinámica del ranking",
-          "3": "Historial y estadísticas detalladas por jugador",
-          "4": "Reglas de desafío integradas para un ranking justo",
-          "5": "Generación automática de noticias con IA"
-        },
-        "otherProjects": "Otros Proyectos",
-
-        "goTo": "Sitio en Vivo"
-      }
-    },
-    "underConstruction": "Este proyecto esta en construcción"
+    }
   },
   "TechStack": {
     "title": "Stack Tecnológico"
-  },
-  "MediumPosts": {
-    "title": "Publicaciones en Medium",
-    "post1": {
-      "title": "Cálculos y carnes: Cómo creé Dividizky en un fin de semana"
-    },
-    "post2": {
-      "title": "¡Descubre las nuevas funciones en Calculizky!"
-    },
-    "post3": {
-      "title": "De la idea al despliegue en un fin de semana: Cómo creé Calculizky"
-    },
-    "post4": {
-      "title": "Bitacorizky: Un proyecto personal"
-    }
   },
   "LetsTalk": {
     "title": "¡Hablemos!",
@@ -167,50 +103,6 @@
       "1": "Amo lo que hago: crear soluciones digitales que puedan simplificar la vida de los demás. Siempre estoy buscando maneras de mejorar, aprender nuevas tecnologías y aplicar lo que ya sé en proyectos que me apasionan, como Bitacorizky, una app que mezcla seguridad digital con la magia de los diarios tradicionales, o Calculizky, que ayuda a las personas a manejar sus finanzas personales sin dolores de cabeza.",
       "2": "Cuando no estoy programando, seguro me encuentres con una guitarra en la mano componiendo alguna nueva canción, o en la cancha de tenis o fútbol, intentando no perder ritmo. Soy hincha fiel de Boca Juniors, y no hay nada como ver un partido con amigos.",
       "3": "Ah, y si hay algo que me define, es la curiosidad. Siempre estoy explorando, sea en código o en la vida."
-    }
-  },
-  "Blog": {
-    "title": "Blog",
-    "subtitle": "Un poco de todo: tecnología, música, y pensamientos."
-  },
-  "BlogList": {
-    "posts": {
-      "me": {
-        "title": "¿Quién diablos es Izky? Descúbrelo Aquí",
-        "createdBy": "Alguien",
-        "date": "Publicado el 10 de Octubre de 2023",
-        "article": {
-          "1": {
-            "text": "No hay límites para las posibilidades en internet, ¿verdad? Eso se planteó alguna vez un joven estudiante de programación con un talento oculto para el código cuando comenzó a crear sus primeros proyectos web. Hoy, es un desarrollador senior que destaca por su creatividad diferencial y pensamiento lateral",
-            "subtitle": "Estamos hablando de Izky. Bueno, tal vez no lo conozcas. Déjame contarte quién diablos es este muchacho y cómo llegó a convertirse en ello."
-          },
-          "2": {
-            "title": "Baby dev steps",
-            "text1": "Primero comencemos con una breve historia de cómo Izky ha comenzado en el mundo del desarrollo. Su primer trabajo fue en MobyDigital, empresa argentina donde perfeccionó el arte de hacer aplicaciones web con Angular.",
-            "text2": "Luego, su breve pero intenso paso por Flexxus como desarrollador full-stack le permitió dominar las API REST con Node.js y mantener aplicaciones web sin perder la cabeza.",
-            "text3": "Luego de un tiempo y mucha práctica en desarrollo, en enero de 2021 logra consolidar sus skills programadoras obteniendo su trabajo en Globant como Web UI. Jugando en las grandes ligas, Izky pudo poner en práctica su dominio de tecnologías como Angular, React y Next.js, convirtiéndose en una pieza clave del equipo agile.",
-            "text4": "Ha creado librerías en Storybook, ha desarrollado micro frontends… Nuestro amigo se ha probado a sí mismo en numerosas tecnologías y herramientas. Además, ha liderado equipos, probando que no solo sabe escribir código, sino también guiar a otros en la jungla tecnológica."
-          },
-          "3": {
-            "title": "Cómo entrenar a tu desarrollador",
-            "text1": "Todo personaje cinematográfico debe enfrentar una exigente etapa de entrenamiento para poder consolidarse en su campo de juego. Para nuestro personaje, esto fue clave. Por eso, se aprovechó de su mente creativa y comenzó a buscar problemas reales a los que generarle una solución web.",
-            "text2": "Así nacieron Bitacorizky y Calculizky, dos aplicaciones que no solo resuelven necesidades cotidianas, sino que también aportan un toque de innovación.",
-            "text3": "Bitacorizky es un diario digital seguro y privado, ideal para aquellos que quieren expresar sus pensamientos sin temor a ser descubiertos. Este proyecto nació de la necesidad de nuestro desarrollador de tener un lugar seguro y rápido para escribir sus pensamientos más fugaces y sus reflexiones más profundas.",
-            "text4": "Calculizky, por otro lado, es una aplicación de gestión financiera diseñada para que hasta el más despistado pueda entender y manejar sus finanzas personales. Esta herramienta es esencial para quienes buscan un poco de luz en el oscuro mundo de las finanzas."
-          },
-          "4": {
-            "title": "Más Allá del Código",
-            "text1": "Cuando no está creando su próximo gran proyecto tecnológico, Izky disfruta de jugar al fútbol y tenis, deportes que practica con la misma pasión que pone en sus proyectos. Además, compone música y toca diversos instrumentos, como parte de su antigua profesión como Productor Musical. Su objetivo de vida es demostrar que la creatividad y la técnica pueden coexistir de manera armoniosa, siendo verdaderamente multifacético."
-          },
-          "5": {
-            "title": "Contacto",
-            "text1": "Si te has quedado con ganas de saber más sobre Izky, ya sea en el mundo del desarrollo o en sus exploraciones tecnológicas, no dudes en ponerte en contacto. Un gran desarrollador siempre está abierto a nuevas oportunidades y colaboraciones, y nuestro protagonista no es la excepción."
-          }
-        }
-      }
-    },
-    "error": {
-      "text": "🚨 Este post no existe 🚨"
     }
   },
   "error": {

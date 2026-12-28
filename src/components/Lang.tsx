@@ -1,38 +1,31 @@
 'use client';
+
+import { startTransition } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Locale } from '@/lib/config';
 import { setUserLocale } from '@/lib/service';
 
-const Lang = ({ lang }: { lang: string }) => {
-  function onChange(value: string) {
-    const locale = value as Locale;
-    setUserLocale(locale);
+const Lang = ({ lang }: { lang: Locale }) => {
+  function onChange(value: Locale) {
+    startTransition(() => {
+      setUserLocale(value);
+    });
   }
 
-  return lang === 'en' ? (
+  const nextLocale: Locale = lang === 'en' ? 'es' : 'en';
+
+  return (
     <Button
-      variant='ghost'
-      aria-label='toogle language'
+      variant="ghost"
+      aria-label="toggle language"
       className={cn(
         buttonVariants({ variant: 'ghost', size: 'icon' }),
         'size-12 rounded-full',
       )}
-      onClick={() => onChange('es')}
+      onClick={() => onChange(nextLocale)}
     >
-      EN
-    </Button>
-  ) : (
-    <Button
-      variant='ghost'
-      aria-label='toogle language'
-      className={cn(
-        buttonVariants({ variant: 'ghost', size: 'icon' }),
-        'size-12 rounded-full',
-      )}
-      onClick={() => onChange('en')}
-    >
-      ES
+      {lang === 'en' ? 'EN' : 'ES'}
     </Button>
   );
 };

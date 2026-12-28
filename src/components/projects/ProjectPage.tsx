@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ProjectDetailPageProps, ProjectMessages } from "@/lib/interfaces";
+import { ProjectDetailPageProps } from "@/lib/interfaces";
 import { useMessages, useTranslations } from "next-intl";
 
 export function ProjectDetailPage({
@@ -13,19 +13,11 @@ export function ProjectDetailPage({
 }: ProjectDetailPageProps) {
   const { slug, title } = project;
   const t = useTranslations(`Projects.${slug}.article`);
-  const t2 = useTranslations(`Projects`);
 
-  const messages = useMessages() as any;
-  const featuresContent = messages?.Projects?.[slug].article
-    .featuresContent as ProjectMessages;
-
-  if (slug === "planizky") {
-    return (
-      <h3 className="text-2xl font-semibold py-32 text-center">
-        {t2("underConstruction")}
-      </h3>
-    );
-  }
+  const messages = useMessages() as {
+    Projects?: Record<string, { article?: { featuresContent?: Record<string, string> } }>;
+  };
+  const featuresContent = messages?.Projects?.[slug]?.article?.featuresContent ?? {};
 
   return (
     <div>
@@ -50,8 +42,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 
@@ -68,8 +59,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 
@@ -90,8 +80,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 
@@ -113,8 +102,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 

@@ -7,13 +7,7 @@ export const sideProjects: SideProjects[] = [
     link: 'https://bitacorizky.com',
     slug: 'bitacorizky',
     techStack: ['Next.js', 'React', 'Tailwind CSS', 'Firebase', 'TypeScript'],
-    images: [
-      '/bitacorizky.png',
-      '/placeholder.svg?height=300&width=400',
-      '/placeholder.svg?height=300&width=400',
-      '/placeholder.svg?height=300&width=400',
-      '/placeholder.svg?height=300&width=400',
-    ],
+    images: ['/bitacorizky.png'],
   },
   {
     image: '/calculizkyIcon.png',
@@ -40,45 +34,6 @@ export const sideProjects: SideProjects[] = [
     slug: 'dividizky',
     images: ['/dividizky.png'],
     techStack: ['Next.js', 'shadcn-ui', 'next-intl', 'TypeScript', 'Vercel'],
-  },
-  {
-    image: '/adpatpico.png',
-    title: 'ADP_ATP',
-    link: 'https://adpatp.vercel.app/',
-    slug: 'adp_atp',
-    images: ['/adpatp.png'],
-    techStack: [
-      'Next.js',
-      'shadcn-ui',
-      'PostgreSQL',
-      'TypeScript',
-      'Prisma',
-      'NextAuth.js',
-      'Recharts',
-      'Neon.tech',
-      'Vercel',
-      'AI',
-      'Gemini',
-      'Open AI',
-      'Leonardo AI'
-    ],
-  },
-  {
-    image: '/planizkyIcon.png',
-    title: 'Planizky',
-    link: '#',
-    slug: 'planizky',
-    images: ['/planizky.png'],
-    techStack: ['Next.js', 'React', 'Tailwind CSS', 'Firebase', 'TypeScript'],
-  },
-];
-
-export const blogPosts = [
-  {
-    slug: 'me',
-  },
-  {
-    slug: 'another-post',
   },
 ];
 
