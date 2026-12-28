@@ -76,11 +76,13 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           label={tWork('screenshot')}
           className="col-span-4 md:col-span-6"
           note="col 1–6"
+          noteClassName="hidden lg:block"
         />
         <MediaSlot
           label={tWork('screenshot')}
           className="col-span-4 md:col-span-5 md:col-start-8 md:mt-[88px]"
           note="+88px · col 8–12"
+          noteClassName="hidden lg:block"
         />
       </div>
 
@@ -101,7 +103,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         <Link href={`/work/${next.slug}`} className="ed-cta">
           {tWork('next')} → {t(`${next.i18nKey}.name`)}
         </Link>
-        <BlueprintNote className="mt-2 block md:text-right">
+        <BlueprintNote className="mt-2 block lg:hidden">
+          safe-margin 20
+        </BlueprintNote>
+        <BlueprintNote className="mt-2 hidden lg:block lg:text-right">
           safe-margin 180
         </BlueprintNote>
       </p>

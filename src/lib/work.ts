@@ -33,7 +33,7 @@ export const WORK: WorkProject[] = [
     slug: 'calculizky',
     i18nKey: 'calculizky',
     tier: 'secondary',
-    accent: '#7C3AED',
+    accent: '#A78BFA',
     stack:
       'Next.js · React · TypeScript · Tailwind CSS · Prisma · PostgreSQL (Neon) · NextAuth',
     liveUrl: 'https://www.calculizky.com',
@@ -68,7 +68,7 @@ export const WORK: WorkProject[] = [
     slug: 'fulbito',
     i18nKey: 'fulbito',
     tier: 'other',
-    accent: '#3D7A47',
+    accent: '#56A964',
     stack: 'Next.js · React · TypeScript · Tailwind CSS',
   },
 ];

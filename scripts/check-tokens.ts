@@ -29,10 +29,10 @@ assert.equal(designTokens.typography.hero.mobile.fontSize, '44px');
 assert.equal(designTokens.backgrounds.annotationColor, '#525252');
 assert.equal(designTokens.backgrounds.readableMeta, '#9B9B9B');
 assert.equal(designTokens.brand.kinecta, '#70CBFF');
-assert.equal(designTokens.brand.calculizky, '#7C3AED');
+assert.equal(designTokens.brand.calculizky, '#A78BFA');
 assert.equal(designTokens.brand.bitacorizky, '#F97316');
 assert.equal(designTokens.brand.izkito, '#00D4FF');
-assert.equal(designTokens.brand.fulbito, '#3D7A47');
+assert.equal(designTokens.brand.fulbito, '#56A964');
 assert.equal(designTokens.brand.dividizky, '#22C55E');
 assert.equal(CV_PDF_HREF, '/NicolasGonzalez-en.pdf');
 assert.deepEqual(

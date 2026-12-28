@@ -53,7 +53,7 @@ function TitleLink({
 
 const SECONDARY_LAYOUT: Record<
   string,
-  { className: string; ratio: string; note: string }
+  { className: string; ratio: string; note: string; noteClassName?: string }
 > = {
   calculizky: {
     className: 'col-span-4 md:col-span-5',
@@ -64,6 +64,7 @@ const SECONDARY_LAYOUT: Record<
     className: 'col-span-4 md:col-span-6 md:col-start-7 md:mt-24',
     ratio: '16 / 10',
     note: '16:10 · +96px',
+    noteClassName: 'hidden lg:block',
   },
 };
 
@@ -86,7 +87,12 @@ export function SelectedWork({
       <Heading className="text-[28px] font-medium tracking-[-0.02em] md:text-[32px]">
         {t('title')}
       </Heading>
-      <BlueprintNote className="mt-2 block">gap 24 · bg #1C1C1C</BlueprintNote>
+      <BlueprintNote className="mt-2 block lg:hidden">
+        gap 14 · bg #1C1C1C
+      </BlueprintNote>
+      <BlueprintNote className="mt-2 hidden lg:block">
+        gap 24 · bg #1C1C1C
+      </BlueprintNote>
 
       {featured ? (
         <article className="site-grid mt-10 items-start gap-y-6 md:mt-14">
@@ -130,6 +136,7 @@ export function SelectedWork({
                 label={shot}
                 ratio={layout.ratio}
                 note={layout.note}
+                noteClassName={layout.noteClassName}
               />
               <h3 className="mt-5 text-[22px] font-medium leading-[1.25] tracking-[-0.02em]">
                 <TitleLink

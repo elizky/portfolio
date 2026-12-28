@@ -156,7 +156,7 @@
     "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "downloadCv": "Download CV",
     "nowLabel": "Now",
-    "nowRole": "Currently working at Harley-Davidson",
+    "nowRole": "Currently working at <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
     "signature": "Signature"
   },

@@ -11,7 +11,10 @@ export function Hero() {
     <section className="section-pad">
       <div className="site-grid items-start gap-y-10">
         <div className="col-span-4 md:col-span-7">
-          <BlueprintNote className="mb-3 block">
+          <BlueprintNote className="mb-3 block lg:hidden">
+            font-size 44px / font-weight 500
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden lg:block">
             font-size 68px / font-weight 500
           </BlueprintNote>
           <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
@@ -62,7 +65,13 @@ export function Hero() {
         <div className="col-span-4 flex flex-col gap-8 md:col-span-5 md:items-end md:pt-2">
           <div className="w-full max-w-[16rem] md:text-right">
             <p className="ed-meta">{t('nowLabel')}</p>
-            <p className="mt-2 text-[16px] leading-[1.6]">{t('nowRole')}</p>
+            <p className="mt-2 text-[16px] leading-[1.6]">
+              {t.rich('nowRole', {
+                company: (chunks) => (
+                  <span className="whitespace-nowrap">{chunks}</span>
+                ),
+              })}
+            </p>
             <p className="text-[16px] leading-[1.6] text-fg-muted">
               {t('nowPlace')}
             </p>

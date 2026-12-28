@@ -141,7 +141,11 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               <div className="mt-auto flex flex-col gap-4 pt-16">
                 <LocaleSwitch locale={locale} />
                 <p className="font-mono text-[11px] font-normal leading-[1.18] tracking-[0.04em] text-[#8A8A8A]">
-                  {tHero('nowRole')}
+                  {tHero.rich('nowRole', {
+                    company: (chunks) => (
+                      <span className="whitespace-nowrap">{chunks}</span>
+                    ),
+                  })}
                 </p>
               </div>
             </div>

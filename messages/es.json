@@ -156,7 +156,7 @@
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "downloadCv": "Descargar CV",
     "nowLabel": "Ahora",
-    "nowRole": "Actualmente trabajo en Harley-Davidson",
+    "nowRole": "Actualmente trabajo en <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
     "signature": "Firma"
   },

@@ -5,11 +5,13 @@ export function MediaSlot({
   className,
   ratio = '16 / 10',
   note,
+  noteClassName,
 }: {
   label: string;
   className?: string;
   ratio?: string;
   note?: string;
+  noteClassName?: string;
 }) {
   return (
     <div
@@ -19,7 +21,9 @@ export function MediaSlot({
     >
       <span className="ed-meta px-4 text-center">{label}</span>
       {note ? (
-        <span className="bp-note absolute bottom-2 left-2">{note}</span>
+        <span className={cn('bp-note absolute bottom-2 left-2', noteClassName)}>
+          {note}
+        </span>
       ) : null}
     </div>
   );
