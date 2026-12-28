@@ -181,10 +181,37 @@
     }
   },
   "lab": {
+    "title": "Lab",
     "lead": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "goToLab": "Ir al Lab",
+    "viewLabel": "Vista",
+    "viewGallery": "Galería",
+    "viewList": "Lista",
+    "filtersLabel": "Filtro",
+    "empty": "Nada coincide con este filtro.",
+    "filters": {
+      "all": "Todos",
+      "izkito": "Izkito",
+      "vlogs": "Vlogs",
+      "music": "Música",
+      "drawings": "Dibujos",
+      "designSystem": "Design System"
+    },
+    "type": {
+      "hardware": "Hardware",
+      "video": "Video",
+      "music": "Música",
+      "drawing": "Dibujo",
+      "system": "Sistema"
+    },
+    "links": {
+      "youtube": "YouTube",
+      "spotify": "Spotify"
+    },
     "izkito": {
       "name": "Izkito",
-      "detail": "Waveshare ESP32-S3 touch LCD"
+      "detail": "Waveshare ESP32-S3 touch LCD",
+      "description": "Compañero de escritorio conectado por USB-C que muestra los estados visuales del Fantasmita."
     },
     "vlogs": {
       "name": "Vlogs",
@@ -192,18 +219,53 @@
       "description": "Documentando días comunes"
     },
     "music": {
-      "name": "Music",
+      "name": "Música",
       "detail": "Iski",
-      "description": "Spotify & YouTube"
+      "description": "Spotify y YouTube"
     },
     "drawings": {
-      "name": "Drawings & doodles",
-      "detail": "Fantasmita en Sketchbook"
+      "name": "Dibujos y garabatos",
+      "detail": "Fantasmita en Sketchbook",
+      "description": "Dibujos y garabatos originales (Fantasmita en Sketchbook)."
     },
     "designSystem": {
       "name": "Design System",
+      "detail": "Blueprint Editorial",
+      "description": "El sistema Blueprint Editorial detrás de izky.dev (Schibsted Grotesk + JetBrains Mono, grilla de 12 columnas, dark #1C1C1C).",
       "href": "/lab/design-system"
     }
+  },
+  "designSystem": {
+    "title": "Design System",
+    "lead": "Blueprint Editorial, el sistema vivo que mueve izky.dev.",
+    "back": "Volver al Lab",
+    "sectionType": "Tipografía",
+    "sectionGrid": "Grilla y márgenes de seguridad",
+    "sectionColor": "Tokens de color",
+    "sectionAnnotated": "Elementos anotados",
+    "sectionInteractive": "Componentes interactivos",
+    "sansName": "Schibsted Grotesk",
+    "monoName": "JetBrains Mono",
+    "weightRegular": "Regular",
+    "weightMedium": "Medium",
+    "weightSemibold": "Semibold",
+    "gridDesktop": "Desktop · 12 columnas",
+    "gridMobile": "Mobile · 4 columnas",
+    "colorDark": "Dark",
+    "colorLight": "Light",
+    "copyEmail": "Copiar mail",
+    "copied": "Copiado",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "menuPattern": "Menú mobile",
+    "menuPatternBody": "Control de 40px. Abre un panel apilado. Escape y ensanchar más de 768px lo cierran en el header real.",
+    "statesRest": "Reposo",
+    "statesHover": "Hover",
+    "statesActive": "Active",
+    "statesFocus": "Focus-visible",
+    "filterDemoLabel": "Filtros",
+    "linkDemo": "Link de texto",
+    "buttonDemo": "Botón"
   },
   "contact": {
     "lead": "Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.",

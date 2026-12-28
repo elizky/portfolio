@@ -1,0 +1,226 @@
+'use client';
+
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { cn } from '@/lib/utils';
+import {
+  LAB_FILTERS,
+  LAB_ITEMS,
+  readLabView,
+  subscribeLabView,
+  writeLabView,
+  type LabFilter,
+  type LabItem,
+  type LabView,
+} from '@/lib/lab';
+import { LabThumb } from '@/components/lab/LabThumb';
+import { LabItemLinks } from '@/components/lab/LabItemLinks';
+
+const FILTER_FADE_MS = 180;
+
+function LabCard({ item }: { item: LabItem }) {
+  const t = useTranslations('lab');
+  const body = (
+    <>
+      <LabThumb label={t(`${item.id}.name`)} />
+      <div className="mt-3 flex min-w-0 flex-col gap-1">
+        <h2 className="text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
+          {t(`${item.id}.name`)}
+        </h2>
+        <p className="text-[14px] font-normal leading-[1.35] text-fg-muted">
+          {t(`${item.id}.description`)}
+        </p>
+        <p className="font-mono text-[11px] tracking-[0.04em] text-tech">
+          {t(`${item.id}.detail`)}
+        </p>
+        <LabItemLinks item={item} />
+      </div>
+    </>
+  );
+
+  if (item.href) {
+    return (
+      <Link href={item.href} className="lab-card pressable block min-w-0">
+        {body}
+      </Link>
+    );
+  }
+
+  return <article className="lab-card min-w-0">{body}</article>;
+}
+
+function LabRow({ item }: { item: LabItem }) {
+  const t = useTranslations('lab');
+  const type = t(`type.${item.type}`);
+  const inner = (
+    <>
+      <LabThumb label={t(`${item.id}.name`)} className="lab-thumb--row" />
+      <div className="min-w-0">
+        <h2 className="text-[16px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
+          {t(`${item.id}.name`)}
+        </h2>
+        <p className="mt-1 text-[14px] leading-[1.35] text-fg-muted">
+          {t(`${item.id}.description`)}
+        </p>
+        <p className="mt-2 font-mono text-[11px] tracking-[0.04em] text-fg-muted md:hidden">
+          {type} · {item.year}
+        </p>
+        <LabItemLinks item={item} />
+      </div>
+      <p className="hidden font-mono text-[11px] tracking-[0.04em] text-fg-muted md:block">
+        {type}
+      </p>
+      <p className="hidden font-mono text-[11px] tracking-[0.04em] text-fg-muted tabular-nums md:block">
+        {item.year}
+      </p>
+    </>
+  );
+
+  const className =
+    'lab-row grid grid-cols-[72px_minmax(0,1fr)] items-start gap-x-4 gap-y-2 border-b border-line py-5 md:grid-cols-[88px_minmax(0,1fr)_120px_48px] md:items-center';
+
+  if (item.href) {
+    return (
+      <Link href={item.href} className={cn(className, 'pressable')}>
+        {inner}
+      </Link>
+    );
+  }
+
+  return <article className={className}>{inner}</article>;
+}
+
+export function LabExplorer() {
+  const t = useTranslations('lab');
+  const view = useSyncExternalStore(
+    subscribeLabView,
+    readLabView,
+    () => 'gallery' as const,
+  );
+  const [filter, setFilter] = useState<LabFilter>('all');
+  const [fading, setFading] = useState(false);
+  const fadeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.labView = readLabView();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (fadeRef.current !== null) window.clearTimeout(fadeRef.current);
+    };
+  }, []);
+
+  const items = LAB_ITEMS.filter(
+    (item) => filter === 'all' || item.filter === filter,
+  );
+
+  function onView(next: LabView) {
+    writeLabView(next);
+  }
+
+  function onFilter(next: LabFilter) {
+    if (next === filter) return;
+    setFading(true);
+    if (fadeRef.current !== null) window.clearTimeout(fadeRef.current);
+    fadeRef.current = window.setTimeout(() => {
+      setFilter(next);
+      setFading(false);
+      fadeRef.current = null;
+    }, FILTER_FADE_MS);
+  }
+
+  return (
+    <div className="lab-page">
+      <header className="max-w-[36em]">
+        <h1 className="text-[32px] font-medium leading-[1.25] tracking-[-0.02em] text-fg md:text-[40px] md:leading-[1.2]">
+          {t('title')}
+        </h1>
+        <p className="mt-5 text-[20px] font-normal leading-[1.45] text-fg">
+          {t('lead')}
+        </p>
+      </header>
+
+      <div className="mt-10 flex flex-col gap-6 md:mt-14 md:flex-row md:items-center md:justify-between">
+        <div
+          className="flex items-center gap-2 text-[15px] font-medium leading-none"
+          role="group"
+          aria-label={t('viewLabel')}
+        >
+          <button
+            type="button"
+            className={cn(
+              'pressable',
+              view === 'gallery' ? 'text-fg' : 'text-fg-muted',
+            )}
+            aria-pressed={view === 'gallery'}
+            onClick={() => onView('gallery')}
+          >
+            {t('viewGallery')}
+          </button>
+          <span className="text-fg-muted" aria-hidden="true">
+            /
+          </span>
+          <button
+            type="button"
+            className={cn(
+              'pressable',
+              view === 'list' ? 'text-fg' : 'text-fg-muted',
+            )}
+            aria-pressed={view === 'list'}
+            onClick={() => onView('list')}
+          >
+            {t('viewList')}
+          </button>
+        </div>
+
+        <div
+          className="flex flex-wrap gap-x-5 gap-y-2"
+          role="tablist"
+          aria-label={t('filtersLabel')}
+        >
+          {LAB_FILTERS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              className="lab-filter pressable"
+              aria-selected={filter === key}
+              onClick={() => onFilter(key)}
+            >
+              {t(`filters.${key}`)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        className={cn('lab-filter-fade mt-10 md:mt-12', fading && 'is-fading')}
+      >
+        {items.length === 0 ? (
+          <p className="border-t border-line py-16 text-[16px] leading-[1.6] text-fg-muted">
+            {t('empty')}
+          </p>
+        ) : (
+          <div className={cn('lab-views', view === 'list' && 'is-list')}>
+            <div className="lab-view lab-view-gallery">
+              <div className="lab-gallery">
+                {items.map((item) => (
+                  <LabCard key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+            <div className="lab-view lab-view-list">
+              <div className="lab-list">
+                {items.map((item) => (
+                  <LabRow key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

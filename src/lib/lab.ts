@@ -1,0 +1,116 @@
+export const LAB_VIEW_KEY = 'izky-lab-view';
+
+export const LAB_FILTERS = [
+  'all',
+  'izkito',
+  'vlogs',
+  'music',
+  'drawings',
+  'designSystem',
+] as const;
+
+export type LabFilter = (typeof LAB_FILTERS)[number];
+export type LabView = 'gallery' | 'list';
+
+export type LabItemId =
+  | 'izkito'
+  | 'vlogs'
+  | 'music'
+  | 'drawings'
+  | 'designSystem';
+
+export type LabType = 'hardware' | 'video' | 'music' | 'drawing' | 'system';
+
+export type LabLinkId = 'youtube' | 'spotify';
+
+export type LabItem = {
+  id: LabItemId;
+  filter: Exclude<LabFilter, 'all'>;
+  type: LabType;
+  year: number;
+  href?: string;
+  links: ReadonlyArray<{ id: LabLinkId; href: string | null }>;
+};
+
+export const LAB_ITEMS: readonly LabItem[] = [
+  {
+    id: 'izkito',
+    filter: 'izkito',
+    type: 'hardware',
+    year: 2026,
+    links: [],
+  },
+  {
+    id: 'vlogs',
+    filter: 'vlogs',
+    type: 'video',
+    year: 2026,
+    links: [{ id: 'youtube', href: null }],
+  },
+  {
+    id: 'music',
+    filter: 'music',
+    type: 'music',
+    year: 2026,
+    links: [
+      { id: 'spotify', href: null },
+      { id: 'youtube', href: null },
+    ],
+  },
+  {
+    id: 'drawings',
+    filter: 'drawings',
+    type: 'drawing',
+    year: 2026,
+    links: [],
+  },
+  {
+    id: 'designSystem',
+    filter: 'designSystem',
+    type: 'system',
+    year: 2026,
+    href: '/lab/design-system',
+    links: [],
+  },
+];
+
+export const LAB_TEASER_IDS: readonly LabItemId[] = [
+  'izkito',
+  'vlogs',
+  'designSystem',
+];
+
+export function isLabView(value: string | null | undefined): value is LabView {
+  return value === 'gallery' || value === 'list';
+}
+
+export function readLabView(): LabView {
+  if (typeof window === 'undefined') return 'gallery';
+  try {
+    const value = window.localStorage.getItem(LAB_VIEW_KEY);
+    return isLabView(value) ? value : 'gallery';
+  } catch {
+    return 'gallery';
+  }
+}
+
+const LAB_VIEW_EVENT = 'izky-lab-view';
+
+export function writeLabView(view: LabView) {
+  try {
+    window.localStorage.setItem(LAB_VIEW_KEY, view);
+  } catch {
+    // ponytail: private-mode / blocked storage; view still applies for this session
+  }
+  document.documentElement.dataset.labView = view;
+  window.dispatchEvent(new Event(LAB_VIEW_EVENT));
+}
+
+export function subscribeLabView(onStoreChange: () => void) {
+  window.addEventListener(LAB_VIEW_EVENT, onStoreChange);
+  window.addEventListener('storage', onStoreChange);
+  return () => {
+    window.removeEventListener(LAB_VIEW_EVENT, onStoreChange);
+    window.removeEventListener('storage', onStoreChange);
+  };
+}

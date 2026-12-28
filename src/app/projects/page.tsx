@@ -15,7 +15,7 @@ export default function Projects() {
   const t = useTranslations('Projects');
 
   return (
-    <Card className="space-y-8 pb-6">
+    <Card className="mx-auto max-w-xl space-y-8 pb-6">
       <PersonalInfo />
       <ProjectsListPage title={t('title')} aboutProjects={t('aboutProjects')} />
       <section>

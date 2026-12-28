@@ -181,10 +181,37 @@
     }
   },
   "lab": {
+    "title": "Lab",
     "lead": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
+    "goToLab": "Go to the Lab",
+    "viewLabel": "View",
+    "viewGallery": "Gallery",
+    "viewList": "List",
+    "filtersLabel": "Filter",
+    "empty": "Nothing matches this filter.",
+    "filters": {
+      "all": "All",
+      "izkito": "Izkito",
+      "vlogs": "Vlogs",
+      "music": "Music",
+      "drawings": "Drawings",
+      "designSystem": "Design System"
+    },
+    "type": {
+      "hardware": "Hardware",
+      "video": "Video",
+      "music": "Music",
+      "drawing": "Drawing",
+      "system": "System"
+    },
+    "links": {
+      "youtube": "YouTube",
+      "spotify": "Spotify"
+    },
     "izkito": {
       "name": "Izkito",
-      "detail": "Waveshare ESP32-S3 touch LCD"
+      "detail": "Waveshare ESP32-S3 touch LCD",
+      "description": "Desk companion connected via USB-C displaying the Fantasmita's visual states."
     },
     "vlogs": {
       "name": "Vlogs",
@@ -194,16 +221,51 @@
     "music": {
       "name": "Music",
       "detail": "Iski",
-      "description": "Spotify & YouTube"
+      "description": "Spotify and YouTube"
     },
     "drawings": {
       "name": "Drawings & doodles",
-      "detail": "Fantasmita en Sketchbook"
+      "detail": "Fantasmita in Sketchbook",
+      "description": "Original drawings and doodles (Fantasmita in Sketchbook)."
     },
     "designSystem": {
       "name": "Design System",
+      "detail": "Blueprint Editorial",
+      "description": "The Blueprint Editorial system behind izky.dev (Schibsted Grotesk + JetBrains Mono, 12-col grid, dark #1C1C1C).",
       "href": "/lab/design-system"
     }
+  },
+  "designSystem": {
+    "title": "Design System",
+    "lead": "Blueprint Editorial, the live system driving izky.dev.",
+    "back": "Back to the Lab",
+    "sectionType": "Typography",
+    "sectionGrid": "Grid & Safe Margins",
+    "sectionColor": "Color Tokens",
+    "sectionAnnotated": "Annotated Elements",
+    "sectionInteractive": "Interactive Components",
+    "sansName": "Schibsted Grotesk",
+    "monoName": "JetBrains Mono",
+    "weightRegular": "Regular",
+    "weightMedium": "Medium",
+    "weightSemibold": "Semibold",
+    "gridDesktop": "Desktop · 12 columns",
+    "gridMobile": "Mobile · 4 columns",
+    "colorDark": "Dark",
+    "colorLight": "Light",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "menu": "Menu",
+    "close": "Close",
+    "menuPattern": "Mobile menu",
+    "menuPatternBody": "40px control. Opens a stacked panel. Escape and widening past 768px close it on the live header.",
+    "statesRest": "Rest",
+    "statesHover": "Hover",
+    "statesActive": "Active",
+    "statesFocus": "Focus-visible",
+    "filterDemoLabel": "Filter tabs",
+    "linkDemo": "Text link",
+    "buttonDemo": "Button"
   },
   "contact": {
     "lead": "Book a call or email me. I'm also on LinkedIn and GitHub.",

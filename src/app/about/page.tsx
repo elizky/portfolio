@@ -27,7 +27,7 @@ export default function AboutPage() {
   };
 
   return (
-    <Card className="space-y-8 pb-6">
+    <Card className="mx-auto max-w-xl space-y-8 pb-6">
       <PersonalInfo />
       <section className="px-6">
         <p>{aboutMe.about}</p>
