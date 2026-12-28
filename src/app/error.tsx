@@ -5,7 +5,6 @@ import { Card } from "@/components/ui/card";
 import PersonalInfo from "@/components/PersonalInfo";
 import { LetsTalk } from "@/components/LetsTalk";
 import FollowMe2 from "@/components/FollowMe2";
-import Footer from "@/components/Footer";
 
 export default function Error({ error }: { error: Error }) {
   useEffect(() => {}, [error]);
@@ -25,7 +24,6 @@ export default function Error({ error }: { error: Error }) {
       <section className="px-4">
         <FollowMe2 />
       </section>
-      <Footer />
     </Card>
   );
 }

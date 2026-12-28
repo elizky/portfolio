@@ -1,5 +1,4 @@
 import FollowMe2 from "@/components/FollowMe2";
-import Footer from "@/components/Footer";
 import { LetsTalk } from "@/components/LetsTalk";
 import PersonalInfo from "@/components/PersonalInfo";
 import { Button } from "@/components/ui/button";
@@ -31,7 +30,6 @@ export default function NotFound() {
       <section className="px-4">
         <FollowMe2 />
       </section>
-      <Footer />
     </Card>
   );
 }

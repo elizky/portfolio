@@ -115,6 +115,100 @@
   },
   "footer": {
     "createdBy": "Creado por ",
-    "name": "Izky"
+    "name": "Izky",
+    "copyright": "© 2026 Nicolás González"
+  },
+  "nav": {
+    "label": "Principal",
+    "work": "Trabajo",
+    "lab": "Lab",
+    "cv": "CV (PDF)",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "themeLight": "Cambiar a tema claro",
+    "themeDark": "Cambiar a tema oscuro"
+  },
+  "hero": {
+    "name": "Nicolás González",
+    "alias": "Izky",
+    "lead": "Frontend engineer. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
+    "bookCall": "Agendar una llamada",
+    "copyEmail": "Copiar mail",
+    "copied": "Copiado",
+    "downloadCv": "Descargar CV",
+    "nowLabel": "Now",
+    "nowRole": "Actualmente trabajo en Harley-Davidson",
+    "nowPlace": "Córdoba, Argentina",
+    "signature": "Firma"
+  },
+  "selectedWork": {
+    "title": "Selected work",
+    "kinecta": {
+      "name": "Kinecta",
+      "tagline": "Entrenamiento adaptativo para kinesiología",
+      "description": "Aplicación web clínica en producción para que fisioterapeutas gestionen pacientes, planes de entrenamiento e historiales de sesiones, mientras los pacientes registran sus ejercicios con datos obligatorios y comentarios. Reemplaza el seguimiento en Excel con validaciones y controles para mejorar la adherencia y evitar la pérdida de información.",
+      "href": "/work/kinecta",
+      "stack": "Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth"
+    },
+    "calculizky": {
+      "name": "Calculizky",
+      "tagline": "App de finanzas personales",
+      "description": "Registrá ingresos y gastos en segundos con categorías, cuotas de tarjeta (Tarjetizky), ARS/USD/cripto, gráficos interactivos y exportación a CSV/XLSM.",
+      "url": "https://www.calculizky.com"
+    },
+    "bitacorizky": {
+      "name": "Bitacorizky",
+      "tagline": "Diario digital",
+      "description": "Un diario digital privado para escribir entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
+      "url": "https://www.bitacorizky.com",
+      "stack": "Next.js · TypeScript · Tailwind CSS · Auth.js · Prisma · PostgreSQL (Neon)"
+    },
+    "dividizky": {
+      "name": "Dividizky",
+      "description": "Divide gastos compartidos entre amigos y calcula quién le paga a quién, listo para compartir por WhatsApp.",
+      "url": "https://dividizky.izky.dev"
+    },
+    "fondoAgencia": {
+      "name": "Fondo Agencia",
+      "description": "Agencia que tenemos con un amigo, enfocada en desarrollo de marcas y landings.",
+      "badge": "Agencia"
+    },
+    "fulbito": {
+      "name": "Fulbito",
+      "description": "Fútbol 7 entre amigos: equipos parejos, fechas y goles.",
+      "badge": "Grupo privado"
+    }
+  },
+  "lab": {
+    "lead": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "izkito": {
+      "name": "Izkito",
+      "detail": "Waveshare ESP32-S3 touch LCD"
+    },
+    "vlogs": {
+      "name": "Vlogs",
+      "detail": "@soyelizky",
+      "description": "Documentando días comunes"
+    },
+    "music": {
+      "name": "Music",
+      "detail": "Iski",
+      "description": "Spotify & YouTube"
+    },
+    "drawings": {
+      "name": "Drawings & doodles",
+      "detail": "Fantasmita en Sketchbook"
+    },
+    "designSystem": {
+      "name": "Design System",
+      "href": "/lab/design-system"
+    }
+  },
+  "contact": {
+    "lead": "Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.",
+    "email": "nigd22@gmail.com",
+    "cal15": "soyelizky/15min",
+    "cal30": "soyelizky/30min"
   }
 }
