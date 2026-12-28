@@ -5,7 +5,6 @@ import PersonalInfo from '@/components/PersonalInfo';
 import ProjectCard from '@/components/ProjectCard';
 import { LetsTalk } from '@/components/LetsTalk';
 import FollowMe2 from '@/components/FollowMe2';
-import Footer from '@/components/Footer';
 import { useMessages, useTranslations } from 'next-intl';
 import { AboutMessage } from '@/lib/interfaces';
 import { Metadata } from 'next';
@@ -65,7 +64,6 @@ export default function AboutPage() {
       <section className="px-4">
         <FollowMe2 />
       </section>
-      <Footer />
     </Card>
   );
 }

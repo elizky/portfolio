@@ -1,5 +1,4 @@
 import FollowMe2 from '@/components/FollowMe2';
-import Footer from '@/components/Footer';
 import PersonalInfo from '@/components/PersonalInfo';
 import { LetsTalk } from '@/components/LetsTalk';
 import { ProjectsListPage } from '@/components/projects/ProjectsList';
@@ -25,7 +24,6 @@ export default function Projects() {
       <section className="px-4">
         <FollowMe2 />
       </section>
-      <Footer />
     </Card>
   );
 }

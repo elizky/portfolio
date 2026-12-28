@@ -3,7 +3,6 @@ import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { TechStack } from "./TechStack";
-import Footer from "../Footer";
 import PersonalInfo from "../PersonalInfo";
 import { LetsTalk } from "../LetsTalk";
 import FollowMe from "../FollowMe";
@@ -51,7 +50,6 @@ export default function MinimalWay() {
       <TechStack />
       <LetsTalk />
       <FollowMe />
-      <Footer />
     </Card>
   );
 }

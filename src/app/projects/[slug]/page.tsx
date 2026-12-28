@@ -5,7 +5,6 @@ import { sideProjects } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { LetsTalk } from '@/components/LetsTalk';
 import FollowMe2 from '@/components/FollowMe2';
-import Footer from '@/components/Footer';
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -55,7 +54,6 @@ export default async function Project({ params }: ProjectPageProps) {
         <section className="px-4">
           <FollowMe2 />
         </section>
-        <Footer />
       </div>
     </Card>
   );

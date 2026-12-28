@@ -115,6 +115,100 @@
   },
   "footer": {
     "createdBy": "Created by ",
-    "name": "Izky"
+    "name": "Izky",
+    "copyright": "© 2026 Nicolás González"
+  },
+  "nav": {
+    "label": "Primary",
+    "work": "Work",
+    "lab": "Lab",
+    "cv": "CV (PDF)",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme"
+  },
+  "hero": {
+    "name": "Nicolás González",
+    "alias": "Izky",
+    "lead": "Frontend engineer. I design and build web apps, small experiments with hardware, video and drawing.",
+    "bookCall": "Book a call",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "downloadCv": "Download CV",
+    "nowLabel": "Now",
+    "nowRole": "Currently working at Harley-Davidson",
+    "nowPlace": "Córdoba, Argentina",
+    "signature": "Signature"
+  },
+  "selectedWork": {
+    "title": "Selected work",
+    "kinecta": {
+      "name": "Kinecta",
+      "tagline": "Adaptive training for physiotherapy",
+      "description": "Production clinical web app for physiotherapists to manage patients, training plans and session history, while patients log exercises with required data and notes. Replaces shared Excel sheets with validations and controls to improve adherence and prevent data loss.",
+      "href": "/work/kinecta",
+      "stack": "Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth"
+    },
+    "calculizky": {
+      "name": "Calculizky",
+      "tagline": "Personal finance app",
+      "description": "Track income and expenses in seconds with categories, credit card installments (Tarjetizky), ARS/USD/crypto, interactive charts, and CSV/XLSM export.",
+      "url": "https://www.calculizky.com"
+    },
+    "bitacorizky": {
+      "name": "Bitacorizky",
+      "tagline": "Digital journal",
+      "description": "A private digital journal to write daily entries with photos and location tagging, plus stats on streaks, places and writing habits.",
+      "url": "https://www.bitacorizky.com",
+      "stack": "Next.js · TypeScript · Tailwind CSS · Auth.js · Prisma · PostgreSQL (Neon)"
+    },
+    "dividizky": {
+      "name": "Dividizky",
+      "description": "Splits shared expenses among friends and calculates who pays whom, ready to share via WhatsApp.",
+      "url": "https://dividizky.izky.dev"
+    },
+    "fondoAgencia": {
+      "name": "Fondo Agencia",
+      "description": "Brand development and landing page agency I co-run with a friend.",
+      "badge": "Agency"
+    },
+    "fulbito": {
+      "name": "Fulbito",
+      "description": "Football 7 with friends: balanced teams, matchdays and goals.",
+      "badge": "Private group"
+    }
+  },
+  "lab": {
+    "lead": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
+    "izkito": {
+      "name": "Izkito",
+      "detail": "Waveshare ESP32-S3 touch LCD"
+    },
+    "vlogs": {
+      "name": "Vlogs",
+      "detail": "@soyelizky",
+      "description": "Documentando días comunes"
+    },
+    "music": {
+      "name": "Music",
+      "detail": "Iski",
+      "description": "Spotify & YouTube"
+    },
+    "drawings": {
+      "name": "Drawings & doodles",
+      "detail": "Fantasmita en Sketchbook"
+    },
+    "designSystem": {
+      "name": "Design System",
+      "href": "/lab/design-system"
+    }
+  },
+  "contact": {
+    "lead": "Book a call or email me. I'm also on LinkedIn and GitHub.",
+    "email": "nigd22@gmail.com",
+    "cal15": "soyelizky/15min",
+    "cal30": "soyelizky/30min"
   }
 }

@@ -1,26 +1,27 @@
 import type { Metadata } from 'next';
-import { Lora, Noto_Sans } from 'next/font/google';
+import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/lib/theme-provider';
-import { SiteControls } from '@/components/SiteControls';
+import { SiteHeader } from '@/components/SiteHeader';
+import Footer from '@/components/Footer';
+import { GridGuides } from '@/components/GridGuides';
+import { Locale } from '@/lib/config';
 
-const noto = Noto_Sans({
-  weight: ['400', '700'],
+const sans = Schibsted_Grotesk({
+  weight: ['400', '500', '600'],
   subsets: ['latin'],
-  variable: '--font-noto',
+  variable: '--font-sans',
 });
 
-const lora = Lora({
-  weight: ['400', '500', '700'],
-  style: ['normal', 'italic'],
+const mono = JetBrains_Mono({
+  weight: ['400', '500'],
   subsets: ['latin'],
-  variable: '--font-lora',
+  variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
@@ -72,12 +73,13 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
   },
 };
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
+  const locale = (await getLocale()) as Locale;
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -88,24 +90,28 @@ export default async function RootLayout({
       ></script>
       <body
         className={cn(
-          'min-h-screen bg-primary-foreground font-sans antialiased',
-          lora.variable,
-          noto.variable
+          'min-h-screen bg-bg font-sans text-fg antialiased',
+          sans.variable,
+          mono.variable,
         )}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <NextIntlClientProvider>
-            <main className="min-h-screen">
-              <div className="max-w-lg sm:max-w-xl mx-auto p-4 space-y-6">
-                <SiteControls />
-                {children}
-              </div>
-            </main>
+            <GridGuides />
+            <div className="relative z-10 flex min-h-screen flex-col">
+              <SiteHeader locale={locale} />
+              <main className="flex-1">
+                <div className="site-container py-8">
+                  <div className="mx-auto max-w-xl">{children}</div>
+                </div>
+              </main>
+              <Footer />
+            </div>
           </NextIntlClientProvider>
         </ThemeProvider>
         <SpeedInsights />
