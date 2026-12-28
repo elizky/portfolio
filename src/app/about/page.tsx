@@ -27,7 +27,8 @@ export default function AboutPage() {
   };
 
   return (
-    <Card className="mx-auto max-w-xl space-y-8 pb-6">
+    <div className="mx-auto max-w-xl py-8">
+    <Card className="space-y-8 pb-6">
       <PersonalInfo />
       <section className="px-6">
         <p>{aboutMe.about}</p>
@@ -65,5 +66,6 @@ export default function AboutPage() {
         <FollowMe2 />
       </section>
     </Card>
+    </div>
   );
 }

@@ -8,12 +8,22 @@ const nextConfig = {
     return [
       {
         source: '/projects/adp_atp',
-        destination: '/projects',
+        destination: '/work',
         statusCode: 308,
       },
       {
         source: '/projects/planizky',
-        destination: '/projects',
+        destination: '/work',
+        statusCode: 308,
+      },
+      {
+        source: '/projects/:slug',
+        destination: '/work/:slug',
+        statusCode: 308,
+      },
+      {
+        source: '/projects',
+        destination: '/work',
         statusCode: 308,
       },
     ];
