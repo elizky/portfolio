@@ -1,14 +1,17 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import { Locale, defaultLocale } from './config';
+import { Locale, defaultLocale, locales } from './config';
 
-// In this example the locale is read from a cookie. You could alternatively
-// also read it from a database, backend service, or any other source.
 const COOKIE_NAME = 'NEXT_LOCALE';
 
-export async function getUserLocale() {
-  return cookies().get(COOKIE_NAME)?.value || defaultLocale;
+function isLocale(value: string | undefined): value is Locale {
+  return value !== undefined && (locales as readonly string[]).includes(value);
+}
+
+export async function getUserLocale(): Promise<Locale> {
+  const value = cookies().get(COOKIE_NAME)?.value;
+  return isLocale(value) ? value : defaultLocale;
 }
 
 export async function setUserLocale(locale: Locale) {

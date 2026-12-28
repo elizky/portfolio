@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { MediumPosts } from "../MediumPosts";
 import { TechStack } from "./TechStack";
 import Footer from "../Footer";
 import PersonalInfo from "../PersonalInfo";
@@ -50,7 +49,6 @@ export default function MinimalWay() {
       <PersonalInfo />
       <ProjectsCard />
       <TechStack />
-      <MediumPosts />
       <LetsTalk />
       <FollowMe />
       <Footer />

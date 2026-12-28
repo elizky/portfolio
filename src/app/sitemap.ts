@@ -1,56 +1,36 @@
 import { MetadataRoute } from 'next';
+import { sideProjects } from '@/lib/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
+  const origin = 'https://www.izky.dev';
+
+  const projectUrls = sideProjects.map((project) => ({
+    url: `${origin}/projects/${project.slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
 
   return [
     {
-      url: 'https://izky.dev',
+      url: origin,
       lastModified: currentDate,
       changeFrequency: 'yearly',
       priority: 1,
     },
     {
-      url: 'https://izky.dev/blog',
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://izky.dev/projects',
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://izky.dev/blog/me',
+      url: `${origin}/about`,
       lastModified: currentDate,
       changeFrequency: 'yearly',
-      priority: 0.7,
+      priority: 0.8,
     },
     {
-      url: 'https://izky.dev/projects/calculizky',
+      url: `${origin}/projects`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.8,
     },
-    {
-      url: 'https://izky.dev/projects/dividizky',
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://izky.dev/projects/bitacorizky',
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://izky.dev/projects/planizky',
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    ...projectUrls,
   ];
 }

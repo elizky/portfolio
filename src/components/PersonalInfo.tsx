@@ -1,8 +1,5 @@
 import Image from "next/image";
-import { Copy } from "lucide-react";
-import { RainbowButton } from "./magicui/rainbow-button";
 import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
 import { CardContent } from "./ui/card";
 import { useTranslations } from "next-intl";
 import CopyEmailBtn from "./CopyEmailBtn";
@@ -32,7 +29,6 @@ export default function PersonalInfo() {
           <h1 className="text-3xl font-bold mb-1">{t("heading")}</h1>
           <p className="text-muted-foreground mb-4">{t("description")}</p>
           <div className="flex space-x-2">
-            {/* <RainbowButton>{t("hireMeButton")}</RainbowButton> */}
             <CopyEmailBtn copy={t("copyEmailButton")} copied={t("copiedEmailButton")} />
           </div>
         </div>

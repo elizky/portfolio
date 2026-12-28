@@ -8,7 +8,7 @@ import { getLocale, getMessages } from 'next-intl/server';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/lib/theme-provider';
-import { DockFooter } from '@/components/Dock';
+import { SiteControls } from '@/components/SiteControls';
 
 const noto = Noto_Sans({
   weight: ['400', '700'],
@@ -82,7 +82,7 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <script
         defer
         src="https://cloud.umami.is/script.js"
@@ -101,13 +101,13 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NextIntlClientProvider messages={messages}>
+          <NextIntlClientProvider locale={locale} messages={messages}>
             <main className="min-h-screen">
-              <div className="max-w-lg sm:max-w-xl mx-auto p-4 pb-20 space-y-6">
+              <div className="max-w-lg sm:max-w-xl mx-auto p-4 space-y-6">
+                <SiteControls />
                 {children}
               </div>
             </main>
-            <DockFooter />
           </NextIntlClientProvider>
         </ThemeProvider>
         <SpeedInsights />
