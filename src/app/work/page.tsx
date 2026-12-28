@@ -1,10 +1,19 @@
 import type { Metadata } from 'next';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { SelectedWork } from '@/components/home/SelectedWork';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Work',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return pageMetadata({
+    title: t('workIndexTitle'),
+    description: t('workIndexDescription'),
+    path: '/work',
+    locale,
+  });
+}
 
-export default function WorkIndex() {
-  return <SelectedWork heading="h1" />;
+export default function WorkPage() {
+  return <SelectedWork variant="index" heading="h1" />;
 }

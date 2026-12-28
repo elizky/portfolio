@@ -1,117 +1,28 @@
 {
-  "theme": {
-    "light": "light",
-    "dark": "dark",
-    "system": "system"
-  },
-  "personalInfo": {
-    "resumeBadge": "OBTENER MI CV",
-    "heading": "Soy Izky 👋🏾",
-    "description": "Front End Dev de Córdoba, ARG.\nActualmente trabajando en Globant.",
-    "copyEmailButton": "Copiar Email",
-    "copiedEmailButton": "Copiado "
-  },
-  "Projects": {
-    "title": "Proyectos",
-    "viewAll": "Ver todos",
-    "aboutProjects": "Como desarrollador, he aprendido que las mejores ideas surgen de lo que realmente necesito. Si algo me ha hecho la vida más fácil, seguro que también puede ayudar a otros. Por eso, he puesto mi pasión por la tecnología en proyectos personales que resuelven problemas cotidianos y aportan soluciones creativas.",
-    "takeALook": "Echa un vistazo a mis proyectos",
-    "bitacorizky": {
-      "name": "Bitacorizky",
-      "description": "Un diario digital seguro",
-      "article": {
-        "longDescription": "Bitacorizky es una plataforma de journaling digital que combina la autenticidad del journaling tradicional con la comodidad de la tecnología moderna. Aquí puedes expresar tus pensamientos y recuerdos de manera segura y privada.",
-        "problemSubtitle": "El Problema a Resolver",
-        "problemContent": "En la era digital, muchas personas tienen dificultades para encontrar un espacio seguro y privado para expresar sus pensamientos. Los diarios tradicionales pueden perderse o dañarse, mientras que las soluciones digitales a menudo no ofrecen la privacidad y seguridad necesarias. Bitacorizky nace para llenar este vacío, proporcionando un diario digital que respeta la privacidad del usuario.",
-        "solutionSubtitle": "La Solución",
-        "solutionContent": "Bitacorizky ofrece una interfaz amigable para el journaling diario, junto con medidas de seguridad robustas. Puedes crear entradas, adjuntar fotos y registrar tu ubicación. Implementamos cifrado de extremo a extremo para proteger tus datos, asegurando que solo tú puedas acceder a tus entradas. Además, la aplicación incluye funciones como cambio de idioma y respaldo en la nube para mayor conveniencia.",
-        "stackSubtitle": "Tecnologías Utilizadas",
-        "stackContent": "El frontend está desarrollado con Next.js 14, aprovechando el renderizado del lado del servidor para un rendimiento óptimo. Usamos Tailwind CSS para un diseño elegante y minimalista. En el backend, utilizamos Firebase para la autenticación de usuarios, gestión de bases de datos y almacenamiento en la nube.",
-        "featuresSubtitle": "Key Features of Bitacorizky",
-        "featuresContent": {
-          "1": "Entradas de diario seguras y cifradas",
-          "2": "Capacidad para adjuntar fotos",
-          "3": "Etiquetado de ubicación",
-          "4": "Soporte multilingüe",
-          "5": "Respaldo y sincronización en la nube"
-        },
-        "otherProjects": "Otros Proyectos",
-        "goTo": "Ir al sitio"
-      }
-    },
-    "calculizky": {
-      "name": "Calculizky",
-      "description": "App de gestión financiera",
-      "article": {
-        "longDescription": "Calculizky es una aplicación de gestión financiera que te ayuda a controlar tus ingresos y gastos de manera eficiente, brindando una visión clara y detallada de tus finanzas desde cualquier dispositivo.",
-        "problemSubtitle": "El Problema a Resolver",
-        "problemContent": "En la vida cotidiana, muchos de nosotros enfrentamos dificultades para hacer un seguimiento adecuado de nuestros gastos e ingresos. Las hojas de cálculo, aunque confiables, pueden ser tediosas, y muchas aplicaciones financieras existentes carecen de la personalización y seguridad que los usuarios necesitan. La solución debía ser una plataforma accesible, intuitiva y segura que facilitara la gestión financiera diaria.",
-        "solutionSubtitle": "La Solución",
-        "solutionContent": "Calculizky es una plataforma fácil de usar que permite registrar y categorizar gastos e ingresos de forma rápida y eficiente. Con la ayuda de gráficos interactivos y herramientas de presupuesto personalizadas, los usuarios pueden visualizar sus finanzas de manera clara y tomar decisiones informadas. Además, la aplicación permite gestionar gastos con tarjeta de crédito a través de una sección especial llamada Tarjetizky y ofrece exportación de datos en formatos .CSV y .XLSM. Todo está respaldado por un sistema de autenticación seguro y cifrado para proteger la información financiera de los usuarios.",
-        "stackSubtitle": "Stack Tecnológico",
-        "stackContent": "El frontend utiliza React y Next.js para ofrecer una interfaz rápida y eficiente, mientras que el backend está gestionado con Node.js, Express y PostgreSQL, utilizando Prisma como ORM para simplificar el manejo de datos. La autenticación está manejada por NextAuth.js, y la aplicación está desplegada en Vercel, con la base de datos alojada en neon.tech.",
-        "featuresSubtitle": "Características clave de Calculizky:",
-        "featuresContent": {
-          "1": "Registro y categorización de ingresos y gastos",
-          "2": "Gráficos dinámicos para visualizar patrones de gasto",
-          "3": "Gestión de gastos con tarjeta de crédito en Tarjetizky",
-          "4": "Exportación de datos en .CSV y .XLSM",
-          "5": "Autenticación segura y cifrado de datos"
-        },
-        "otherProjects": "Otros Proyectos",
-        "goTo": "Ir al sitio"
-      }
-    },
-    "dividizky": {
-      "name": "Dividizky",
-      "description": "Divisor de gastos",
-      "article": {
-        "longDescription": "Dividizky nació de la necesidad de simplificar el proceso de dividir gastos entre amigos. Ya sea una cena, un viaje u otro gasto compartido, la aplicación calcula rápidamente cuánto debe pagar cada persona y a quién. Diseñada con simplicidad en mente, Dividizky se enfoca en evitar que se tenga que hacer cuentas complicadas durante momentos de diversión. La app permite agregar participantes, registrar sus gastos y obtener un desglose claro de cómo saldar las cuentas. Con unos pocos clics, incluso puedes compartir los resultados por WhatsApp.",
-        "problemSubtitle": "El Problema a Resolver",
-        "problemContent": "Cuando los amigos se reúnen y comparten gastos, es común que algunos paguen más mientras que otros pagan menos o nada. Esto puede generar confusión o conversaciones incómodas sobre quién le debe a quién. Dividizky resuelve este problema automatizando el cálculo de los gastos y asegurando que todos paguen su parte justa, eliminando malentendidos y simplificando el proceso.",
-        "solutionSubtitle": "La Solución",
-        "solutionContent": "Dividizky ofrece una interfaz intuitiva donde los usuarios pueden agregar rápidamente a los participantes y sus gastos. La app calcula el total gastado y determina quién le debe a quién, asegurando equidad. Los usuarios pueden compartir los resultados con su grupo vía WhatsApp para facilitar la comunicación. Además, la aplicación es multilingüe, permitiendo su uso en distintos países sin barreras de idioma.",
-        "stackSubtitle": "Stack Tecnológico",
-        "stackContent": "Para el desarrollo de Dividizky se utilizaron tecnologías modernas y eficientes que aseguran una experiencia rápida y escalable. Next.js fue la elección para el framework principal, complementado con shadcn-ui para un diseño limpio y funcional. La internacionalización se gestionó con next-intl, lo que permite que la aplicación soporte varios idiomas de manera fluida. Finalmente, Vercel fue la plataforma elegida para el despliegue, garantizando un acceso rápido y confiable desde cualquier dispositivo.",
-        "featuresSubtitle": "Características clave de Dividizky",
-        "featuresContent": {
-          "1": "Agregar participantes y sus gastos.",
-          "2": "Calcular automáticamente cuánto debe cada persona y a quién.",
-          "3": "Compartir los resultados con amigos a través de WhatsApp.",
-          "4": "Soporte multilingüe gracias a la integración de next-intl."
-        },
-        "otherProjects": "Otros Proyectos",
-        "goTo": "Ir al sitio"
-      }
-    }
-  },
-  "TechStack": {
-    "title": "Stack Tecnológico"
-  },
-  "LetsTalk": {
-    "title": "¡Hablemos!",
-    "description": "Organiza una reunión para hablar! ",
-    "15min": "15 min",
-    "30min": "30 min"
-  },
-  "FollowMe": {
-    "title": "Seguime"
-  },
-  "AboutMe": {
-    "title": "¡Hola! Soy Izky, pero cuando las cosas se ponen serias, mi mamá me llama Nicolás. Soy desarrollador Front End desde la pandemia, aunque antes de eso me pasé un buen tiempo siendo músico.",
-    "bio": {
-      "1": "Amo lo que hago: crear soluciones digitales que puedan simplificar la vida de los demás. Siempre estoy buscando maneras de mejorar, aprender nuevas tecnologías y aplicar lo que ya sé en proyectos que me apasionan, como Bitacorizky, una app que mezcla seguridad digital con la magia de los diarios tradicionales, o Calculizky, que ayuda a las personas a manejar sus finanzas personales sin dolores de cabeza.",
-      "2": "Cuando no estoy programando, seguro me encuentres con una guitarra en la mano componiendo alguna nueva canción, o en la cancha de tenis o fútbol, intentando no perder ritmo. Soy hincha fiel de Boca Juniors, y no hay nada como ver un partido con amigos.",
-      "3": "Ah, y si hay algo que me define, es la curiosidad. Siempre estoy explorando, sea en código o en la vida."
-    }
-  },
   "error": {
     "title": "Oops!",
     "desc": "Algo salió mal"
   },
   "notFound": {
-    "title": "Nada por aqui 👀",
+    "title": "Página no encontrada",
+    "body": "Esa URL no es una página activa de izky.dev.",
+    "links": "Seguir",
+    "work": "Trabajo",
+    "lab": "Lab",
+    "contact": "Contacto",
+    "fantasmita": "Fantasmita",
     "link": "Volver al inicio"
+  },
+  "meta": {
+    "homeTitle": "Nicolás González — Izky",
+    "homeDescription": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
+    "labTitle": "Lab",
+    "labDescription": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "designSystemTitle": "Design System",
+    "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas, dark #1C1C1C.",
+    "workTitle": "{name}",
+    "workIndexTitle": "Trabajo",
+    "workIndexDescription": "Kinecta, Calculizky, Bitacorizky, Dividizky, Fondo Agencia y Fulbito."
   },
   "footer": {
     "createdBy": "Creado por ",
@@ -126,28 +37,31 @@
     "contact": "Contacto",
     "menu": "Menú",
     "close": "Cerrar",
-    "themeLight": "Cambiar a tema claro",
-    "themeDark": "Cambiar a tema oscuro"
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "hero": {
     "name": "Nicolás González",
     "alias": "Izky",
-    "lead": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
-    "bookCall": "Agendar una llamada",
+    "lead": "Ingeniero frontend creando productos web minimalistas y experimentos lúdicos.",
+    "bookCall": "Agendar llamada",
     "book15": "15 min",
     "book30": "30 min",
-    "copyEmail": "Copiar mail",
+    "copyEmail": "Copiar email",
     "copied": "Copiado",
+    "copyHint": ":click → clipboard · “Copiado”",
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
-    "downloadCv": "Descargar CV",
-    "nowLabel": "Ahora",
-    "nowRole": "Actualmente trabajo en Harley-Davidson",
+    "downloadCv": "Descargar CV (EN)",
+    "downloadCvPdf": "Descargar CV (EN)",
+    "nowLabel": "NOW",
+    "nowRole": "Actualmente trabajo en <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
-    "signature": "Firma"
+    "signature": "Firma",
+    "fantasmitaTitle": "Fantasmita — Sketchbook PNG",
+    "fantasmitaNote": "v1: signature · v2: click → chat"
   },
   "selectedWork": {
     "title": "Trabajo seleccionado",
-    "other": "Otros proyectos",
     "kinecta": {
       "name": "Kinecta",
       "tagline": "Entrenamiento adaptativo para kinesiología",
@@ -176,13 +90,18 @@
       "name": "Fulbito",
       "description": "Fútbol 7 entre amigos: equipos parejos, fechas y goles.",
       "badge": "Grupo privado"
-    }
+    },
+    "allWork": "Ver todo →",
+    "indexTitle": "Trabajo",
+    "lead": "Seis proyectos — productos para clientes y herramientas que uso yo."
   },
   "lab": {
     "title": "Lab",
-    "lead": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
-    "cta": "Entrar al lab",
+    "lead": "Experimentos de hardware, vlogs, música como Iski y bocetos de Fantasmita — fuera del trabajo para clientes.",
+    "teaserLead": "Lo que hago fuera del trabajo para clientes: Izkito, los vlogs de @soyelizky, música como Iski y los dibujos de Fantasmita.",
     "goToLab": "Ir al Lab",
+    "musicDrawings": "Música y dibujos",
+    "musicDrawingsDetail": "Temas publicados como Iski, y dibujos de Fantasmita.",
     "viewLabel": "Vista",
     "viewGallery": "Galería",
     "viewList": "Lista",
@@ -214,19 +133,20 @@
       "description": "Compañero de escritorio conectado por USB-C que muestra los estados visuales del Fantasmita."
     },
     "vlogs": {
-      "name": "Vlogs",
+      "name": "Vlogs @soyelizky",
       "detail": "@soyelizky",
-      "description": "Documentando días comunes"
+      "description": "“Documentando días comunes” — vlogs cortos en YouTube.",
+      "teaser": "“Documentando días comunes”, en YouTube"
     },
     "music": {
-      "name": "Música",
+      "name": "Música como Iski",
       "detail": "Iski",
-      "description": "Spotify y YouTube"
+      "description": "Temas y sketches publicados como Iski."
     },
     "drawings": {
-      "name": "Dibujos y garabatos",
+      "name": "Dibujos Fantasmita",
       "detail": "Fantasmita en Sketchbook",
-      "description": "Dibujos y garabatos originales (Fantasmita en Sketchbook)."
+      "description": "Ilustraciones originales y estudios de personaje en Sketchbook."
     },
     "designSystem": {
       "name": "Design System",
@@ -258,7 +178,7 @@
     "menu": "Menú",
     "close": "Cerrar",
     "menuPattern": "Menú mobile",
-    "menuPatternBody": "Control de 40px. Abre un panel apilado. Escape y ensanchar más de 768px lo cierran en el header real.",
+    "menuPatternBody": "Control de 40px, 2 líneas. Abre un overlay 100dvh a pantalla completa. Escape y ensanchar más de 768px lo cierran en el header real.",
     "statesRest": "Reposo",
     "statesHover": "Hover",
     "statesActive": "Active",
@@ -273,32 +193,42 @@
     "email": "nigd22@gmail.com",
     "cal15": "15 min",
     "cal30": "30 min",
+    "opening": "Abriendo…",
+    "copyEmail": "Copiar mail",
+    "copied": "Copiado",
+    "copyHint": ":click → clipboard · “Copiado”",
+    "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "downloadCv": "Descargar CV (EN)"
   },
   "work": {
     "back": "Trabajo",
     "next": "Siguiente caso",
     "live": "Sitio",
     "caseStudy": "Caso",
+    "viewCase": "Ver caso de estudio",
     "featured": "Destacado",
     "role": "Rol",
     "year": "Año",
     "stack": "Stack",
     "screenshot": "Captura",
     "context": "Contexto",
-    "problem": "Problema",
+    "problem": "El problema",
     "built": "Qué construí",
-    "outcome": "Resultado"
+    "outcome": "Resultado y notas"
   },
   "cases": {
     "kinecta": {
-      "role": "Diseño e ingeniería",
-      "year": "2025",
+      "subtitle": "Plataforma de entrenamiento y rehabilitación adaptativa que conecta fisioterapeutas con sus pacientes.",
+      "role": "Producto y frontend",
+      "year": "2026 — Presente",
       "context": "Una aplicación web clínica en producción para fisioterapeutas y sus pacientes — no es una app de fitness genérica. El fisio gestiona pacientes, planes e historiales; el paciente registra cada ejercicio con datos obligatorios y comentarios.",
       "problem": "El Excel compartido no tenía validaciones. Los datos clínicos (cargas, RPE, RIR, sensaciones) se podían editar por error o perder, y el registro dependía por completo de la disciplina del paciente.",
       "built": "Lado fisio: pacientes, historial clínico, planes y días, biblioteca de ejercicios con YouTube, drag-and-drop, RPE/RIR, superseries, baja lógica de ejercicios e historial comparativo de carga y sensación. Lado paciente: entrenamiento ejercicio a ejercicio con datos obligatorios, motivo de salteo, retomar a mitad de sesión, resumen 1–10 con comentarios, y aviso de fin de plan.",
-      "outcome": "En producción y en evolución. El Excel queda reemplazado por un flujo clínico validado y trazable."
+      "outcome": "En producción y en evolución. El Excel queda reemplazado por un flujo clínico validado y trazable.",
+      "galleryPatientAlt": "Vista mobile del paciente en Kinecta — sesión de entrenamiento en el teléfono",
+      "galleryPlanAlt": "Constructor de planes de Kinecta — encabezado del plan, pestañas de días y bloque Movilidad"
     },
     "calculizky": {
       "role": "Diseño e ingeniería",

@@ -38,12 +38,35 @@ export function BookCall({
     <div ref={wrapRef} className="relative">
       <button
         type="button"
-        className="ed-btn"
+        className="ed-btn gap-2"
         aria-expanded={open}
         aria-haspopup="menu"
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
       >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect
+            x="2"
+            y="3.5"
+            width="12"
+            height="10.5"
+            rx="1.5"
+            stroke="currentColor"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M2 6.5h12M5.25 2v2.5M10.75 2v2.5"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          />
+        </svg>
         {label}
       </button>
       {open ? (

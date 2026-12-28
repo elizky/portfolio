@@ -2,16 +2,17 @@ import type { Metadata } from 'next';
 import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { ThemeProvider } from '@/lib/theme-provider';
 import { SiteHeader } from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
 import { GridGuides } from '@/components/GridGuides';
 import { ColumnRuler } from '@/components/ColumnRuler';
+import { JsonLd } from '@/components/JsonLd';
 import { Locale } from '@/lib/config';
+import { SITE_ORIGIN } from '@/lib/site';
 
 const sans = Schibsted_Grotesk({
   weight: ['400', '500', '600'],
@@ -25,55 +26,26 @@ const mono = JetBrains_Mono({
   variable: '--font-mono',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://www.izky.dev/'),
-  title: {
-    default: 'Izky',
-    template: 'Izky | %s',
-  },
-  description: 'Developer, producer, and creator.',
-  keywords: [
-    'Izky',
-    'Nicolas Gonzalez',
-    'izky dev',
-    'calculizky',
-    'bitacorizky',
-    'dividizky',
-    'isqui',
-    'izki',
-  ],
-  openGraph: {
-    title: 'Izky',
-    description: 'Developer, producer, and creator.',
-    url: 'https://www.izky.dev/',
-    siteName: 'Izky',
-    images: [
-      {
-        url: '/avatar.png',
-        width: 800,
-        height: 600,
-        alt: 'Imagen de izky',
-      },
-    ],
-    locale: 'en-US',
-    type: 'website',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: 'meta' });
+
+  return {
+    metadataBase: new URL(SITE_ORIGIN),
+    title: {
+      default: t('homeTitle'),
+      template: '%s — Izky',
+    },
+    description: t('homeDescription'),
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
     },
-  },
-  icons: {
-    shortcut: '/favicon.ico',
-  },
-};
+    icons: {
+      shortcut: '/favicon.ico',
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -83,7 +55,7 @@ export default async function RootLayout({
   const locale = (await getLocale()) as Locale;
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className="dark" suppressHydrationWarning>
       <script
         defer
         src="https://cloud.umami.is/script.js"
@@ -96,24 +68,18 @@ export default async function RootLayout({
           mono.variable,
         )}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider>
-            <GridGuides />
-            <div className="relative z-10 flex min-h-screen flex-col">
-              <SiteHeader locale={locale} />
-              <ColumnRuler />
-              <main className="flex-1">
-                <div className="site-container">{children}</div>
-              </main>
-              <Footer />
-            </div>
-          </NextIntlClientProvider>
-        </ThemeProvider>
+        <NextIntlClientProvider>
+          <JsonLd />
+          <GridGuides />
+          <div className="relative z-10 flex min-h-screen flex-col">
+            <SiteHeader locale={locale} />
+            <ColumnRuler />
+            <main className="flex-1">
+              <div className="site-container">{children}</div>
+            </main>
+            <Footer />
+          </div>
+        </NextIntlClientProvider>
         <SpeedInsights />
       </body>
     </html>

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { CV_PDF_HREF } from '@/lib/nav';
-import { SITE_EMAIL, SITE_EMAIL_ID } from '@/lib/site';
+import { HERO_EMAIL_ID, SITE_EMAIL } from '@/lib/site';
 import { BookCall } from '@/components/home/BookCall';
 import { CopyEmail } from '@/components/home/CopyEmail';
 import { BlueprintNote } from '@/components/BlueprintNote';
@@ -11,67 +11,92 @@ export function Hero() {
   return (
     <section className="section-pad">
       <div className="site-grid items-start gap-y-10">
-        <div className="col-span-4 md:col-span-7">
-          <BlueprintNote className="mb-3 block">
-            font-size 68px / font-weight 500
+        <div className="col-span-4 lg:col-span-6">
+          <BlueprintNote className="mb-3 block md:hidden">
+            col 1–4 · font-size: 44px / font-weight: 500
           </BlueprintNote>
-          <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
-            {t('name')}
+          <BlueprintNote className="mb-3 hidden md:block lg:hidden">
+            col 1–4 · font-size: 52px / font-weight: 500
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden lg:block xl:hidden">
+            col 1–6 · font-size: 52px / font-weight: 500
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden xl:block">
+            col 1–6 · font-size: 68px / font-weight: 500
+          </BlueprintNote>
+          <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[52px] xl:text-[68px]">
+            <span className="block whitespace-nowrap">{t('name')}</span>
+            <span className="mt-[0.12em] block text-fg-muted">{t('alias')}</span>
           </h1>
-          <p className="mt-4 text-[22px] font-medium leading-none tracking-[-0.02em] text-fg-muted md:text-[28px]">
-            {t('alias')}
-          </p>
-          <p className="mt-6 max-w-[34rem] text-[20px] font-normal leading-[1.45] text-fg-muted">
+          <p className="mt-6 max-w-[36rem] text-[20px] font-normal leading-[1.45] text-fg-muted">
             {t('lead')}
           </p>
 
-          <div className="mt-8 pt-5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
-              <div className="relative">
-                <BlueprintNote className="absolute -top-5 left-0">
-                  :hover
-                </BlueprintNote>
-                <BookCall
-                  label={t('bookCall')}
-                  min15={t('book15')}
-                  min30={t('book30')}
-                />
-              </div>
-              <span className="text-fg-muted" aria-hidden="true">
-                ·
-              </span>
-              <CopyEmail
-                copyLabel={t('copyEmail')}
-                copiedLabel={t('copied')}
-                failedLabel={t('copyFailed')}
-              />
-              <span className="text-fg-muted" aria-hidden="true">
-                ·
-              </span>
-              <a href={CV_PDF_HREF} download className="ed-cta">
-                {t('downloadCv')}
-              </a>
-            </div>
-            <a
-              id={SITE_EMAIL_ID}
-              href={`mailto:${SITE_EMAIL}`}
-              className="ed-cta mt-3 inline-block text-[14px] font-normal"
-            >
-              {SITE_EMAIL}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <BookCall
+              label={t('bookCall')}
+              min15={t('book15')}
+              min30={t('book30')}
+            />
+            <CopyEmail
+              copyLabel={t('copyEmail')}
+              copiedLabel={t('copied')}
+              failedLabel={t('copyFailed')}
+              emailId={HERO_EMAIL_ID}
+            />
+            <a href={CV_PDF_HREF} download className="ed-cta md:hidden">
+              {t('downloadCvPdf')}
+            </a>
+            <a href={CV_PDF_HREF} download className="ed-cta hidden md:inline">
+              {t('downloadCv')}
             </a>
           </div>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 lg:flex-nowrap">
+            <BlueprintNote className="whitespace-nowrap">
+              :hover → #FFFFFF · Cal.com 15/30m
+            </BlueprintNote>
+            <BlueprintNote className="whitespace-nowrap">
+              {t('copyHint')}
+            </BlueprintNote>
+          </div>
+          <span id={HERO_EMAIL_ID} className="sr-only">
+            {SITE_EMAIL}
+          </span>
         </div>
 
-        <div className="col-span-4 flex flex-col gap-8 md:col-span-5 md:items-end md:pt-2">
-          <div className="w-full max-w-[16rem] md:text-right">
-            <p className="ed-meta">{t('nowLabel')}</p>
-            <p className="mt-2 text-[16px] leading-[1.6]">{t('nowRole')}</p>
-            <p className="text-[16px] leading-[1.6] text-fg-muted">
+        <BlueprintNote className="col-span-2 hidden lg:block">
+          empty col 7–8
+        </BlueprintNote>
+
+        <div className="col-span-4 lg:col-span-4">
+          <BlueprintNote className="mb-3 hidden lg:block">
+            col 9–12 · +56
+          </BlueprintNote>
+          <div className="now-card lg:mt-14">
+            <p className="ed-meta text-fg-muted">{t('nowLabel')}</p>
+            <p className="mt-2 text-[16px] leading-[1.45] text-fg lg:whitespace-nowrap">
+              {t.rich('nowRole', {
+                company: (chunks) => (
+                  <span className="whitespace-nowrap">{chunks}</span>
+                ),
+              })}
+            </p>
+            <p className="mt-1 text-[16px] leading-[1.45] text-fg-muted">
               {t('nowPlace')}
             </p>
           </div>
-          <div className="signature-slot" aria-hidden="true">
-            <span className="ed-meta">{t('signature')}</span>
+          <div className="mt-6 flex items-center gap-4">
+            <div className="fantasmita-thumb" aria-hidden="true">
+              PNG
+            </div>
+            <div className="min-w-0">
+              <p className="text-[15px] font-medium leading-[1.27] text-fg">
+                {t('fantasmitaTitle')}
+              </p>
+              <BlueprintNote className="mt-1 block">
+                {t('fantasmitaNote')}
+              </BlueprintNote>
+            </div>
           </div>
         </div>
       </div>

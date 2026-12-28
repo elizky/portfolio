@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { designTokens } from '../src/lib/design-tokens.ts';
 import { CV_PDF_HREF, NAV_ITEMS } from '../src/lib/nav.ts';
-import { SITE_EMAIL } from '../src/lib/site.ts';
+import { SITE_EMAIL, SITE_ORIGIN, SOCIAL_LINKS } from '../src/lib/site.ts';
 import { LAB_GALLERY, LAB_ITEMS } from '../src/lib/lab.ts';
 import { getWork, WORK, WORK_SLUGS } from '../src/lib/work.ts';
 
@@ -29,20 +29,30 @@ assert.equal(designTokens.typography.hero.mobile.fontSize, '44px');
 assert.equal(designTokens.backgrounds.annotationColor, '#525252');
 assert.equal(designTokens.backgrounds.readableMeta, '#9B9B9B');
 assert.equal(designTokens.brand.kinecta, '#70CBFF');
-assert.equal(designTokens.brand.calculizky, '#7C3AED');
+assert.equal(designTokens.brand.calculizky, '#A78BFA');
 assert.equal(designTokens.brand.bitacorizky, '#F97316');
-assert.equal(designTokens.brand.gastizky, '#7C3AED');
 assert.equal(designTokens.brand.izkito, '#00D4FF');
-assert.equal(designTokens.brand.fulbito, '#3D7A47');
+assert.equal(designTokens.brand.fulbito, '#56A964');
 assert.equal(designTokens.brand.dividizky, '#22C55E');
 assert.equal(CV_PDF_HREF, '/NicolasGonzalez-en.pdf');
 assert.deepEqual(
   NAV_ITEMS.map((item) => item.key),
-  ['work', 'lab', 'cv', 'contact'],
+  ['work', 'lab', 'contact'],
 );
 assert.equal(NAV_ITEMS.find((item) => item.key === 'work')?.href, '/work');
 assert.equal(NAV_ITEMS.find((item) => item.key === 'lab')?.href, '/lab');
+assert.equal(NAV_ITEMS.find((item) => item.key === 'contact')?.href, '/#contact');
+assert.equal(
+  NAV_ITEMS.some((item) => 'download' in item && item.download),
+  false,
+);
 assert.equal(SITE_EMAIL, 'nigd22@gmail.com');
+assert.equal(SITE_ORIGIN, 'https://www.izky.dev');
+assert.equal(SOCIAL_LINKS.github, 'https://github.com/elizky');
+assert.equal(
+  SOCIAL_LINKS.linkedin,
+  'https://www.linkedin.com/in/nicogonzalez22/',
+);
 assert.deepEqual([...WORK_SLUGS], [
   'kinecta',
   'calculizky',
@@ -60,11 +70,9 @@ assert.equal(
   kinecta.stack,
   'Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth',
 );
-assert.equal(kinecta.stack.includes('Supabase'), false);
 const bitacorizky = getWork('bitacorizky');
 assert.ok(bitacorizky);
 assert.equal(bitacorizky.accent, designTokens.brand.bitacorizky);
-assert.equal(bitacorizky.stack.includes('Firebase'), false);
 assert.ok(bitacorizky.stack.includes('Auth.js'));
 assert.ok(bitacorizky.stack.includes('Prisma'));
 assert.ok(bitacorizky.stack.includes('PostgreSQL (Neon)'));
@@ -75,10 +83,6 @@ assert.equal(fulbito.accent, designTokens.brand.fulbito);
 const fondo = getWork('fondo-agencia');
 assert.ok(fondo);
 assert.equal(fondo.accent, undefined);
-const serialized = JSON.stringify(WORK);
-assert.equal(serialized.includes('tongapp'), false);
-assert.equal(serialized.includes('kinecta.izky'), false);
-assert.equal(kinecta.stack.includes('Supabase'), false);
 assert.equal(LAB_ITEMS.length, 5);
 assert.deepEqual(
   LAB_ITEMS.map((item) => item.id),
@@ -86,29 +90,288 @@ assert.deepEqual(
 );
 assert.equal(LAB_ITEMS[0].id, 'izkito');
 assert.equal(LAB_ITEMS[4].href, '/lab/design-system');
-assert.equal(JSON.stringify(LAB_ITEMS).toLowerCase().includes('oled'), false);
 assert.equal(LAB_GALLERY.izkito.className.includes('col-span-6'), true);
 assert.equal(LAB_GALLERY.vlogs.className.includes('col-start-8'), true);
 assert.equal(LAB_GALLERY.music.className.includes('col-span-4'), true);
 assert.equal(LAB_GALLERY.drawings.className.includes('col-start-6'), true);
+assert.equal(LAB_GALLERY.designSystem.className.includes('col-start-2'), true);
 
-const en = JSON.parse(readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8')) as {
-  lab: { izkito: { detail: string }; lead: string };
+const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+assert.match(
+  css,
+  /@media \(min-width: 1024px\) \{[\s\S]*?\.grid-guides-inner--desktop/,
+);
+assert.match(
+  css,
+  /@media \(min-width: 1024px\) \{[\s\S]*?\.column-ruler-inner--desktop/,
+);
+
+const srcFiles = [
+  '../src/lib/work.ts',
+  '../src/lib/lab.ts',
+  '../src/app/work/page.tsx',
+  '../src/app/sitemap.ts',
+  '../src/app/robots.ts',
+  '../src/app/page.tsx',
+  '../src/components/home/ContactBlock.tsx',
+  '../src/components/home/Hero.tsx',
+  '../src/components/work/CaseStudy.tsx',
+  '../src/lib/nav.ts',
+];
+const srcBlob = srcFiles
+  .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8'))
+  .join('\n');
+assert.equal(srcBlob.toLowerCase().includes('supabase'), false);
+assert.equal(srcBlob.toLowerCase().includes('tongapp'), false);
+assert.equal(srcBlob.toLowerCase().includes('kinecta.izky'), false);
+assert.equal(srcBlob.includes('mailto:${SITE_EMAIL}'), true);
+assert.equal(
+  (srcBlob.match(/mailto:\$\{SITE_EMAIL\}/g) || []).length >= 1,
+  true,
+);
+
+const en = JSON.parse(
+  readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8'),
+) as {
+  lab: {
+    izkito: { detail: string };
+    lead: string;
+    viewHint: string;
+    vlogs: { name: string };
+    music: { name: string };
+    drawings: { name: string };
+  };
+  contact: { lead: string; downloadCv: string };
+  hero: {
+    copyEmail: string;
+    copyHint: string;
+    lead: string;
+    bookCall: string;
+    nowLabel: string;
+    downloadCvPdf: string;
+  };
+  notFound: { link: string };
+  selectedWork: { allWork: string };
+  work: { viewCase: string };
+  cases: { kinecta: { subtitle: string } };
 };
-const es = JSON.parse(readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8')) as {
-  lab: { izkito: { detail: string }; lead: string };
+const es = JSON.parse(
+  readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
+) as {
+  lab: {
+    izkito: { detail: string };
+    lead: string;
+    viewHint: string;
+    vlogs: { name: string };
+    music: { name: string };
+    drawings: { name: string };
+  };
+  contact: { lead: string; downloadCv: string };
+  hero: {
+    copyEmail: string;
+    copyHint: string;
+    lead: string;
+    bookCall: string;
+    nowLabel: string;
+    downloadCvPdf: string;
+  };
+  notFound: { link: string };
+  selectedWork: { allWork: string };
+  work: { viewCase: string };
+  cases: { kinecta: { subtitle: string } };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
+assert.equal(en.lab.viewHint, 'onClick → change view');
+assert.equal(es.lab.viewHint, 'onClick → change view');
 assert.equal(
   en.lab.lead,
-  'Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.',
+  'Hardware experiments, vlogs, music as Iski, and Fantasmita sketches — outside client work.',
 );
 assert.equal(
   es.lab.lead,
-  'Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.',
+  'Experimentos de hardware, vlogs, música como Iski y bocetos de Fantasmita — fuera del trabajo para clientes.',
 );
-assert.equal(JSON.stringify(en).toLowerCase().includes('oled'), false);
-assert.equal(JSON.stringify(es).toLowerCase().includes('oled'), false);
+assert.equal(
+  en.contact.lead,
+  "Book a call or email me. I'm also on LinkedIn and GitHub.",
+);
+assert.equal(
+  es.contact.lead,
+  'Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.',
+);
+assert.equal(en.hero.copyEmail, 'Copy email');
+assert.equal(es.hero.copyEmail, 'Copiar email');
+assert.equal(
+  en.hero.lead,
+  'Frontend engineer crafting minimal web products and playful side experiments.',
+);
+assert.equal(
+  es.hero.lead,
+  'Ingeniero frontend creando productos web minimalistas y experimentos lúdicos.',
+);
+assert.equal(es.hero.bookCall, 'Agendar llamada');
+assert.equal(en.hero.nowLabel, 'NOW');
+assert.equal(en.hero.fantasmitaTitle, 'Fantasmita — Sketchbook PNG');
+assert.equal(en.hero.fantasmitaNote, 'v1: signature · v2: click → chat');
+const heroSrc = readFileSync(
+  new URL('../src/components/home/Hero.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(heroSrc.includes('col 9–12 · +56'), true);
+assert.equal(heroSrc.includes('lg:mt-14'), true);
+assert.equal(heroSrc.includes('sr-only'), true);
+assert.equal(heroSrc.includes('mailto:'), false);
+assert.equal(heroSrc.includes('fantasmita-thumb'), true);
+
+const messagesBlob = `${JSON.stringify(en)}\n${JSON.stringify(es)}`;
+assert.equal(messagesBlob.toLowerCase().includes('oled'), false);
+assert.equal(messagesBlob.toLowerCase().includes('supabase'), false);
+assert.equal(srcBlob.toLowerCase().includes('oled'), false);
+assert.equal(JSON.stringify(LAB_ITEMS).toLowerCase().includes('oled'), false);
+assert.equal(JSON.stringify(WORK).toLowerCase().includes('firebase'), false);
+assert.equal(srcBlob.toLowerCase().includes('firebase'), false);
+assert.equal(
+  messagesBlob
+    .toLowerCase()
+    .replaceAll('no firebase', '')
+    .replaceAll('sin firebase', '')
+    .includes('firebase'),
+  false,
+);
+
+const sitemap = readFileSync(new URL('../src/app/sitemap.ts', import.meta.url), 'utf8');
+assert.equal(sitemap.includes('/blog'), false);
+assert.equal(sitemap.includes('/about'), false);
+assert.equal(sitemap.includes('${SITE_ORIGIN}/work'), true);
+assert.equal(sitemap.includes('/work/${project.slug}'), true);
+
+const nextConfig = readFileSync(
+  new URL('../next.config.mjs', import.meta.url),
+  'utf8',
+);
+assert.equal(nextConfig.includes("source: '/about'"), true);
+assert.equal(nextConfig.includes("destination: '/'"), true);
+assert.equal(nextConfig.includes("source: '/work'"), false);
+assert.equal(nextConfig.includes("destination: '/work'"), true);
+assert.equal(nextConfig.includes("destination: '/#work'"), false);
+
+const notFound = readFileSync(
+  new URL('../src/app/not-found.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(notFound.includes('index: false'), true);
+assert.equal(notFound.includes('follow: false'), true);
+assert.equal(notFound.includes("href=\"/\""), true);
+assert.equal(notFound.includes('href="/work"'), true);
+assert.equal(notFound.includes("canonical: null"), true);
+
+const seo = readFileSync(new URL('../src/lib/seo.ts', import.meta.url), 'utf8');
+assert.equal(seo.includes('openGraph.images') || seo.includes('images: [ogImage]'), true);
+assert.equal(seo.includes("images: [ogImage.url]"), true);
+
+const header = readFileSync(
+  new URL('../src/components/SiteHeader.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(header.includes('data-menu-close'), true);
+assert.equal(header.includes("text-[#8A8A8A]"), true);
+assert.equal(header.includes('position: sticky · top: 0'), true);
+assert.equal(header.includes('height: 100dvh'), true);
+
+const bpNote = readFileSync(
+  new URL('../src/components/BlueprintNote.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(bpNote.includes("aria-hidden=\"true\""), true);
+assert.equal(bpNote.includes('bp-note'), true);
+assert.equal(bpNote.includes("split(' · ')"), true);
+
+const selectedWork = readFileSync(
+  new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(selectedWork.includes('empty · 9'), true);
+assert.equal(selectedWork.includes('::first-letter { color:'), true);
+assert.equal(selectedWork.includes('#EDEDED'), true);
+assert.equal(selectedWork.includes("variant === 'index'"), true);
+
+const caseStudy = readFileSync(
+  new URL('../src/components/work/CaseStudy.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(caseStudy.includes('01 · CONTEXT'), true);
+assert.equal(caseStudy.includes('col 9–12 · label left · value right'), true);
+assert.equal(caseStudy.includes('aspect: 16/9'), true);
+assert.equal(caseStudy.includes('+80'), true);
+assert.equal(caseStudy.includes('justify-end · text-align: right'), true);
+assert.equal(caseStudy.includes('col 1–4 · aspect: 16/9'), true);
+assert.equal(caseStudy.includes('hidden lg:block'), true);
+assert.equal(caseStudy.includes('kinecta.izky'), false);
+
+const labExplorer = readFileSync(
+  new URL('../src/components/lab/LabExplorer.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(labExplorer.includes('::first-letter'), true);
+assert.equal(labExplorer.includes('display: flex · justify-between'), true);
+assert.equal(labExplorer.includes('border-bottom: 1px solid #2E2E2E'), true);
+
+assert.match(css, /\.bp-note \{[\s\S]*font-size: 10px/);
+assert.match(css, /\.bp-note \{[\s\S]*pointer-events: none/);
+assert.match(css, /\.bp-note \{[\s\S]*user-select: none/);
+assert.match(css, /\.ed-btn:hover[\s\S]*background: #ffffff/);
+assert.match(css, /button:not\(:disabled\),\s*a\[href\]/);
+assert.match(css, /\.bp-safe-180/);
+assert.match(css, /\.brand-letter::first-letter/);
+assert.match(css, /cursor: pointer/);
+assert.match(css, /outline: 1px solid #ededed/);
+assert.equal(es.contact.downloadCv, 'Descargar CV (EN)');
+assert.equal(selectedWork.includes('bp-safe-180'), true);
+assert.equal(header.includes('pendingHash'), true);
+assert.equal(labExplorer.includes('display: flex · gap: 8px 20px'), true);
+assert.equal(css.includes('a.cta-dash:active'), true);
+assert.equal(css.includes('border: 1px solid var(--line)'), true);
+assert.equal(css.includes('.lab-thumb:hover'), true);
+assert.equal(/\.lab-thumb \{[^}]*box-shadow/.test(css), false);
+assert.equal(existsSync(new URL('../public/images/work/kinecta.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/kinecta-patient-mobile.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/kinecta-plan-builder.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/calculizky.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/bitacorizky.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito.png', import.meta.url)), true);
+assert.equal(en.work.viewCase, 'View case study');
+assert.equal(es.work.viewCase, 'Ver caso de estudio');
+assert.equal(en.hero.downloadCvPdf, 'Download CV (PDF)');
+assert.equal(es.hero.downloadCvPdf, 'Descargar CV (EN)');
+assert.equal(en.cases.kinecta.subtitle.includes('physiotherapists'), true);
+assert.equal(en.lab.vlogs.name, 'Vlogs @soyelizky');
+assert.equal(en.lab.music.name, 'Music as Iski');
+assert.equal(en.lab.drawings.name, 'Fantasmita drawings');
+assert.equal(srcBlob.includes('NicolasGonzalez-es.pdf'), false);
+assert.equal(messagesBlob.includes('NicolasGonzalez-es.pdf'), false);
+
+const ds = readFileSync(
+  new URL('../src/components/lab/DesignSystem.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(ds.includes('colorLight'), false);
+assert.equal(ds.includes("colors.dark"), true);
+
+assert.equal(en.hero.copyHint, ':click → clipboard · “Copied”');
+assert.equal(es.hero.copyHint, ':click → clipboard · “Copiado”');
+assert.equal(en.notFound.link, 'Back to home');
+assert.equal(es.notFound.link, 'Volver al inicio');
+assert.equal(en.selectedWork.allWork, 'All work →');
+assert.equal(es.selectedWork.allWork, 'Ver todo →');
+assert.equal(sitemap.includes("origin/work'"), false);
+assert.equal(sitemap.includes('${origin}/work`'), false);
+assert.equal(sitemap.includes('/work/${project.slug}'), true);
+assert.equal(sitemap.includes('/lab/design-system'), true);
+
+const pkg = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+assert.equal(pkg.version, '0.5.0');
 
 console.log('design-tokens check ok');

@@ -1,47 +1,41 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { SITE_ORIGIN } from '@/lib/site';
 import { WORK } from '@/lib/work';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date();
-  const origin = 'https://www.izky.dev';
+  const lastModified = new Date();
 
   const workUrls = WORK.map((project) => ({
-    url: `${origin}/work/${project.slug}`,
-    lastModified: currentDate,
+    url: `${SITE_ORIGIN}/work/${project.slug}`,
+    lastModified,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
   return [
     {
-      url: origin,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
+      url: SITE_ORIGIN,
+      lastModified,
+      changeFrequency: 'yearly' as const,
       priority: 1,
     },
     {
-      url: `${origin}/about`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly',
-      priority: 0.8,
-    },
-    {
-      url: `${origin}/work`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      url: `${SITE_ORIGIN}/work`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
     },
     ...workUrls,
     {
-      url: `${origin}/lab`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
+      url: `${SITE_ORIGIN}/lab`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
-      url: `${origin}/lab/design-system`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
+      url: `${SITE_ORIGIN}/lab/design-system`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
   ];
