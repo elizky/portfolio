@@ -27,7 +27,10 @@ function LocaleSwitch({
     >
       <button
         type="button"
-        className={cn('pressable', locale === 'en' ? 'text-fg' : 'text-fg-muted')}
+        className={cn(
+            'locale-btn pressable',
+            locale === 'en' ? 'text-fg' : 'text-fg-muted',
+          )}
         aria-pressed={locale === 'en'}
         onClick={() => setUserLocale('en')}
       >
@@ -38,7 +41,10 @@ function LocaleSwitch({
       </span>
       <button
         type="button"
-        className={cn('pressable', locale === 'es' ? 'text-fg' : 'text-fg-muted')}
+        className={cn(
+            'locale-btn pressable',
+            locale === 'es' ? 'text-fg' : 'text-fg-muted',
+          )}
         aria-pressed={locale === 'es'}
         onClick={() => setUserLocale('es')}
       >
@@ -185,8 +191,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                   className="col-span-3 flex flex-col gap-5"
                   linkClassName="menu-overlay-link"
                 />
-                <BlueprintNote className="col-span-1 pt-2">
-                  display: flex · flex-direction: column · gap: 20px
+                <BlueprintNote className="col-span-1 pt-2 whitespace-nowrap">
+                  flex-col · gap: 20px
                 </BlueprintNote>
               </div>
               <div className="mt-auto flex flex-col gap-4 pt-16">

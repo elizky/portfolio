@@ -6,12 +6,14 @@ import {
   SITE_EMAIL,
   SOCIAL_LINKS,
 } from '@/lib/site';
+import { BookCall } from '@/components/home/BookCall';
 import { CalLink } from '@/components/home/CalLink';
 import { CopyEmail } from '@/components/home/CopyEmail';
 import { BlueprintNote } from '@/components/BlueprintNote';
 
 export function ContactBlock() {
   const t = useTranslations('contact');
+  const tHero = useTranslations('hero');
 
   return (
     <section
@@ -21,12 +23,24 @@ export function ContactBlock() {
       <div className="site-grid items-start">
         <div className="col-span-4">
           <BlueprintNote className="mb-2 block">col 1–4</BlueprintNote>
-          <p className="ed-meta">{t('title')}</p>
-          <h2 className="mt-4 text-[28px] font-medium tracking-[-0.02em] md:text-[40px] md:leading-[1.2]">
-            {t('lead')}
+          <h2 className="text-[32px] font-medium tracking-[-0.02em] md:text-[40px] md:leading-[1.2]">
+            {t('title')}
           </h2>
+          <p className="mt-4 max-w-[28em] text-[16px] leading-[1.5] text-fg-muted">
+            {t('lead')}
+          </p>
+          <div className="mt-6">
+            <BookCall
+              label={tHero('bookCall')}
+              min15={t('cal15')}
+              min30={t('cal30')}
+            />
+            <BlueprintNote className="mt-3 block whitespace-nowrap">
+              :hover → #FFFFFF · Cal.com 15/30m
+            </BlueprintNote>
+          </div>
         </div>
-        <BlueprintNote className="col-span-2 hidden lg:block">
+        <BlueprintNote className="col-span-2 hidden lg:block whitespace-nowrap">
           empty col 5–6
         </BlueprintNote>
         <div className="col-span-4 mt-8 flex flex-col gap-3.5 md:gap-6 lg:col-span-6 lg:mt-0">

@@ -83,24 +83,35 @@ export const LAB_TEASER_IDS: readonly LabItemId[] = [
 export const LAB_GALLERY = {
   izkito: {
     className: 'col-span-4 lg:col-start-1 lg:col-span-6',
-    note: 'col 1–6 · aspect: 4/3 · bg: #232323',
+    note: 'col 1–6 · 4:5 · hardware',
+    aspect: '4 / 5',
+    media: 'image' as const,
+    src: '/images/lab/izkito.png',
     letter: '::first-letter { color: #00D4FF }',
   },
   vlogs: {
     className: 'col-span-4 lg:col-start-8 lg:col-span-5 lg:mt-[72px]',
-    note: 'empty col 7 · col 8–12 · aspect: 4/3 · margin-top: 72px',
+    note: 'empty col 7 · col 8–12 · 16:10 · youtube',
+    aspect: '16 / 10',
+    media: 'play' as const,
   },
   music: {
     className: 'col-span-4 lg:col-start-1 lg:col-span-4',
-    note: 'col 1–4 · aspect: 4/3 · bg: #232323',
+    note: 'col 1–4 · 1:1 · music',
+    aspect: '1 / 1',
+    media: 'wave' as const,
   },
   drawings: {
     className: 'col-span-4 lg:col-start-6 lg:col-span-5 lg:mt-[56px]',
-    note: 'empty col 5 · col 6–10 · aspect: 4/3 · margin-top: 56px',
+    note: 'empty col 5 · col 6–10 · 4:3 · sketchbook',
+    aspect: '4 / 3',
+    media: 'pencil' as const,
   },
   designSystem: {
     className: 'col-span-4 lg:col-start-2 lg:col-span-7 lg:mt-[40px]',
-    note: 'col 2–8 · aspect: 4/3 · margin-top: 40px',
+    note: 'col 2–8 · 4:3 · system',
+    aspect: '4 / 3',
+    media: 'default' as const,
   },
 } as const;
 

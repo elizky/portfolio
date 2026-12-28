@@ -52,6 +52,7 @@
     "copyHint": ":click → clipboard · “Copied”",
     "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "downloadCv": "Download CV",
+    "downloadCvPdf": "Download CV (PDF)",
     "nowLabel": "NOW",
     "nowRole": "Currently working at <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
@@ -93,12 +94,16 @@
     },
     "allWork": "All work →",
     "indexTitle": "Work",
-    "lead": "Six projects — client products and tools I use myself."
+    "lead": "Six projects — client products and tools I use myself.",
+    "noPublicLink": "No public site"
   },
   "lab": {
     "title": "Lab",
-    "lead": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
+    "lead": "Hardware experiments, vlogs, music as Iski, and Fantasmita sketches — outside client work.",
+    "teaserLead": "What I make outside client work: Izkito, the @soyelizky vlogs, music as Iski, and Fantasmita drawings.",
     "goToLab": "Go to the Lab",
+    "musicDrawings": "Music and drawings",
+    "musicDrawingsDetail": "Tracks released as Iski, and Fantasmita drawings.",
     "viewLabel": "View",
     "viewGallery": "Gallery",
     "viewList": "List",
@@ -130,19 +135,20 @@
       "description": "Desk companion connected via USB-C displaying the Fantasmita's visual states."
     },
     "vlogs": {
-      "name": "Vlogs",
+      "name": "Vlogs @soyelizky",
       "detail": "@soyelizky",
-      "description": "Documentando días comunes"
+      "description": "“Documentando días comunes” — short vlogs on YouTube.",
+      "teaser": "“Documentando días comunes”, on YouTube"
     },
     "music": {
-      "name": "Music",
+      "name": "Music as Iski",
       "detail": "Iski",
-      "description": "Spotify and YouTube"
+      "description": "Tracks and sketches released under Iski."
     },
     "drawings": {
-      "name": "Drawings & doodles",
+      "name": "Fantasmita drawings",
       "detail": "Fantasmita in Sketchbook",
-      "description": "Original drawings and doodles (Fantasmita in Sketchbook)."
+      "description": "Original Sketchbook illustrations and character studies."
     },
     "designSystem": {
       "name": "Design System",
@@ -203,20 +209,22 @@
     "next": "Next case",
     "live": "Live",
     "caseStudy": "Case study",
+    "viewCase": "View case study",
     "featured": "Featured",
     "role": "Role",
     "year": "Year",
     "stack": "Stack",
     "screenshot": "Screenshot",
     "context": "Context",
-    "problem": "Problem",
+    "problem": "The problem",
     "built": "What I built",
-    "outcome": "Outcome"
+    "outcome": "Outcome & notes"
   },
   "cases": {
     "kinecta": {
-      "role": "Design & engineering",
-      "year": "2025",
+      "subtitle": "Adaptive training and rehabilitation platform connecting physiotherapists with their patients.",
+      "role": "Product & Frontend",
+      "year": "2026 — Present",
       "context": "A production clinical web app for physiotherapists and their patients — not a generic fitness app. Physios manage patients, training plans and session history; patients log each exercise with required data and notes.",
       "problem": "Shared Excel tracking had no validations. Clinical data (loads, RPE, RIR, feelings) could be edited by accident or lost, and the whole record depended on patient discipline.",
       "built": "Physio side: patients, clinical history, plans and days, a YouTube exercise library, drag-and-drop ordering, RPE/RIR, supersets, soft-delete for exercises, and comparative load and feeling history. Patient side: exercise-by-exercise workouts with required data, a skip reason, resume mid-session, a 1–10 session summary with comments, and an end-of-plan notice.",

@@ -7,10 +7,10 @@ import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
 const SECTIONS = ['context', 'problem', 'built', 'outcome'] as const;
 const CHAPTER: Record<(typeof SECTIONS)[number], string> = {
-  context: '01',
-  problem: '02',
-  built: '03',
-  outcome: '04',
+  context: '01 · CONTEXT',
+  problem: '02 · PROBLEM',
+  built: '03 · SOLUTION',
+  outcome: '04 · OUTCOME',
 };
 
 export function CaseStudy({ project }: { project: WorkProject }) {
@@ -19,6 +19,11 @@ export function CaseStudy({ project }: { project: WorkProject }) {
   const tCase = useTranslations(`cases.${project.slug}`);
   const next = nextWork(project.slug);
   const letter = project.accent ?? '#EDEDED';
+  const subtitle = tCase.has('subtitle')
+    ? tCase('subtitle')
+    : t.has(`${project.i18nKey}.tagline`)
+      ? t(`${project.i18nKey}.tagline`)
+      : t(`${project.i18nKey}.description`);
 
   return (
     <article className="section-pad">
@@ -28,60 +33,50 @@ export function CaseStudy({ project }: { project: WorkProject }) {
 
       <div className="site-grid mt-10 items-start gap-y-8">
         <div className="col-span-4 lg:col-span-7">
-          <Bp
-            from="lg"
-            m="col 1–4"
-            d="col 1–7"
-            className="mb-2"
-          />
+          <Bp from="lg" m="col 1–4" d="col 1–7" className="mb-2" />
           <h1 className="text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">
             <BrandName
               name={t(`${project.i18nKey}.name`)}
               accent={project.accent}
             />
           </h1>
-          <BlueprintNote className="mt-2 block">
+          <BlueprintNote className="mt-2 block whitespace-nowrap">
             {`::first-letter { color: ${letter} }`}
           </BlueprintNote>
-          {t.has(`${project.i18nKey}.tagline`) ? (
-            <p className="mt-3 text-[20px] leading-[1.45] text-fg-muted">
-              {t(`${project.i18nKey}.tagline`)}
-            </p>
-          ) : (
-            <p className="mt-3 text-[20px] leading-[1.45] text-fg-muted">
-              {t(`${project.i18nKey}.description`)}
-            </p>
-          )}
+          <p className="mt-3 text-[20px] leading-[1.45] text-fg-muted">
+            {subtitle}
+          </p>
         </div>
 
-        <BlueprintNote className="col-span-1 hidden lg:block">
+        <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
           empty col 8
         </BlueprintNote>
 
-        <dl className="col-span-4 grid gap-4 border border-line p-5 lg:col-span-4">
+        <dl className="col-span-4 lg:col-span-4">
           <Bp
             from="lg"
-            m="border: 1px solid #2E2E2E · padding: 20px"
-            d="col 9–12 · border: 1px solid #2E2E2E · padding: 20px"
+            m="flex · justify-between · border-bottom: 1px solid #2E2E2E"
+            d="col 9–12 · label left · value right"
+            className="mb-2"
           />
-          <div>
+          <div className="meta-row">
             <dt className="ed-meta">{tWork('role')}</dt>
-            <dd className="mt-1 text-[16px]">{tCase('role')}</dd>
+            <dd className="text-right text-[15px] leading-[1.35]">{tCase('role')}</dd>
           </div>
-          <div>
+          <div className="meta-row">
             <dt className="ed-meta">{tWork('year')}</dt>
-            <dd className="mt-1 text-[16px]">{tCase('year')}</dd>
+            <dd className="text-right text-[15px] leading-[1.35]">{tCase('year')}</dd>
           </div>
-          <div>
+          <div className="meta-row">
             <dt className="ed-meta">{tWork('stack')}</dt>
-            <dd className="mt-1 font-mono text-[12px] leading-[1.5] text-fg-muted">
+            <dd className="text-right font-mono text-[12px] leading-[1.5] text-fg-muted">
               {project.stack}
             </dd>
           </div>
           {project.liveUrl ? (
-            <div>
+            <div className="meta-row">
               <dt className="ed-meta">{tWork('live')}</dt>
-              <dd className="mt-1">
+              <dd className="text-right">
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -101,6 +96,8 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           label={tWork('screenshot')}
           className="col-span-4 lg:col-span-12"
           ratio="16 / 9"
+          src={project.image?.src}
+          alt={t(`${project.i18nKey}.name`)}
         />
         <Bp
           from="lg"
@@ -114,18 +111,18 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         {SECTIONS.map((section) => (
           <section key={section} className="site-grid items-start gap-y-3">
             <h2 className="col-span-4 text-[22px] font-medium tracking-[-0.02em] lg:col-span-3">
-              <BlueprintNote className="mb-2 block md:hidden">
-                col 1–4 · gap: 14px · line-height: 1.6
+              <BlueprintNote className="mb-2 block md:hidden whitespace-nowrap">
+                {CHAPTER[section]}
               </BlueprintNote>
-              <BlueprintNote className="mb-2 hidden md:block lg:hidden">
-                col 1–4 · gap: 24px · line-height: 1.6
+              <BlueprintNote className="mb-2 hidden md:block lg:hidden whitespace-nowrap">
+                {`${CHAPTER[section]} · col 1–4`}
               </BlueprintNote>
-              <BlueprintNote className="mb-2 hidden lg:block">
-                col 1–3
+              <BlueprintNote className="mb-2 hidden lg:block whitespace-nowrap">
+                {`${CHAPTER[section]} · col 1–3`}
               </BlueprintNote>
-              {CHAPTER[section]} {tWork(section)}
+              {tWork(section)}
             </h2>
-            <BlueprintNote className="col-span-1 hidden lg:block">
+            <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
               empty col 4
             </BlueprintNote>
             <p className="col-span-4 max-w-[40em] text-[16px] leading-[1.6] text-fg-muted lg:col-span-8">
@@ -146,27 +143,27 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           note="col 1–6 · aspect: 4/3 · bg: #232323"
           noteClassName="hidden lg:block"
         />
-        <BlueprintNote className="col-span-1 hidden lg:block">
+        <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
           empty col 7
         </BlueprintNote>
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-[88px]"
+          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
           ratio="4 / 3"
-          note="col 8–12 · aspect: 4/3 · margin-top: 88px"
+          note="col 8–12 · aspect: 4/3 · +80"
           noteClassName="hidden lg:block"
         />
       </div>
 
       <div className="mt-16 border-t border-line pt-8 md:mt-20">
         <Bp
-          m="display: flex · justify-end · text-align: right · border-top: 1px solid #2E2E2E"
-          d="display: flex · justify-end · text-align: right · border-top: 1px solid #2E2E2E"
+          m="NEXT CASE · justify-end · text-align: right · border-top: 1px solid #2E2E2E"
+          d="NEXT CASE · justify-end · text-align: right"
           className="mb-3"
         />
         <p className="flex justify-end">
           <Link href={`/work/${next.slug}`} className="ed-cta">
-            {tWork('next')} → {t(`${next.i18nKey}.name`)}
+            {t(`${next.i18nKey}.name`)} →
           </Link>
         </p>
       </div>

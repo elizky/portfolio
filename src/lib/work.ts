@@ -10,6 +10,12 @@ export const WORK_SLUGS = [
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 export type WorkTier = 'featured' | 'secondary' | 'other';
 
+export type WorkImage = {
+  src: string;
+  width: number;
+  height: number;
+};
+
 export type WorkProject = {
   slug: WorkSlug;
   i18nKey: string;
@@ -18,6 +24,7 @@ export type WorkProject = {
   liveUrl?: string;
   liveLabel?: string;
   accent?: string;
+  image?: WorkImage;
 };
 
 export const WORK: WorkProject[] = [
@@ -28,6 +35,11 @@ export const WORK: WorkProject[] = [
     accent: '#70CBFF',
     stack:
       'Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth',
+    image: {
+      src: '/images/work/kinecta.png',
+      width: 1200,
+      height: 675,
+    },
   },
   {
     slug: 'calculizky',
@@ -38,6 +50,11 @@ export const WORK: WorkProject[] = [
       'Next.js · React · TypeScript · Tailwind CSS · Prisma · PostgreSQL (Neon) · NextAuth',
     liveUrl: 'https://www.calculizky.com',
     liveLabel: 'calculizky.com',
+    image: {
+      src: '/images/work/calculizky.png',
+      width: 1056,
+      height: 1320,
+    },
   },
   {
     slug: 'bitacorizky',
@@ -48,6 +65,11 @@ export const WORK: WorkProject[] = [
       'Next.js · TypeScript · Tailwind CSS · Auth.js · Prisma · PostgreSQL (Neon)',
     liveUrl: 'https://www.bitacorizky.com',
     liveLabel: 'bitacorizky.com',
+    image: {
+      src: '/images/work/bitacorizky.png',
+      width: 1200,
+      height: 750,
+    },
   },
   {
     slug: 'dividizky',

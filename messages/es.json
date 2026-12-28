@@ -51,7 +51,8 @@
     "copied": "Copiado",
     "copyHint": ":click → clipboard · “Copiado”",
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
-    "downloadCv": "Descargar CV",
+    "downloadCv": "Descargar CV (EN)",
+    "downloadCvPdf": "Descargar CV (EN)",
     "nowLabel": "NOW",
     "nowRole": "Actualmente trabajo en <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
@@ -93,12 +94,16 @@
     },
     "allWork": "Ver todo →",
     "indexTitle": "Trabajo",
-    "lead": "Seis proyectos — productos para clientes y herramientas que uso yo."
+    "lead": "Seis proyectos — productos para clientes y herramientas que uso yo.",
+    "noPublicLink": "Sin sitio público"
   },
   "lab": {
     "title": "Lab",
-    "lead": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "lead": "Experimentos de hardware, vlogs, música como Iski y bocetos de Fantasmita — fuera del trabajo para clientes.",
+    "teaserLead": "Lo que hago fuera del trabajo para clientes: Izkito, los vlogs de @soyelizky, música como Iski y los dibujos de Fantasmita.",
     "goToLab": "Ir al Lab",
+    "musicDrawings": "Música y dibujos",
+    "musicDrawingsDetail": "Temas publicados como Iski, y dibujos de Fantasmita.",
     "viewLabel": "Vista",
     "viewGallery": "Galería",
     "viewList": "Lista",
@@ -130,19 +135,20 @@
       "description": "Compañero de escritorio conectado por USB-C que muestra los estados visuales del Fantasmita."
     },
     "vlogs": {
-      "name": "Vlogs",
+      "name": "Vlogs @soyelizky",
       "detail": "@soyelizky",
-      "description": "Documentando días comunes"
+      "description": "“Documentando días comunes” — vlogs cortos en YouTube.",
+      "teaser": "“Documentando días comunes”, en YouTube"
     },
     "music": {
-      "name": "Música",
+      "name": "Música como Iski",
       "detail": "Iski",
-      "description": "Spotify y YouTube"
+      "description": "Temas y sketches publicados como Iski."
     },
     "drawings": {
-      "name": "Dibujos y garabatos",
+      "name": "Dibujos Fantasmita",
       "detail": "Fantasmita en Sketchbook",
-      "description": "Dibujos y garabatos originales (Fantasmita en Sketchbook)."
+      "description": "Ilustraciones originales y estudios de personaje en Sketchbook."
     },
     "designSystem": {
       "name": "Design System",
@@ -203,20 +209,22 @@
     "next": "Siguiente caso",
     "live": "Sitio",
     "caseStudy": "Caso",
+    "viewCase": "Ver caso de estudio",
     "featured": "Destacado",
     "role": "Rol",
     "year": "Año",
     "stack": "Stack",
     "screenshot": "Captura",
     "context": "Contexto",
-    "problem": "Problema",
+    "problem": "El problema",
     "built": "Qué construí",
-    "outcome": "Resultado"
+    "outcome": "Resultado y notas"
   },
   "cases": {
     "kinecta": {
-      "role": "Diseño e ingeniería",
-      "year": "2025",
+      "subtitle": "Plataforma de entrenamiento y rehabilitación adaptativa que conecta fisioterapeutas con sus pacientes.",
+      "role": "Producto y frontend",
+      "year": "2026 — Presente",
       "context": "Una aplicación web clínica en producción para fisioterapeutas y sus pacientes — no es una app de fitness genérica. El fisio gestiona pacientes, planes e historiales; el paciente registra cada ejercicio con datos obligatorios y comentarios.",
       "problem": "El Excel compartido no tenía validaciones. Los datos clínicos (cargas, RPE, RIR, sensaciones) se podían editar por error o perder, y el registro dependía por completo de la disciplina del paciente.",
       "built": "Lado fisio: pacientes, historial clínico, planes y días, biblioteca de ejercicios con YouTube, drag-and-drop, RPE/RIR, superseries, baja lógica de ejercicios e historial comparativo de carga y sensación. Lado paciente: entrenamiento ejercicio a ejercicio con datos obligatorios, motivo de salteo, retomar a mitad de sesión, resumen 1–10 con comentarios, y aviso de fin de plan.",

@@ -26,13 +26,15 @@ function LabCard({ item }: { item: LabItem }) {
   const t = useTranslations('lab');
   const body = (
     <>
-      <LabThumb label={t(`${item.id}.name`)} />
+      <LabThumb item={item} label={t(`${item.id}.name`)} />
       <div className="mt-3 flex min-w-0 flex-col gap-1">
         <h2 className="text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
           <BrandName id={item.id} name={t(`${item.id}.name`)} />
         </h2>
         {item.id === 'izkito' ? (
-          <BlueprintNote>{'::first-letter { color: #00D4FF }'}</BlueprintNote>
+          <BlueprintNote className="whitespace-nowrap">
+            {'::first-letter { color: #00D4FF }'}
+          </BlueprintNote>
         ) : null}
         <p className="text-[14px] font-normal leading-[1.35] text-fg-muted">
           {t(`${item.id}.description`)}
@@ -66,13 +68,17 @@ function LabRow({ item }: { item: LabItem }) {
   const inner = (
     <>
       <div className="flex min-w-0 items-start gap-4">
-        <LabThumb label={t(`${item.id}.name`)} className="lab-thumb--row" />
+        <LabThumb
+            item={item}
+            label={t(`${item.id}.name`)}
+            className="lab-thumb--row"
+          />
         <div className="min-w-0">
           <h2 className="text-[16px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
             <BrandName id={item.id} name={t(`${item.id}.name`)} />
           </h2>
           {item.id === 'izkito' ? (
-            <BlueprintNote className="mt-1 block">
+            <BlueprintNote className="mt-1 block whitespace-nowrap">
               {'::first-letter { color: #00D4FF }'}
             </BlueprintNote>
           ) : null}
@@ -172,6 +178,9 @@ export function LabExplorer() {
 
       <div className="mt-10 flex flex-col gap-6 md:mt-14 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-2">
+        <BlueprintNote className="block md:hidden whitespace-nowrap">
+          display: flex · gap: 8px 20px
+        </BlueprintNote>
         <div
           className="flex flex-wrap gap-x-5 gap-y-2"
           role="tablist"
@@ -190,16 +199,15 @@ export function LabExplorer() {
             </button>
           ))}
         </div>
-        <BlueprintNote>:hover → bg #232323 · #EDEDED</BlueprintNote>
+        <BlueprintNote className="hidden md:block">
+          :hover → bg #232323 · #EDEDED
+        </BlueprintNote>
         </div>
 
         <div className="flex flex-col gap-2 md:items-end">
-          <Bp
-            m="display: flex · gap: 8px"
-            d="display: flex · justify-between · items-center"
-          />
+          <Bp d="display: flex · justify-between · items-center" />
           <div
-            className="flex items-center gap-2 text-[15px] font-medium leading-none"
+            className="lab-view-switch"
             role="group"
             aria-label={t('viewLabel')}
           >
@@ -211,9 +219,6 @@ export function LabExplorer() {
             >
               {t('viewGallery')}
             </button>
-            <span className="text-fg-muted" aria-hidden="true">
-              /
-            </span>
             <button
               type="button"
               className="lab-toggle"
@@ -245,7 +250,7 @@ export function LabExplorer() {
                     key={item.id}
                     className={cn('min-w-0', LAB_GALLERY[item.id].className)}
                   >
-                    <p className="lab-view-hint mb-2 hidden lg:block" aria-hidden="true">
+                    <p className="lab-view-hint mb-2 hidden lg:block whitespace-nowrap" aria-hidden="true">
                       {LAB_GALLERY[item.id].note}
                     </p>
                     <LabCard item={item} />
@@ -260,7 +265,7 @@ export function LabExplorer() {
                 className="mb-3"
               />
               <BlueprintNote className="mb-3 block">
-                :hover → bg #232323
+                :hover → bg #232323 · links only
               </BlueprintNote>
               <div className="lab-list">
                 {items.map((item) => (

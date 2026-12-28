@@ -55,7 +55,7 @@ function TitleLink({
 function LetterNote({ project }: { project: WorkProject }) {
   const color = project.accent ?? '#EDEDED';
   return (
-    <BlueprintNote className="mt-1 block">
+    <BlueprintNote className="mt-1 block whitespace-nowrap">
       {`::first-letter { color: ${color} }`}
     </BlueprintNote>
   );
@@ -132,7 +132,7 @@ function CopyBlock({
       <p className="mt-3 font-mono text-[11px] leading-[1.5] tracking-[0.02em] text-fg-muted">
         {project.stack}
       </p>
-      <ProjectLinks project={project} caseLabel={tWork('caseStudy')} />
+      <ProjectLinks project={project} caseLabel={tWork('viewCase')} />
     </>
   );
 }
@@ -214,8 +214,10 @@ export function SelectedWork({
             className="col-span-4 lg:col-span-8"
             note="col 1–8 · aspect: 16/10 · bg: #232323"
             noteClassName="hidden lg:block"
+            src={featured.image?.src}
+            alt={t(`${featured.i18nKey}.name`)}
           />
-          <BlueprintNote className="col-span-1 hidden lg:block">
+          <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
             empty col 9
           </BlueprintNote>
           <div className="col-span-4 lg:col-span-3">
@@ -241,12 +243,63 @@ export function SelectedWork({
                 ratio={layout.ratio}
                 note={layout.note}
                 noteClassName="hidden lg:block"
+                src={project.image?.src}
+                alt={t(`${project.i18nKey}.name`)}
               />
               <CopyBlock project={project} />
             </article>
           );
         })}
       </div>
+
+      {!isIndex ? (
+        <div className="site-grid mt-16 items-start md:mt-20">
+          <div className="col-span-4 lg:col-span-3">
+            <BlueprintNote className="mb-2 hidden lg:block">col 1–3</BlueprintNote>
+            <h3 className="text-[22px] font-medium tracking-[-0.02em]">
+              {t('other')}
+            </h3>
+          </div>
+          <BlueprintNote className="col-span-1 hidden lg:block whitespace-nowrap">
+            empty col 4
+          </BlueprintNote>
+          <ul className="col-span-4 mt-8 lg:col-span-8 lg:col-start-5 lg:mt-0">
+            {otherWork.map((project) => (
+              <li
+                key={project.slug}
+                className="grid gap-1 border-b border-line py-4 last:border-b-0 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.4fr)_auto] lg:items-baseline lg:gap-6"
+              >
+                <Link
+                  href={`/work/${project.slug}`}
+                  className="title-link text-[16px] font-medium"
+                >
+                  <BrandName
+                    name={t(`${project.i18nKey}.name`)}
+                    accent={project.accent}
+                  />
+                </Link>
+                <p className="text-[15px] leading-[1.45] text-fg-muted">
+                  {t(`${project.i18nKey}.description`)}
+                </p>
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="ed-cta"
+                  >
+                    {project.liveLabel}
+                  </a>
+                ) : (
+                  <span className="text-[14px] text-fg-muted">
+                    {t('noPublicLink')}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {isIndex ? (
         <div className="site-grid mt-16 items-start gap-y-12 md:mt-20">
@@ -263,6 +316,8 @@ export function SelectedWork({
                   ratio={layout.ratio}
                   note={layout.note}
                   noteClassName="hidden lg:block"
+                  src={project.image?.src}
+                  alt={t(`${project.i18nKey}.name`)}
                 />
                 <CopyBlock project={project} />
               </article>

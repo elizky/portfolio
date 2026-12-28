@@ -16,13 +16,16 @@ export function Hero() {
             col 1–4 · font-size: 44px / font-weight: 500
           </BlueprintNote>
           <BlueprintNote className="mb-3 hidden md:block lg:hidden">
-            col 1–4 · font-size: 68px / font-weight: 500
+            col 1–4 · font-size: 52px / font-weight: 500
           </BlueprintNote>
-          <BlueprintNote className="mb-3 hidden lg:block">
+          <BlueprintNote className="mb-3 hidden lg:block xl:hidden">
+            col 1–6 · font-size: 52px / font-weight: 500
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden xl:block">
             col 1–6 · font-size: 68px / font-weight: 500
           </BlueprintNote>
-          <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
-            <span className="block">{t('name')}</span>
+          <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[52px] xl:text-[68px]">
+            <span className="block whitespace-nowrap">{t('name')}</span>
             <span className="mt-[0.12em] block text-fg-muted">{t('alias')}</span>
           </h1>
           <p className="mt-6 max-w-[36rem] text-[20px] font-normal leading-[1.45] text-fg-muted">
@@ -41,7 +44,10 @@ export function Hero() {
               failedLabel={t('copyFailed')}
               emailId={HERO_EMAIL_ID}
             />
-            <a href={CV_PDF_HREF} download className="ed-cta">
+            <a href={CV_PDF_HREF} download className="ed-cta md:hidden">
+              {t('downloadCvPdf')}
+            </a>
+            <a href={CV_PDF_HREF} download className="ed-cta hidden md:inline">
               {t('downloadCv')}
             </a>
           </div>

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { designTokens } from '../src/lib/design-tokens.ts';
 import { CV_PDF_HREF, NAV_ITEMS } from '../src/lib/nav.ts';
 import { SITE_EMAIL, SITE_ORIGIN, SOCIAL_LINKS } from '../src/lib/site.ts';
@@ -133,7 +133,14 @@ assert.equal(
 const en = JSON.parse(
   readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8'),
 ) as {
-  lab: { izkito: { detail: string }; lead: string; viewHint: string };
+  lab: {
+    izkito: { detail: string };
+    lead: string;
+    viewHint: string;
+    vlogs: { name: string };
+    music: { name: string };
+    drawings: { name: string };
+  };
   contact: { lead: string; downloadCv: string };
   hero: {
     copyEmail: string;
@@ -141,14 +148,24 @@ const en = JSON.parse(
     lead: string;
     bookCall: string;
     nowLabel: string;
+    downloadCvPdf: string;
   };
   notFound: { link: string };
   selectedWork: { allWork: string };
+  work: { viewCase: string };
+  cases: { kinecta: { subtitle: string } };
 };
 const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
 ) as {
-  lab: { izkito: { detail: string }; lead: string; viewHint: string };
+  lab: {
+    izkito: { detail: string };
+    lead: string;
+    viewHint: string;
+    vlogs: { name: string };
+    music: { name: string };
+    drawings: { name: string };
+  };
   contact: { lead: string; downloadCv: string };
   hero: {
     copyEmail: string;
@@ -156,9 +173,12 @@ const es = JSON.parse(
     lead: string;
     bookCall: string;
     nowLabel: string;
+    downloadCvPdf: string;
   };
   notFound: { link: string };
   selectedWork: { allWork: string };
+  work: { viewCase: string };
+  cases: { kinecta: { subtitle: string } };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
@@ -166,11 +186,11 @@ assert.equal(en.lab.viewHint, 'onClick → change view');
 assert.equal(es.lab.viewHint, 'onClick → change view');
 assert.equal(
   en.lab.lead,
-  'Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.',
+  'Hardware experiments, vlogs, music as Iski, and Fantasmita sketches — outside client work.',
 );
 assert.equal(
   es.lab.lead,
-  'Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.',
+  'Experimentos de hardware, vlogs, música como Iski y bocetos de Fantasmita — fuera del trabajo para clientes.',
 );
 assert.equal(
   en.contact.lead,
@@ -279,14 +299,14 @@ const caseStudy = readFileSync(
   new URL('../src/components/work/CaseStudy.tsx', import.meta.url),
   'utf8',
 );
-assert.equal(caseStudy.includes("context: '01'"), true);
-assert.equal(caseStudy.includes('col 9–12 · border: 1px solid #2E2E2E'), true);
+assert.equal(caseStudy.includes('01 · CONTEXT'), true);
+assert.equal(caseStudy.includes('col 9–12 · label left · value right'), true);
 assert.equal(caseStudy.includes('aspect: 16/9'), true);
-assert.equal(caseStudy.includes('margin-top: 88px'), true);
-assert.equal(caseStudy.includes('col 1–4 · gap: 14px · line-height: 1.6'), true);
+assert.equal(caseStudy.includes('+80'), true);
 assert.equal(caseStudy.includes('justify-end · text-align: right'), true);
 assert.equal(caseStudy.includes('col 1–4 · aspect: 16/9'), true);
 assert.equal(caseStudy.includes('hidden lg:block'), true);
+assert.equal(caseStudy.includes('kinecta.izky'), false);
 
 const labExplorer = readFileSync(
   new URL('../src/components/lab/LabExplorer.tsx', import.meta.url),
@@ -308,7 +328,25 @@ assert.match(css, /outline: 1px solid #ededed/);
 assert.equal(es.contact.downloadCv, 'Descargar CV (EN)');
 assert.equal(selectedWork.includes('bp-safe-180'), true);
 assert.equal(header.includes('pendingHash'), true);
-assert.equal(labExplorer.includes('display: flex · gap: 8px'), true);
+assert.equal(labExplorer.includes('display: flex · gap: 8px 20px'), true);
+assert.equal(css.includes('a.cta-dash:active'), true);
+assert.equal(css.includes('border: 1px solid var(--line)'), true);
+assert.equal(css.includes('.lab-thumb:hover'), true);
+assert.equal(/\.lab-thumb \{[^}]*box-shadow/.test(css), false);
+assert.equal(existsSync(new URL('../public/images/work/kinecta.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/calculizky.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/bitacorizky.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito.png', import.meta.url)), true);
+assert.equal(en.work.viewCase, 'View case study');
+assert.equal(es.work.viewCase, 'Ver caso de estudio');
+assert.equal(en.hero.downloadCvPdf, 'Download CV (PDF)');
+assert.equal(es.hero.downloadCvPdf, 'Descargar CV (EN)');
+assert.equal(en.cases.kinecta.subtitle.includes('physiotherapists'), true);
+assert.equal(en.lab.vlogs.name, 'Vlogs @soyelizky');
+assert.equal(en.lab.music.name, 'Music as Iski');
+assert.equal(en.lab.drawings.name, 'Fantasmita drawings');
+assert.equal(srcBlob.includes('NicolasGonzalez-es.pdf'), false);
+assert.equal(messagesBlob.includes('NicolasGonzalez-es.pdf'), false);
 
 const ds = readFileSync(
   new URL('../src/components/lab/DesignSystem.tsx', import.meta.url),
