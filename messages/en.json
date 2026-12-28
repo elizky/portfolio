@@ -62,7 +62,6 @@
   },
   "selectedWork": {
     "title": "Selected work",
-    "other": "Other projects",
     "kinecta": {
       "name": "Kinecta",
       "tagline": "Adaptive training for physiotherapy",
@@ -94,8 +93,7 @@
     },
     "allWork": "All work →",
     "indexTitle": "Work",
-    "lead": "Six projects — client products and tools I use myself.",
-    "noPublicLink": "No public site"
+    "lead": "Six projects — client products and tools I use myself."
   },
   "lab": {
     "title": "Lab",

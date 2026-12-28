@@ -62,7 +62,6 @@
   },
   "selectedWork": {
     "title": "Trabajo seleccionado",
-    "other": "Otros proyectos",
     "kinecta": {
       "name": "Kinecta",
       "tagline": "Entrenamiento adaptativo para kinesiología",
@@ -94,8 +93,7 @@
     },
     "allWork": "Ver todo →",
     "indexTitle": "Trabajo",
-    "lead": "Seis proyectos — productos para clientes y herramientas que uso yo.",
-    "noPublicLink": "Sin sitio público"
+    "lead": "Seis proyectos — productos para clientes y herramientas que uso yo."
   },
   "lab": {
     "title": "Lab",
