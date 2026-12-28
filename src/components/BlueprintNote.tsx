@@ -14,23 +14,27 @@ export function BlueprintNote({
   );
 }
 
-/** Desktop/mobile pair so annotations always match the active breakpoint. */
+/** Pair of notes that match the active breakpoint. `from="lg"` follows the 12-col ruler. */
 export function Bp({
   m,
   d,
+  from = 'md',
   className,
 }: {
   m?: string;
   d?: string;
+  from?: 'md' | 'lg';
   className?: string;
 }) {
+  const showM = from === 'lg' ? 'block lg:hidden' : 'block md:hidden';
+  const showD = from === 'lg' ? 'hidden lg:block' : 'hidden md:block';
   return (
     <>
       {m ? (
-        <BlueprintNote className={cn(className, 'block md:hidden')}>{m}</BlueprintNote>
+        <BlueprintNote className={cn(className, showM)}>{m}</BlueprintNote>
       ) : null}
       {d ? (
-        <BlueprintNote className={cn(className, 'hidden md:block')}>{d}</BlueprintNote>
+        <BlueprintNote className={cn(className, showD)}>{d}</BlueprintNote>
       ) : null}
     </>
   );

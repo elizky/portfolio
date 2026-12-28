@@ -15,7 +15,7 @@ export default async function NotFound() {
   return (
     <section className="section-pad">
       <div className="site-grid items-start gap-y-10">
-        <div className="col-span-4 md:col-span-7">
+        <div className="col-span-4 lg:col-span-7">
           <Bp
             m="font-size: 44px / font-weight: 500 · bg: #1C1C1C"
             d="font-size: 68px / font-weight: 500 · bg: #1C1C1C"
@@ -46,7 +46,7 @@ export default async function NotFound() {
             </Link>
           </nav>
         </div>
-        <div className="col-span-4 md:col-span-5 md:flex md:justify-end">
+        <div className="col-span-4 lg:col-span-5 lg:flex lg:justify-end">
           <div>
             <BlueprintNote className="mb-2 block">
               border: 1px dashed #2E2E2E · position: relative

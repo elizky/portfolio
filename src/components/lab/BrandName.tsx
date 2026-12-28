@@ -1,4 +1,5 @@
 import type { LabItemId } from '@/lib/lab';
+import { cn } from '@/lib/utils';
 
 export function BrandName({
   id,
@@ -14,9 +15,11 @@ export function BrandName({
   }
 
   return (
-    <span className={className}>
-      <span className="text-brand-izkito">I</span>
-      {name.slice(1)}
+    <span
+      className={cn('brand-letter', className)}
+      style={{ ['--brand-letter' as string]: '#00D4FF' }}
+    >
+      {name}
     </span>
   );
 }

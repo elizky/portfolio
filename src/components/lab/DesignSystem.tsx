@@ -132,7 +132,15 @@ export async function DesignSystem() {
       </p>
 
       <header className="mt-8 max-w-[36em]">
-        <Spec>col 1–7 · font-size: 40px / font-weight: 500</Spec>
+        <p className="ds-spec mb-2 block md:hidden" aria-hidden="true">
+          col 1–4 · font-size: 32px / font-weight: 500
+        </p>
+        <p className="ds-spec mb-2 hidden md:block lg:hidden" aria-hidden="true">
+          col 1–4 · font-size: 40px / font-weight: 500
+        </p>
+        <p className="ds-spec mb-2 hidden lg:block" aria-hidden="true">
+          col 1–7 · font-size: 40px / font-weight: 500
+        </p>
         <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-fg-muted">
           {tLab('title')}
         </p>

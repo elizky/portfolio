@@ -47,7 +47,7 @@ function LabCard({ item }: { item: LabItem }) {
 
   if (item.href) {
     return (
-      <Link href={item.href} className="lab-card pressable block min-w-0">
+      <Link href={item.href} className="lab-card block min-w-0">
         {body}
       </Link>
     );
@@ -99,7 +99,7 @@ function LabRow({ item }: { item: LabItem }) {
 
   if (item.href) {
     return (
-      <Link href={item.href} className={cn(className, 'pressable')}>
+      <Link href={item.href} className={className}>
         {inner}
       </Link>
     );
@@ -151,12 +151,16 @@ export function LabExplorer() {
   return (
     <div className="lab-page">
       <header className="site-grid">
-        <div className="col-span-4 md:col-span-7">
-          <Bp
-            m="col 1–4 · font-size: 32px / font-weight: 500"
-            d="col 1–7 · font-size: 40px / font-weight: 500"
-            className="mb-3"
-          />
+        <div className="col-span-4 lg:col-span-7">
+          <BlueprintNote className="mb-3 block md:hidden">
+            col 1–4 · font-size: 32px / font-weight: 500
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden md:block lg:hidden">
+            col 1–4 · font-size: 40px / font-weight: 500
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden lg:block">
+            col 1–7 · font-size: 40px / font-weight: 500
+          </BlueprintNote>
           <h1 className="text-[32px] font-medium leading-[1.25] tracking-[-0.02em] text-fg md:text-[40px] md:leading-[1.2]">
             {t('title')}
           </h1>
@@ -167,6 +171,7 @@ export function LabExplorer() {
       </header>
 
       <div className="mt-10 flex flex-col gap-6 md:mt-14 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2">
         <div
           className="flex flex-wrap gap-x-5 gap-y-2"
           role="tablist"
@@ -177,7 +182,7 @@ export function LabExplorer() {
               key={key}
               type="button"
               role="tab"
-              className="lab-filter pressable"
+              className="lab-filter"
               aria-selected={filter === key}
               onClick={() => onFilter(key)}
             >
@@ -185,10 +190,12 @@ export function LabExplorer() {
             </button>
           ))}
         </div>
+        <BlueprintNote>:hover → bg #232323 · #EDEDED</BlueprintNote>
+        </div>
 
         <div className="flex flex-col gap-2 md:items-end">
           <Bp
-            m="display: flex · flex-direction: column · gap: 14px"
+            m="display: flex · gap: 8px"
             d="display: flex · justify-between · items-center"
           />
           <div
@@ -198,10 +205,7 @@ export function LabExplorer() {
           >
             <button
               type="button"
-              className={cn(
-                'pressable',
-                view === 'gallery' ? 'text-fg' : 'text-fg-muted',
-              )}
+              className="lab-toggle"
               aria-pressed={view === 'gallery'}
               onClick={() => onView('gallery')}
             >
@@ -212,10 +216,7 @@ export function LabExplorer() {
             </span>
             <button
               type="button"
-              className={cn(
-                'pressable',
-                view === 'list' ? 'text-fg' : 'text-fg-muted',
-              )}
+              className="lab-toggle"
               aria-pressed={view === 'list'}
               onClick={() => onView('list')}
             >
@@ -244,7 +245,7 @@ export function LabExplorer() {
                     key={item.id}
                     className={cn('min-w-0', LAB_GALLERY[item.id].className)}
                   >
-                    <p className="lab-view-hint mb-2 hidden md:block" aria-hidden="true">
+                    <p className="lab-view-hint mb-2 hidden lg:block" aria-hidden="true">
                       {LAB_GALLERY[item.id].note}
                     </p>
                     <LabCard item={item} />
@@ -258,6 +259,9 @@ export function LabExplorer() {
                 d="display: flex · justify-between · border-bottom: 1px solid #2E2E2E · padding-block: 20px"
                 className="mb-3"
               />
+              <BlueprintNote className="mb-3 block">
+                :hover → bg #232323
+              </BlueprintNote>
               <div className="lab-list">
                 {items.map((item) => (
                   <LabRow key={item.id} item={item} />

@@ -27,8 +27,13 @@ export function CaseStudy({ project }: { project: WorkProject }) {
       </Link>
 
       <div className="site-grid mt-10 items-start gap-y-8">
-        <div className="col-span-4 md:col-span-7">
-          <Bp m="col 1–4" d="col 1–7" className="mb-2" />
+        <div className="col-span-4 lg:col-span-7">
+          <Bp
+            from="lg"
+            m="col 1–4"
+            d="col 1–7"
+            className="mb-2"
+          />
           <h1 className="text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">
             <BrandName
               name={t(`${project.i18nKey}.name`)}
@@ -49,14 +54,16 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           )}
         </div>
 
-        <BlueprintNote className="col-span-1 hidden md:block">
+        <BlueprintNote className="col-span-1 hidden lg:block">
           empty col 8
         </BlueprintNote>
 
-        <dl className="col-span-4 grid gap-4 border border-line p-5 md:col-span-4">
-          <BlueprintNote className="hidden md:block">
-            col 9–12 · border: 1px solid #2E2E2E · padding: 20px
-          </BlueprintNote>
+        <dl className="col-span-4 grid gap-4 border border-line p-5 lg:col-span-4">
+          <Bp
+            from="lg"
+            m="border: 1px solid #2E2E2E · padding: 20px"
+            d="col 9–12 · border: 1px solid #2E2E2E · padding: 20px"
+          />
           <div>
             <dt className="ed-meta">{tWork('role')}</dt>
             <dd className="mt-1 text-[16px]">{tCase('role')}</dd>
@@ -92,26 +99,37 @@ export function CaseStudy({ project }: { project: WorkProject }) {
       <div className="site-grid mt-12 md:mt-16">
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 md:col-span-12"
+          className="col-span-4 lg:col-span-12"
           ratio="16 / 9"
-          note="col 1–12 · aspect: 16/9 · bg: #232323"
+        />
+        <Bp
+          from="lg"
+          m="col 1–4 · aspect: 16/9 · bg: #232323"
+          d="col 1–12 · aspect: 16/9 · bg: #232323"
+          className="col-span-4 mt-2"
         />
       </div>
 
       <div className="mt-14 space-y-12 md:mt-20 md:space-y-16">
         {SECTIONS.map((section) => (
           <section key={section} className="site-grid items-start gap-y-3">
-            <h2 className="col-span-4 text-[22px] font-medium tracking-[-0.02em] md:col-span-3">
-              <BlueprintNote className="mb-2 hidden md:block">
+            <h2 className="col-span-4 text-[22px] font-medium tracking-[-0.02em] lg:col-span-3">
+              <BlueprintNote className="mb-2 block md:hidden">
+                col 1–4 · gap: 14px · line-height: 1.6
+              </BlueprintNote>
+              <BlueprintNote className="mb-2 hidden md:block lg:hidden">
+                col 1–4 · gap: 24px · line-height: 1.6
+              </BlueprintNote>
+              <BlueprintNote className="mb-2 hidden lg:block">
                 col 1–3
               </BlueprintNote>
               {CHAPTER[section]} {tWork(section)}
             </h2>
-            <BlueprintNote className="col-span-1 hidden md:block">
+            <BlueprintNote className="col-span-1 hidden lg:block">
               empty col 4
             </BlueprintNote>
-            <p className="col-span-4 max-w-[40em] text-[16px] leading-[1.6] text-fg-muted md:col-span-8">
-              <BlueprintNote className="mb-2 hidden md:block">
+            <p className="col-span-4 max-w-[40em] text-[16px] leading-[1.6] text-fg-muted lg:col-span-8">
+              <BlueprintNote className="mb-2 hidden lg:block">
                 col 5–12 · max-width: 40em · line-height: 1.6
               </BlueprintNote>
               {tCase(section)}
@@ -123,27 +141,27 @@ export function CaseStudy({ project }: { project: WorkProject }) {
       <div className="site-grid mt-14 items-start gap-y-6 md:mt-20">
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 md:col-span-6"
+          className="col-span-4 lg:col-span-6"
           ratio="4 / 3"
           note="col 1–6 · aspect: 4/3 · bg: #232323"
-          noteClassName="hidden md:block"
+          noteClassName="hidden lg:block"
         />
-        <BlueprintNote className="col-span-1 hidden md:block">
+        <BlueprintNote className="col-span-1 hidden lg:block">
           empty col 7
         </BlueprintNote>
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 md:col-span-5 md:col-start-8 md:mt-[88px]"
+          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-[88px]"
           ratio="4 / 3"
           note="col 8–12 · aspect: 4/3 · margin-top: 88px"
-          noteClassName="hidden md:block"
+          noteClassName="hidden lg:block"
         />
       </div>
 
       <div className="mt-16 border-t border-line pt-8 md:mt-20">
         <Bp
-          m="display: flex · border-top: 1px solid #2E2E2E · text-align: left"
-          d="display: flex · justify-between · border-top: 1px solid #2E2E2E"
+          m="display: flex · justify-end · text-align: right · border-top: 1px solid #2E2E2E"
+          d="display: flex · justify-end · text-align: right · border-top: 1px solid #2E2E2E"
           className="mb-3"
         />
         <p className="flex justify-end">

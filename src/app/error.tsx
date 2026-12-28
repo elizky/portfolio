@@ -10,7 +10,7 @@ export default function Error({ error }: { error: Error }) {
   return (
     <section className="section-pad">
       <div className="site-grid items-start gap-y-10">
-        <div className="col-span-4 md:col-span-7">
+        <div className="col-span-4 lg:col-span-7">
           <p className="ed-meta">500</p>
           <h1 className="mt-4 text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
             {t('title')}

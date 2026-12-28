@@ -8,7 +8,7 @@ import {
 } from '@/lib/site';
 import { CalLink } from '@/components/home/CalLink';
 import { CopyEmail } from '@/components/home/CopyEmail';
-import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+import { BlueprintNote } from '@/components/BlueprintNote';
 
 export function ContactBlock() {
   const t = useTranslations('contact');
@@ -19,21 +19,26 @@ export function ContactBlock() {
       className="section-pad scroll-anchor border-t border-line"
     >
       <div className="site-grid items-start">
-        <div className="col-span-4 md:col-span-4">
-          <Bp m="col 1–4" d="col 1–4" className="mb-2" />
+        <div className="col-span-4">
+          <BlueprintNote className="mb-2 block">col 1–4</BlueprintNote>
           <p className="ed-meta">{t('title')}</p>
           <h2 className="mt-4 text-[28px] font-medium tracking-[-0.02em] md:text-[40px] md:leading-[1.2]">
             {t('lead')}
           </h2>
         </div>
-        <BlueprintNote className="col-span-2 hidden md:block">
+        <BlueprintNote className="col-span-2 hidden lg:block">
           empty col 5–6
         </BlueprintNote>
-        <div className="col-span-4 mt-8 flex flex-col gap-3.5 md:col-span-6 md:mt-0 md:gap-6">
-          <Bp
-            m="display: flex · flex-direction: column · gap: 14px"
-            d="col 7–12 · display: flex · flex-direction: column · gap: 24px"
-          />
+        <div className="col-span-4 mt-8 flex flex-col gap-3.5 md:gap-6 lg:col-span-6 lg:mt-0">
+          <BlueprintNote className="block md:hidden">
+            display: flex · flex-direction: column · gap: 14px
+          </BlueprintNote>
+          <BlueprintNote className="hidden md:block lg:hidden">
+            display: flex · flex-direction: column · gap: 24px
+          </BlueprintNote>
+          <BlueprintNote className="hidden lg:block">
+            col 7–12 · display: flex · flex-direction: column · gap: 24px
+          </BlueprintNote>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <CalLink href={CAL_LINKS.min15}>{t('cal15')}</CalLink>
             <CalLink href={CAL_LINKS.min30}>{t('cal30')}</CalLink>

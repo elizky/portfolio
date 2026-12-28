@@ -18,7 +18,7 @@ export function CalLink({
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="ed-cta"
+      className="cta-dash"
       aria-busy={opening}
       onClick={() => {
         setOpening(true);

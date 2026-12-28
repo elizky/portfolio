@@ -43,7 +43,7 @@
   "hero": {
     "name": "Nicolás González",
     "alias": "Izky",
-    "lead": "Frontend engineer. I design and build web apps, small experiments with hardware, video and drawing.",
+    "lead": "Frontend engineer crafting minimal web products and playful side experiments.",
     "bookCall": "Book a call",
     "book15": "15 min",
     "book30": "30 min",
@@ -52,10 +52,12 @@
     "copyHint": ":click → clipboard · “Copied”",
     "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "downloadCv": "Download CV",
-    "nowLabel": "Now",
+    "nowLabel": "NOW",
     "nowRole": "Currently working at <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
-    "signature": "Signature"
+    "signature": "Signature",
+    "fantasmitaTitle": "Fantasmita — Sketchbook PNG",
+    "fantasmitaNote": "v1: signature · v2: click → chat"
   },
   "selectedWork": {
     "title": "Selected work",

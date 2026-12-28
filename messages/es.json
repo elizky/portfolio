@@ -43,19 +43,21 @@
   "hero": {
     "name": "Nicolás González",
     "alias": "Izky",
-    "lead": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
-    "bookCall": "Agendar una llamada",
+    "lead": "Ingeniero frontend creando productos web minimalistas y experimentos lúdicos.",
+    "bookCall": "Agendar llamada",
     "book15": "15 min",
     "book30": "30 min",
-    "copyEmail": "Copiar mail",
+    "copyEmail": "Copiar email",
     "copied": "Copiado",
     "copyHint": ":click → clipboard · “Copiado”",
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "downloadCv": "Descargar CV",
-    "nowLabel": "Ahora",
+    "nowLabel": "NOW",
     "nowRole": "Actualmente trabajo en <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
-    "signature": "Firma"
+    "signature": "Firma",
+    "fantasmitaTitle": "Fantasmita — Sketchbook PNG",
+    "fantasmitaNote": "v1: signature · v2: click → chat"
   },
   "selectedWork": {
     "title": "Trabajo seleccionado",
@@ -194,7 +196,7 @@
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "downloadCv": "Descargar CV"
+    "downloadCv": "Descargar CV (EN)"
   },
   "work": {
     "back": "Trabajo",

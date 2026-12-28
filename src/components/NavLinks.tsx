@@ -49,7 +49,7 @@ export function NavLinks({
   className,
   linkClassName,
 }: {
-  onNavigate?: () => void;
+  onNavigate?: (href: string) => void;
   className?: string;
   linkClassName?: string;
 }) {
@@ -78,12 +78,17 @@ export function NavLinks({
             onClick={(event) => {
               if (isHash && pathname === '/') {
                 event.preventDefault();
+                if (onNavigate) {
+                  onNavigate(item.href);
+                  return;
+                }
                 const nextHash = item.href.slice(1);
                 scrollToHash(nextHash);
                 window.history.replaceState(null, '', item.href);
                 window.dispatchEvent(new HashChangeEvent('hashchange'));
+                return;
               }
-              onNavigate?.();
+              onNavigate?.(item.href);
             }}
           >
             {label}

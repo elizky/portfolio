@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-line">
       <div className="site-container py-8 md:py-9">
         <Bp
-          m="border-top: 1px solid #2E2E2E · padding-block: 32px · display: flex · flex-direction: column"
+          m="border-t · flex-col · py 32"
           d="border-top: 1px solid #2E2E2E · padding-block: 36px · display: flex · justify-between"
           className="mb-4"
         />

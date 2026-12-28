@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Locale } from '@/lib/config';
 import { setUserLocale } from '@/lib/service';
@@ -53,6 +53,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const tHero = useTranslations('hero');
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const pendingHash = useRef<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -75,6 +76,16 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     return () => {
       html.style.overflow = previousHtml;
       body.style.overflow = previousBody;
+      const id = pendingHash.current;
+      pendingHash.current = null;
+      if (id) {
+        requestAnimationFrame(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+          window.history.replaceState(null, '', `/#${id}`);
+          window.dispatchEvent(new HashChangeEvent('hashchange'));
+        });
+        return;
+      }
       window.scrollTo(0, scrollY);
     };
   }, [open]);
@@ -89,6 +100,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   }, []);
 
   const close = () => setOpen(false);
+
+  function onOverlayNavigate(href: string) {
+    if (href.startsWith('/#') && window.location.pathname === '/') {
+      pendingHash.current = href.slice(2);
+    }
+    setOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-30 bg-bg">
@@ -123,7 +141,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       <div className={cn('site-container', open && 'invisible')} aria-hidden={open}>
         <div className="border-b border-line" />
         <Bp
-          m="position: sticky · top: 0 · display: flex · justify-between · items-center · height: 72px"
+          m="sticky · flex · h 72"
           d="position: sticky · top: 0 · display: flex · justify-between · items-center · height: 88px"
           className="py-1"
         />
@@ -163,7 +181,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               </BlueprintNote>
               <div className="grid min-h-0 grid-cols-4 gap-[14px]">
                 <NavLinks
-                  onNavigate={close}
+                  onNavigate={onOverlayNavigate}
                   className="col-span-3 flex flex-col gap-5"
                   linkClassName="menu-overlay-link"
                 />

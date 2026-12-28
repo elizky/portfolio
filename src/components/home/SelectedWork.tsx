@@ -66,12 +66,12 @@ const SECONDARY_LAYOUT: Record<
   { className: string; ratio: string; note: string }
 > = {
   calculizky: {
-    className: 'col-span-4 md:col-span-5',
+    className: 'col-span-4 lg:col-span-5',
     ratio: '4 / 5',
     note: 'col 1–5 · aspect: 4/5 · bg: #232323',
   },
   bitacorizky: {
-    className: 'col-span-4 md:col-span-6 md:col-start-7 md:mt-24',
+    className: 'col-span-4 lg:col-span-6 lg:col-start-7 lg:mt-24',
     ratio: '16 / 10',
     note: 'empty col 6 · col 7–12 · aspect: 16/10 · margin-top: 96px',
   },
@@ -82,17 +82,17 @@ const INDEX_OTHER_LAYOUT: Record<
   { className: string; ratio: string; note: string }
 > = {
   dividizky: {
-    className: 'col-span-4 md:col-span-6',
+    className: 'col-span-4 lg:col-span-6',
     ratio: '16 / 10',
     note: 'col 1–6 · aspect: 16/10 · bg: #232323',
   },
   'fondo-agencia': {
-    className: 'col-span-4 md:col-span-5 md:col-start-8 md:mt-[88px]',
+    className: 'col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-[88px]',
     ratio: '4 / 3',
     note: 'empty col 7 · col 8–12 · aspect: 4/3 · margin-top: 88px',
   },
   fulbito: {
-    className: 'col-span-4 md:col-span-7 md:col-start-2 md:mt-16',
+    className: 'col-span-4 lg:col-span-7 lg:col-start-2 lg:mt-16',
     ratio: '16 / 10',
     note: 'col 2–8 · aspect: 16/10 · bg: #232323 · margin-top: 64px',
   },
@@ -162,12 +162,16 @@ export function SelectedWork({
     >
       {isIndex ? (
         <div className="site-grid">
-          <div className="col-span-4 md:col-span-7">
-            <Bp
-              m="col 1–4 · font-size: 32px / font-weight: 500 · padding-top: 48px"
-              d="col 1–7 · font-size: 40px / font-weight: 500 · padding-top: 72px"
-              className="mb-3"
-            />
+          <div className="col-span-4 lg:col-span-7">
+            <BlueprintNote className="mb-3 block md:hidden">
+              col 1–4 · font-size: 32px / font-weight: 500 · padding-top: 48px
+            </BlueprintNote>
+            <BlueprintNote className="mb-3 hidden md:block lg:hidden">
+              col 1–4 · font-size: 40px / font-weight: 500 · padding-top: 72px
+            </BlueprintNote>
+            <BlueprintNote className="mb-3 hidden lg:block">
+              col 1–7 · font-size: 40px / font-weight: 500 · padding-top: 72px
+            </BlueprintNote>
             <Heading className="text-[32px] font-medium leading-[1.25] tracking-[-0.02em] md:text-[40px] md:leading-[1.2]">
               {t('indexTitle')}
             </Heading>
@@ -187,31 +191,37 @@ export function SelectedWork({
             </Link>
           </div>
           <Bp
-            m="display: flex · justify-between · items-baseline · gap: 14px · bg: #1C1C1C · safe-margin: 20px"
+            m="display: flex · justify-between · items-baseline · gap: 14px · bg: #1C1C1C"
             d="display: flex · justify-between · items-baseline · gap: 24px · bg: #1C1C1C"
             className="mt-2"
           />
-          <BlueprintNote className="mt-1 hidden md:block min-[1440px]:hidden">
+          <BlueprintNote className="bp-safe-20 mt-1">
+            safe-margin: 20px
+          </BlueprintNote>
+          <BlueprintNote className="bp-safe-32 mt-1">
             safe-margin: 32px
           </BlueprintNote>
-          <BlueprintNote className="mt-1 hidden min-[1440px]:block">
+          <BlueprintNote className="bp-safe-180 mt-1">
             safe-margin: 180px
           </BlueprintNote>
         </>
       )}
 
       {featured ? (
-        <article className="site-grid mt-10 items-start gap-y-6 md:mt-14">
+        <article className="work-card site-grid mt-10 items-start gap-y-6 md:mt-14">
           <MediaSlot
             label={shot}
-            className="col-span-4 md:col-span-8"
+            className="col-span-4 lg:col-span-8"
             note="col 1–8 · aspect: 16/10 · bg: #232323"
-            noteClassName="hidden md:block"
+            noteClassName="hidden lg:block"
           />
-          <BlueprintNote className="col-span-1 hidden md:block">
+          <BlueprintNote className="col-span-1 hidden lg:block">
             empty col 9
           </BlueprintNote>
-          <div className="col-span-4 md:col-span-3">
+          <div className="col-span-4 lg:col-span-3">
+            <BlueprintNote className="mb-2 hidden lg:block">
+              :hover → border #525252
+            </BlueprintNote>
             <CopyBlock project={featured} featured />
           </div>
         </article>
@@ -220,17 +230,17 @@ export function SelectedWork({
       <div className="site-grid mt-16 items-start gap-y-12 md:mt-20">
         {secondaryWork.map((project) => {
           const layout = SECONDARY_LAYOUT[project.slug] ?? {
-            className: 'col-span-4 md:col-span-6',
+            className: 'col-span-4 lg:col-span-6',
             ratio: '16 / 10',
             note: '16:10 · bg: #232323',
           };
           return (
-            <article key={project.slug} className={layout.className}>
+            <article key={project.slug} className={cn('work-card', layout.className)}>
               <MediaSlot
                 label={shot}
                 ratio={layout.ratio}
                 note={layout.note}
-                noteClassName="hidden md:block"
+                noteClassName="hidden lg:block"
               />
               <CopyBlock project={project} />
             </article>
@@ -242,17 +252,17 @@ export function SelectedWork({
         <div className="site-grid mt-16 items-start gap-y-12 md:mt-20">
           {otherWork.map((project) => {
             const layout = INDEX_OTHER_LAYOUT[project.slug] ?? {
-              className: 'col-span-4 md:col-span-6',
+              className: 'col-span-4 lg:col-span-6',
               ratio: '16 / 10',
               note: 'bg: #232323',
             };
             return (
-              <article key={project.slug} className={layout.className}>
+              <article key={project.slug} className={cn('work-card', layout.className)}>
                 <MediaSlot
                   label={shot}
                   ratio={layout.ratio}
                   note={layout.note}
-                  noteClassName="hidden md:block"
+                  noteClassName="hidden lg:block"
                 />
                 <CopyBlock project={project} />
               </article>

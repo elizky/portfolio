@@ -126,7 +126,7 @@ assert.equal(srcBlob.toLowerCase().includes('tongapp'), false);
 assert.equal(srcBlob.toLowerCase().includes('kinecta.izky'), false);
 assert.equal(srcBlob.includes('mailto:${SITE_EMAIL}'), true);
 assert.equal(
-  (srcBlob.match(/mailto:\$\{SITE_EMAIL\}/g) || []).length >= 2,
+  (srcBlob.match(/mailto:\$\{SITE_EMAIL\}/g) || []).length >= 1,
   true,
 );
 
@@ -134,8 +134,14 @@ const en = JSON.parse(
   readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8'),
 ) as {
   lab: { izkito: { detail: string }; lead: string; viewHint: string };
-  contact: { lead: string };
-  hero: { copyEmail: string; copyHint: string };
+  contact: { lead: string; downloadCv: string };
+  hero: {
+    copyEmail: string;
+    copyHint: string;
+    lead: string;
+    bookCall: string;
+    nowLabel: string;
+  };
   notFound: { link: string };
   selectedWork: { allWork: string };
 };
@@ -143,8 +149,14 @@ const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
 ) as {
   lab: { izkito: { detail: string }; lead: string; viewHint: string };
-  contact: { lead: string };
-  hero: { copyEmail: string; copyHint: string };
+  contact: { lead: string; downloadCv: string };
+  hero: {
+    copyEmail: string;
+    copyHint: string;
+    lead: string;
+    bookCall: string;
+    nowLabel: string;
+  };
   notFound: { link: string };
   selectedWork: { allWork: string };
 };
@@ -169,7 +181,28 @@ assert.equal(
   'Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.',
 );
 assert.equal(en.hero.copyEmail, 'Copy email');
-assert.equal(es.hero.copyEmail, 'Copiar mail');
+assert.equal(es.hero.copyEmail, 'Copiar email');
+assert.equal(
+  en.hero.lead,
+  'Frontend engineer crafting minimal web products and playful side experiments.',
+);
+assert.equal(
+  es.hero.lead,
+  'Ingeniero frontend creando productos web minimalistas y experimentos lúdicos.',
+);
+assert.equal(es.hero.bookCall, 'Agendar llamada');
+assert.equal(en.hero.nowLabel, 'NOW');
+assert.equal(en.hero.fantasmitaTitle, 'Fantasmita — Sketchbook PNG');
+assert.equal(en.hero.fantasmitaNote, 'v1: signature · v2: click → chat');
+const heroSrc = readFileSync(
+  new URL('../src/components/home/Hero.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(heroSrc.includes('col 9–12 · +56'), true);
+assert.equal(heroSrc.includes('lg:mt-14'), true);
+assert.equal(heroSrc.includes('sr-only'), true);
+assert.equal(heroSrc.includes('mailto:'), false);
+assert.equal(heroSrc.includes('fantasmita-thumb'), true);
 
 const messagesBlob = `${JSON.stringify(en)}\n${JSON.stringify(es)}`;
 assert.equal(messagesBlob.toLowerCase().includes('oled'), false);
@@ -250,6 +283,10 @@ assert.equal(caseStudy.includes("context: '01'"), true);
 assert.equal(caseStudy.includes('col 9–12 · border: 1px solid #2E2E2E'), true);
 assert.equal(caseStudy.includes('aspect: 16/9'), true);
 assert.equal(caseStudy.includes('margin-top: 88px'), true);
+assert.equal(caseStudy.includes('col 1–4 · gap: 14px · line-height: 1.6'), true);
+assert.equal(caseStudy.includes('justify-end · text-align: right'), true);
+assert.equal(caseStudy.includes('col 1–4 · aspect: 16/9'), true);
+assert.equal(caseStudy.includes('hidden lg:block'), true);
 
 const labExplorer = readFileSync(
   new URL('../src/components/lab/LabExplorer.tsx', import.meta.url),
@@ -263,6 +300,15 @@ assert.match(css, /\.bp-note \{[\s\S]*font-size: 10px/);
 assert.match(css, /\.bp-note \{[\s\S]*pointer-events: none/);
 assert.match(css, /\.bp-note \{[\s\S]*user-select: none/);
 assert.match(css, /\.ed-btn:hover[\s\S]*background: #ffffff/);
+assert.match(css, /button:not\(:disabled\),\s*a\[href\]/);
+assert.match(css, /\.bp-safe-180/);
+assert.match(css, /\.brand-letter::first-letter/);
+assert.match(css, /cursor: pointer/);
+assert.match(css, /outline: 1px solid #ededed/);
+assert.equal(es.contact.downloadCv, 'Descargar CV (EN)');
+assert.equal(selectedWork.includes('bp-safe-180'), true);
+assert.equal(header.includes('pendingHash'), true);
+assert.equal(labExplorer.includes('display: flex · gap: 8px'), true);
 
 const ds = readFileSync(
   new URL('../src/components/lab/DesignSystem.tsx', import.meta.url),

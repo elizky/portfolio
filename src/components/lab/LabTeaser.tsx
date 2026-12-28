@@ -12,8 +12,8 @@ export function LabTeaser() {
   return (
     <section className="lab-teaser">
       <div className="site-grid items-start">
-        <div className="col-span-4 md:col-span-3">
-          <Bp m="col 1–4" d="col 1–3" className="mb-3" />
+        <div className="col-span-4 lg:col-span-3">
+          <Bp from="lg" m="col 1–4" d="col 1–3" className="mb-3" />
           <p className="text-[20px] font-normal leading-[1.45] text-fg">
             {t('lead')}
           </p>
@@ -21,15 +21,19 @@ export function LabTeaser() {
             {t('goToLab')}
           </Link>
         </div>
-        <BlueprintNote className="col-span-1 hidden md:block">
+        <BlueprintNote className="col-span-1 hidden lg:block">
           empty col 4
         </BlueprintNote>
-        <div className="col-span-4 mt-10 md:col-span-8 md:mt-0">
-          <Bp
-            m="grid · gap: 14px"
-            d="col 5–12 · grid · gap: 24px"
-            className="mb-3"
-          />
+        <div className="col-span-4 mt-10 lg:col-span-8 lg:mt-0">
+          <BlueprintNote className="mb-3 block md:hidden">
+            grid · gap: 14px
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden md:block lg:hidden">
+            grid · gap: 24px
+          </BlueprintNote>
+          <BlueprintNote className="mb-3 hidden lg:block">
+            col 5–12 · grid · gap: 24px
+          </BlueprintNote>
           <ul className="grid grid-cols-2 gap-[var(--grid-gutter)] md:grid-cols-3">
             {featured.map((item) => (
               <li key={item.id} className="min-w-0">
