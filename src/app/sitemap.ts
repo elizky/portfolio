@@ -1,12 +1,12 @@
 import { MetadataRoute } from 'next';
-import { sideProjects } from '@/lib/data';
+import { WORK } from '@/lib/work';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
   const origin = 'https://www.izky.dev';
 
-  const projectUrls = sideProjects.map((project) => ({
-    url: `${origin}/projects/${project.slug}`,
+  const workUrls = WORK.map((project) => ({
+    url: `${origin}/work/${project.slug}`,
     lastModified: currentDate,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
@@ -26,11 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${origin}/projects`,
+      url: `${origin}/work`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
-    ...projectUrls,
+    ...workUrls,
   ];
 }

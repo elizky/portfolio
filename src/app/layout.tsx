@@ -108,9 +108,7 @@ export default async function RootLayout({
               <SiteHeader locale={locale} />
               <ColumnRuler />
               <main className="flex-1">
-                <div className="site-container py-8">
-                  <div className="mx-auto max-w-xl">{children}</div>
-                </div>
+                <div className="site-container">{children}</div>
               </main>
               <Footer />
             </div>
