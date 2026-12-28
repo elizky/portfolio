@@ -6,11 +6,12 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslations } from 'next-intl';
 import { Locale } from '@/lib/config';
-import { NAV_ITEMS } from '@/lib/nav';
 import { setUserLocale } from '@/lib/service';
 import { cn } from '@/lib/utils';
+import { NavLinks } from '@/components/NavLinks';
 
 const emptySubscribe = () => () => {};
+const DESKTOP_NAV = '(min-width: 768px)';
 
 function ThemeToggle({
   lightLabel,
@@ -36,7 +37,7 @@ function ThemeToggle({
         setTheme(isLight ? 'dark' : 'light');
       }}
     >
-      {isLight ? <Sun className="size-4" /> : <Moon className="size-4" />}
+      {isLight ? <Moon className="size-4" /> : <Sun className="size-4" />}
     </button>
   );
 }
@@ -73,47 +74,6 @@ function LocaleSwitch({ locale }: { locale: Locale }) {
   );
 }
 
-function NavLinks({
-  onNavigate,
-  className,
-}: {
-  onNavigate?: () => void;
-  className?: string;
-}) {
-  const t = useTranslations('nav');
-
-  return (
-    <nav className={className} aria-label={t('label')}>
-      {NAV_ITEMS.map((item) => {
-        const label = t(item.key);
-        if ('download' in item && item.download) {
-          return (
-            <a
-              key={item.key}
-              href={item.href}
-              download
-              className="nav-link"
-              onClick={onNavigate}
-            >
-              {label}
-            </a>
-          );
-        }
-        return (
-          <Link
-            key={item.key}
-            href={item.href}
-            className="nav-link"
-            onClick={onNavigate}
-          >
-            {label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = useTranslations('nav');
   const [open, setOpen] = useState(false);
@@ -130,12 +90,26 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const html = document.documentElement;
+    const body = document.body;
+    const previousHtml = html.style.overflow;
+    const previousBody = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = previous;
+      html.style.overflow = previousHtml;
+      body.style.overflow = previousBody;
     };
   }, [open]);
+
+  useEffect(() => {
+    const media = window.matchMedia(DESKTOP_NAV);
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
 
   const close = () => setOpen(false);
 
@@ -147,7 +121,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       >
         <Link
           href="/"
-          className="nav-link text-[18px] font-semibold tracking-[-0.02em]"
+          className="brand-link"
           onClick={close}
         >
           Izky

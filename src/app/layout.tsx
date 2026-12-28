@@ -10,6 +10,7 @@ import { ThemeProvider } from '@/lib/theme-provider';
 import { SiteHeader } from '@/components/SiteHeader';
 import Footer from '@/components/Footer';
 import { GridGuides } from '@/components/GridGuides';
+import { ColumnRuler } from '@/components/ColumnRuler';
 import { Locale } from '@/lib/config';
 
 const sans = Schibsted_Grotesk({
@@ -105,6 +106,7 @@ export default async function RootLayout({
             <GridGuides />
             <div className="relative z-10 flex min-h-screen flex-col">
               <SiteHeader locale={locale} />
+              <ColumnRuler />
               <main className="flex-1">
                 <div className="site-container py-8">
                   <div className="mx-auto max-w-xl">{children}</div>

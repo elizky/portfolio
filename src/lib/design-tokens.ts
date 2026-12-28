@@ -19,7 +19,7 @@ export const designTokens = {
     },
     mobile: {
       columns: 4,
-      gutter: '16px',
+      gutter: '14px',
     },
   },
   gaps: {
