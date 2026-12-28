@@ -16,6 +16,7 @@ export default function NotFound() {
   const t = useTranslations("notFound");
 
   return (
+    <div className="mx-auto max-w-xl py-8">
     <Card className="space-y-8 pb-6 container m-auto">
       <PersonalInfo />
       <div className="flex flex-col gap-4 py-32 text-center">
@@ -31,5 +32,6 @@ export default function NotFound() {
         <FollowMe2 />
       </section>
     </Card>
+    </div>
   );
 }

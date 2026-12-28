@@ -132,42 +132,40 @@
   "hero": {
     "name": "Nicolás González",
     "alias": "Izky",
-    "lead": "Frontend engineer. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
+    "lead": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
     "bookCall": "Agendar una llamada",
+    "book15": "15 min",
+    "book30": "30 min",
     "copyEmail": "Copiar mail",
     "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "downloadCv": "Descargar CV",
-    "nowLabel": "Now",
+    "nowLabel": "Ahora",
     "nowRole": "Actualmente trabajo en Harley-Davidson",
     "nowPlace": "Córdoba, Argentina",
     "signature": "Firma"
   },
   "selectedWork": {
-    "title": "Selected work",
+    "title": "Trabajo seleccionado",
+    "other": "Otros proyectos",
     "kinecta": {
       "name": "Kinecta",
       "tagline": "Entrenamiento adaptativo para kinesiología",
-      "description": "Aplicación web clínica en producción para que fisioterapeutas gestionen pacientes, planes de entrenamiento e historiales de sesiones, mientras los pacientes registran sus ejercicios con datos obligatorios y comentarios. Reemplaza el seguimiento en Excel con validaciones y controles para mejorar la adherencia y evitar la pérdida de información.",
-      "href": "/work/kinecta",
-      "stack": "Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth"
+      "description": "Aplicación web clínica en producción para que fisioterapeutas gestionen pacientes, planes de entrenamiento e historiales de sesiones, mientras los pacientes registran sus ejercicios con datos obligatorios y comentarios. Reemplaza el seguimiento en Excel con validaciones y controles para mejorar la adherencia y evitar la pérdida de información."
     },
     "calculizky": {
       "name": "Calculizky",
       "tagline": "App de finanzas personales",
-      "description": "Registrá ingresos y gastos en segundos con categorías, cuotas de tarjeta (Tarjetizky), ARS/USD/cripto, gráficos interactivos y exportación a CSV/XLSM.",
-      "url": "https://www.calculizky.com"
+      "description": "Registrá ingresos y gastos en segundos con categorías, cuotas de tarjeta (Tarjetizky), ARS/USD/cripto, gráficos interactivos y exportación a CSV/XLSM."
     },
     "bitacorizky": {
       "name": "Bitacorizky",
       "tagline": "Diario digital",
-      "description": "Un diario digital privado para escribir entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
-      "url": "https://www.bitacorizky.com",
-      "stack": "Next.js · TypeScript · Tailwind CSS · Auth.js · Prisma · PostgreSQL (Neon)"
+      "description": "Un diario digital privado para escribir entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura."
     },
     "dividizky": {
       "name": "Dividizky",
-      "description": "Divide gastos compartidos entre amigos y calcula quién le paga a quién, listo para compartir por WhatsApp.",
-      "url": "https://dividizky.izky.dev"
+      "description": "Divide gastos compartidos entre amigos y calcula quién le paga a quién, listo para compartir por WhatsApp."
     },
     "fondoAgencia": {
       "name": "Fondo Agencia",
@@ -181,7 +179,9 @@
     }
   },
   "lab": {
+    "title": "Lab",
     "lead": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "cta": "Entrar al lab",
     "izkito": {
       "name": "Izkito",
       "detail": "Waveshare ESP32-S3 touch LCD"
@@ -206,9 +206,77 @@
     }
   },
   "contact": {
+    "title": "Contacto",
     "lead": "Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.",
     "email": "nigd22@gmail.com",
-    "cal15": "soyelizky/15min",
-    "cal30": "soyelizky/30min"
+    "cal15": "15 min",
+    "cal30": "30 min",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "work": {
+    "back": "Trabajo",
+    "next": "Siguiente caso",
+    "live": "Sitio",
+    "caseStudy": "Caso",
+    "featured": "Destacado",
+    "role": "Rol",
+    "year": "Año",
+    "stack": "Stack",
+    "screenshot": "Captura",
+    "context": "Contexto",
+    "problem": "Problema",
+    "built": "Qué construí",
+    "outcome": "Resultado"
+  },
+  "cases": {
+    "kinecta": {
+      "role": "Diseño e ingeniería",
+      "year": "2025",
+      "context": "Una aplicación web clínica en producción para fisioterapeutas y sus pacientes — no es una app de fitness genérica. El fisio gestiona pacientes, planes e historiales; el paciente registra cada ejercicio con datos obligatorios y comentarios.",
+      "problem": "El Excel compartido no tenía validaciones. Los datos clínicos (cargas, RPE, RIR, sensaciones) se podían editar por error o perder, y el registro dependía por completo de la disciplina del paciente.",
+      "built": "Lado fisio: pacientes, historial clínico, planes y días, biblioteca de ejercicios con YouTube, drag-and-drop, RPE/RIR, superseries, baja lógica de ejercicios e historial comparativo de carga y sensación. Lado paciente: entrenamiento ejercicio a ejercicio con datos obligatorios, motivo de salteo, retomar a mitad de sesión, resumen 1–10 con comentarios, y aviso de fin de plan.",
+      "outcome": "En producción y en evolución. El Excel queda reemplazado por un flujo clínico validado y trazable."
+    },
+    "calculizky": {
+      "role": "Diseño e ingeniería",
+      "year": "En curso",
+      "context": "Una app de finanzas personales para registrar plata en ARS, USD y cripto, incluidas las cuotas de tarjeta (Tarjetizky).",
+      "problem": "Las planillas son lentas para el día a día. La mayoría de las apps no cubren cuotas, monedas mixtas o una exportación limpia.",
+      "built": "Carga rápida de ingresos y gastos con categorías, cuotas en Tarjetizky, multi-moneda, gráficos interactivos y exportación a CSV/XLSM. Auth y datos con NextAuth, Prisma y PostgreSQL (Neon).",
+      "outcome": "En calculizky.com. Se usa todos los días; no es un demo."
+    },
+    "bitacorizky": {
+      "role": "Diseño e ingeniería",
+      "year": "En curso",
+      "context": "Un diario digital privado para entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
+      "problem": "Los diarios en papel se pierden o se rompen. Muchos diarios digitales son demasiado sociales o flojos de privacidad.",
+      "built": "Entradas privadas con fotos y ubicación, más estadísticas de hábitos y rachas. Next.js, Auth.js, Prisma y PostgreSQL (Neon) — sin Firebase.",
+      "outcome": "En bitacorizky.com. Un lugar quieto para escribir, con registro de dónde y con qué frecuencia."
+    },
+    "dividizky": {
+      "role": "Diseño e ingeniería",
+      "year": "En curso",
+      "context": "Una herramienta chica que divide gastos compartidos entre amigos y muestra quién le paga a quién, lista para mandar por WhatsApp.",
+      "problem": "Después de una cena o un viaje, alguien siempre pagó de más. Hacer las cuentas en el grupo es un lío.",
+      "built": "Agregar personas y gastos, calcular el saldo y compartir el resultado por WhatsApp. Next.js y next-intl, en un subdominio de izky.dev.",
+      "outcome": "Sirve en el momento exacto de saldar. No pide cuenta."
+    },
+    "fondo-agencia": {
+      "role": "Cofundador",
+      "year": "En curso",
+      "context": "Una agencia de marcas y landings que tenemos con un amigo.",
+      "problem": "Amigos y negocios chicos necesitaban identidad y una landing sin el proceso inflado de una agencia grande.",
+      "built": "Una práctica de agencia enfocada en desarrollo de marcas y páginas de aterrizaje.",
+      "outcome": "Trabajo de estudio en curso. Solo caso de estudio — sin URL de producto público."
+    },
+    "fulbito": {
+      "role": "Diseño e ingeniería",
+      "year": "En curso",
+      "context": "Fútbol 7 entre amigos: equipos parejos, fechas y goles.",
+      "problem": "Armar el semanal en un chat no deja equipos justos ni anota quién metió.",
+      "built": "Una herramienta de grupo privado para equipos balanceados, fechas y goles.",
+      "outcome": "La usa el grupo. Sin URL pública."
+    }
   }
 }

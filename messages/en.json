@@ -134,8 +134,11 @@
     "alias": "Izky",
     "lead": "Frontend engineer. I design and build web apps, small experiments with hardware, video and drawing.",
     "bookCall": "Book a call",
+    "book15": "15 min",
+    "book30": "30 min",
     "copyEmail": "Copy email",
     "copied": "Copied",
+    "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "downloadCv": "Download CV",
     "nowLabel": "Now",
     "nowRole": "Currently working at Harley-Davidson",
@@ -144,30 +147,25 @@
   },
   "selectedWork": {
     "title": "Selected work",
+    "other": "Other projects",
     "kinecta": {
       "name": "Kinecta",
       "tagline": "Adaptive training for physiotherapy",
-      "description": "Production clinical web app for physiotherapists to manage patients, training plans and session history, while patients log exercises with required data and notes. Replaces shared Excel sheets with validations and controls to improve adherence and prevent data loss.",
-      "href": "/work/kinecta",
-      "stack": "Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth"
+      "description": "Production clinical web app for physiotherapists to manage patients, training plans and session history, while patients log exercises with required data and notes. Replaces shared Excel sheets with validations and controls to improve adherence and prevent data loss."
     },
     "calculizky": {
       "name": "Calculizky",
       "tagline": "Personal finance app",
-      "description": "Track income and expenses in seconds with categories, credit card installments (Tarjetizky), ARS/USD/crypto, interactive charts, and CSV/XLSM export.",
-      "url": "https://www.calculizky.com"
+      "description": "Track income and expenses in seconds with categories, credit card installments (Tarjetizky), ARS/USD/crypto, interactive charts, and CSV/XLSM export."
     },
     "bitacorizky": {
       "name": "Bitacorizky",
       "tagline": "Digital journal",
-      "description": "A private digital journal to write daily entries with photos and location tagging, plus stats on streaks, places and writing habits.",
-      "url": "https://www.bitacorizky.com",
-      "stack": "Next.js · TypeScript · Tailwind CSS · Auth.js · Prisma · PostgreSQL (Neon)"
+      "description": "A private digital journal to write daily entries with photos and location tagging, plus stats on streaks, places and writing habits."
     },
     "dividizky": {
       "name": "Dividizky",
-      "description": "Splits shared expenses among friends and calculates who pays whom, ready to share via WhatsApp.",
-      "url": "https://dividizky.izky.dev"
+      "description": "Splits shared expenses among friends and calculates who pays whom, ready to share via WhatsApp."
     },
     "fondoAgencia": {
       "name": "Fondo Agencia",
@@ -181,7 +179,9 @@
     }
   },
   "lab": {
+    "title": "Lab",
     "lead": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
+    "cta": "Enter the lab",
     "izkito": {
       "name": "Izkito",
       "detail": "Waveshare ESP32-S3 touch LCD"
@@ -206,9 +206,77 @@
     }
   },
   "contact": {
+    "title": "Contact",
     "lead": "Book a call or email me. I'm also on LinkedIn and GitHub.",
     "email": "nigd22@gmail.com",
-    "cal15": "soyelizky/15min",
-    "cal30": "soyelizky/30min"
+    "cal15": "15 min",
+    "cal30": "30 min",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "work": {
+    "back": "Work",
+    "next": "Next case",
+    "live": "Live",
+    "caseStudy": "Case study",
+    "featured": "Featured",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "screenshot": "Screenshot",
+    "context": "Context",
+    "problem": "Problem",
+    "built": "What I built",
+    "outcome": "Outcome"
+  },
+  "cases": {
+    "kinecta": {
+      "role": "Design & engineering",
+      "year": "2025",
+      "context": "A production clinical web app for physiotherapists and their patients — not a generic fitness app. Physios manage patients, training plans and session history; patients log each exercise with required data and notes.",
+      "problem": "Shared Excel tracking had no validations. Clinical data (loads, RPE, RIR, feelings) could be edited by accident or lost, and the whole record depended on patient discipline.",
+      "built": "Physio side: patients, clinical history, plans and days, a YouTube exercise library, drag-and-drop ordering, RPE/RIR, supersets, soft-delete for exercises, and comparative load and feeling history. Patient side: exercise-by-exercise workouts with required data, a skip reason, resume mid-session, a 1–10 session summary with comments, and an end-of-plan notice.",
+      "outcome": "In production and still evolving. Excel is replaced by a validated, traceable clinical flow."
+    },
+    "calculizky": {
+      "role": "Design & engineering",
+      "year": "Ongoing",
+      "context": "A personal finance app to track money across ARS, USD and crypto, including Argentine credit-card installments (Tarjetizky).",
+      "problem": "Spreadsheets are slow for daily capture. Most finance apps skip cuotas, mixed currencies, or a clean export.",
+      "built": "Fast income and expense capture with categories, Tarjetizky installments, multi-currency, interactive charts, and CSV/XLSM export. Auth and data on NextAuth, Prisma and PostgreSQL (Neon).",
+      "outcome": "Live at calculizky.com. A daily driver for personal finance, not a demo."
+    },
+    "bitacorizky": {
+      "role": "Design & engineering",
+      "year": "Ongoing",
+      "context": "A private digital journal for daily entries with photos and location, plus stats on streaks, places and writing habits.",
+      "problem": "Paper journals get lost or damaged. Many digital journals are either too social or too weak on privacy.",
+      "built": "Private entries with photos and location tagging, plus habit and streak stats. Next.js, Auth.js, Prisma and PostgreSQL (Neon) — no Firebase.",
+      "outcome": "Live at bitacorizky.com. A quiet place to write, with a record of where and how often."
+    },
+    "dividizky": {
+      "role": "Design & engineering",
+      "year": "Ongoing",
+      "context": "A small tool that splits shared expenses among friends and shows who pays whom, ready to send on WhatsApp.",
+      "problem": "After a dinner or a trip, someone always paid more. Doing the math in the group chat is messy.",
+      "built": "Add people and expenses, compute the settlement, share the result via WhatsApp. Next.js and next-intl, on an izky.dev subdomain.",
+      "outcome": "A tool for the exact moment you need to settle up. No account required."
+    },
+    "fondo-agencia": {
+      "role": "Co-founder",
+      "year": "Ongoing",
+      "context": "A brand and landing-page studio I co-run with a friend.",
+      "problem": "Friends and small businesses needed identity and a landing without a bloated agency process.",
+      "built": "An agency practice focused on brand development and landing pages.",
+      "outcome": "Ongoing studio work. Case study only — no public product URL."
+    },
+    "fulbito": {
+      "role": "Design & engineering",
+      "year": "Ongoing",
+      "context": "Football 7 with friends: balanced teams, matchdays and goals.",
+      "problem": "Organizing weekly 7-a-side in a chat does not keep teams fair or record who scored.",
+      "built": "A private group tool for balanced teams, matchdays and goals.",
+      "outcome": "Used by the group. No public URL."
+    }
   }
 }

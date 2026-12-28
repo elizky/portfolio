@@ -137,6 +137,21 @@ export const designTokens = {
     bg: { dark: '#1C1C1C', light: '#FAFAFA' },
     surface: { dark: '#232323', light: '#F2F2F2' },
     annotationColor: '#525252',
+    readableMeta: '#9B9B9B',
+  },
+  /**
+   * First-letter brand accents (POR-002). Fondo Agencia stays neutral.
+   * Product primaries: Kinecta/tongapp #70CBFF, Calculizky/Gastizky violet,
+   * Bitacorizky #F97316, Fulbito nature green, Dividizky/Izkito green.
+   */
+  brand: {
+    kinecta: '#70CBFF',
+    calculizky: '#7C3AED',
+    bitacorizky: '#F97316',
+    gastizky: '#7C3AED',
+    izkito: '#22C55E',
+    fulbito: '#3D7A47',
+    dividizky: '#22C55E',
   },
   colors: {
     dark: {
