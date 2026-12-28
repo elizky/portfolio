@@ -24,8 +24,8 @@ function isActive(href: string, pathname: string, hash: string) {
   if (href.startsWith('/#')) {
     return pathname === '/' && hash === href.slice(1);
   }
-  if (href === '/work') {
-    return pathname === '/work' || pathname.startsWith('/work/');
+  if (href !== '/' && pathname.startsWith(href)) {
+    return true;
   }
   return pathname === href;
 }
