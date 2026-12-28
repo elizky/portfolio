@@ -117,7 +117,7 @@
     "lab": "Lab",
     "contact": "Contact",
     "fantasmita": "Fantasmita",
-    "link": "Back to Home"
+    "link": "Back to home"
   },
   "meta": {
     "homeTitle": "Nicolás González — Izky",
@@ -153,6 +153,7 @@
     "book30": "30 min",
     "copyEmail": "Copy email",
     "copied": "Copied",
+    "copyHint": ":click → clipboard · “Copied”",
     "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "downloadCv": "Download CV",
     "nowLabel": "Now",
@@ -272,7 +273,7 @@
     "menu": "Menu",
     "close": "Close",
     "menuPattern": "Mobile menu",
-    "menuPatternBody": "40px control. Opens a stacked panel. Escape and widening past 768px close it on the live header.",
+    "menuPatternBody": "2-line 40px control. Opens a 100dvh full-screen overlay. Escape and widening past 768px close it on the live header.",
     "statesRest": "Rest",
     "statesHover": "Hover",
     "statesActive": "Active",
@@ -290,6 +291,7 @@
     "opening": "Opening…",
     "copyEmail": "Copy email",
     "copied": "Copied",
+    "copyHint": ":click → clipboard · “Copied”",
     "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "linkedin": "LinkedIn",
     "github": "GitHub",

@@ -135,14 +135,16 @@ const en = JSON.parse(
 ) as {
   lab: { izkito: { detail: string }; lead: string; viewHint: string };
   contact: { lead: string };
-  hero: { copyEmail: string };
+  hero: { copyEmail: string; copyHint: string };
+  notFound: { link: string };
 };
 const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
 ) as {
   lab: { izkito: { detail: string }; lead: string; viewHint: string };
   contact: { lead: string };
-  hero: { copyEmail: string };
+  hero: { copyEmail: string; copyHint: string };
+  notFound: { link: string };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
@@ -186,6 +188,45 @@ assert.equal(
 const sitemap = readFileSync(new URL('../src/app/sitemap.ts', import.meta.url), 'utf8');
 assert.equal(sitemap.includes('/blog'), false);
 assert.equal(sitemap.includes('/about'), false);
+
+const nextConfig = readFileSync(
+  new URL('../next.config.mjs', import.meta.url),
+  'utf8',
+);
+assert.equal(nextConfig.includes("source: '/about'"), true);
+assert.equal(nextConfig.includes("destination: '/'"), true);
+
+const notFound = readFileSync(
+  new URL('../src/app/not-found.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(notFound.includes('index: false'), true);
+assert.equal(notFound.includes('follow: false'), true);
+assert.equal(notFound.includes("href=\"/\""), true);
+assert.equal(notFound.includes("canonical: null"), true);
+
+const seo = readFileSync(new URL('../src/lib/seo.ts', import.meta.url), 'utf8');
+assert.equal(seo.includes('openGraph.images') || seo.includes('images: [ogImage]'), true);
+assert.equal(seo.includes("images: [ogImage.url]"), true);
+
+const header = readFileSync(
+  new URL('../src/components/SiteHeader.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(header.includes('data-menu-close'), true);
+assert.equal(header.includes("text-[#8A8A8A]"), true);
+
+const ds = readFileSync(
+  new URL('../src/components/lab/DesignSystem.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(ds.includes('colorLight'), false);
+assert.equal(ds.includes("colors.dark"), true);
+
+assert.equal(en.hero.copyHint, ':click → clipboard · “Copied”');
+assert.equal(es.hero.copyHint, ':click → clipboard · “Copiado”');
+assert.equal(en.notFound.link, 'Back to home');
+assert.equal(es.notFound.link, 'Volver al inicio');
 assert.equal(sitemap.includes("origin/work'"), false);
 assert.equal(sitemap.includes('${origin}/work`'), false);
 assert.equal(sitemap.includes('/work/${project.slug}'), true);

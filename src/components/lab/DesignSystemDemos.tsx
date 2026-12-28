@@ -64,33 +64,48 @@ export function FilterTabsDemo() {
 export function MobileMenuDemo() {
   const t = useTranslations('designSystem');
   const tNav = useTranslations('nav');
+  const tHero = useTranslations('hero');
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   return (
-    <div className="overflow-hidden rounded-[var(--r-sm)] border border-line bg-surface">
-      <div className="flex h-12 items-center justify-between border-b border-line px-4">
-        <span className="brand-link text-[18px]">Izky</span>
-        <button
-          type="button"
-          className="pressable inline-flex h-10 items-center rounded-[var(--r-sm)] border border-line px-4 text-[15px] font-medium text-fg"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? t('close') : t('menu')}
-        </button>
-      </div>
-      {open ? (
-        <div id={panelId} className="flex flex-col gap-4 px-4 py-5">
-          <span className="nav-link is-active">{tNav('work')}</span>
-          <span className="nav-link">{tNav('lab')}</span>
-          <span className="nav-link">{tNav('contact')}</span>
+    <div>
+      <div className="flex h-[28rem] flex-col overflow-hidden border border-line bg-bg">
+        <div className="flex h-14 shrink-0 items-center justify-between px-5">
+          <span className="brand-link">Izky</span>
+          <button
+            type="button"
+            className={cn('menu-toggle', open && 'is-open')}
+            aria-expanded={open}
+            aria-controls={panelId}
+            aria-label={open ? t('close') : t('menu')}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="menu-toggle-bar" />
+            <span className="menu-toggle-bar" />
+          </button>
         </div>
-      ) : null}
-      <p className="ds-meta border-t border-line px-4 py-3">
-        {t('menuPatternBody')}
-      </p>
+        {open ? (
+          <div
+            id={panelId}
+            className="flex min-h-0 flex-1 flex-col px-5 pb-6 pt-4"
+          >
+            <div className="flex flex-col gap-5">
+              <span className="menu-overlay-link">{tNav('work')}</span>
+              <span className="menu-overlay-link">{tNav('lab')}</span>
+              <span className="menu-overlay-link">{tNav('contact')}</span>
+            </div>
+            <p className="mt-auto font-mono text-[11px] font-normal leading-[1.18] tracking-[0.04em] text-[#8A8A8A]">
+              {tHero.rich('nowRole', {
+                company: (chunks) => (
+                  <span className="whitespace-nowrap">{chunks}</span>
+                ),
+              })}
+            </p>
+          </div>
+        ) : null}
+      </div>
+      <p className="ds-meta mt-3">{t('menuPatternBody')}</p>
     </div>
   );
 }

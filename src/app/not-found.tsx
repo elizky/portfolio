@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  robots: { index: false, follow: false },
+  alternates: { canonical: null },
+};
 
 export default async function NotFound() {
   const t = await getTranslations('notFound');
@@ -16,6 +23,9 @@ export default async function NotFound() {
             {t('body')}
           </p>
           <nav className="mt-8 flex flex-wrap gap-x-5 gap-y-3" aria-label={t('links')}>
+            <Link href="/" className="ed-cta">
+              {t('link')}
+            </Link>
             <Link href="/#work" className="ed-cta">
               {t('work')}
             </Link>

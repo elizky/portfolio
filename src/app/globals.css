@@ -334,7 +334,7 @@
 }
 
 @media (min-width: 768px) {
-  .menu-toggle {
+  header .menu-toggle {
     display: none;
   }
 }
@@ -361,7 +361,7 @@
 .menu-overlay {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 40;
   display: flex;
   height: 100dvh;
   flex-direction: column;

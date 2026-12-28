@@ -64,7 +64,7 @@ const SECONDARY_LAYOUT: Record<
     className: 'col-span-4 md:col-span-6 md:col-start-7 md:mt-24',
     ratio: '16 / 10',
     note: '16:10 · +96px',
-    noteClassName: 'hidden lg:block',
+    noteClassName: 'hidden md:block',
   },
 };
 
@@ -87,10 +87,10 @@ export function SelectedWork({
       <Heading className="text-[28px] font-medium tracking-[-0.02em] md:text-[32px]">
         {t('title')}
       </Heading>
-      <BlueprintNote className="mt-2 block lg:hidden">
+      <BlueprintNote className="mt-2 block md:hidden">
         gap 14 · bg #1C1C1C
       </BlueprintNote>
-      <BlueprintNote className="mt-2 hidden lg:block">
+      <BlueprintNote className="mt-2 hidden md:block">
         gap 24 · bg #1C1C1C
       </BlueprintNote>
 

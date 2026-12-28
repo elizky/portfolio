@@ -42,7 +42,7 @@ export function ContactBlock() {
               failedLabel={t('copyFailed')}
               emailId={CONTACT_EMAIL_ID}
             />
-            <BlueprintNote>:click → clipboard · “Copied”</BlueprintNote>
+            <BlueprintNote>{t('copyHint')}</BlueprintNote>
             <a
               id={CONTACT_EMAIL_ID}
               href={`mailto:${SITE_EMAIL}`}

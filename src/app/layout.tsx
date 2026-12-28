@@ -12,7 +12,6 @@ import { GridGuides } from '@/components/GridGuides';
 import { ColumnRuler } from '@/components/ColumnRuler';
 import { JsonLd } from '@/components/JsonLd';
 import { Locale } from '@/lib/config';
-import { pageMetadata } from '@/lib/seo';
 import { SITE_ORIGIN } from '@/lib/site';
 
 const sans = Schibsted_Grotesk({
@@ -33,16 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(SITE_ORIGIN),
-    ...pageMetadata({
-      title: t('homeTitle'),
-      description: t('homeDescription'),
-      path: '/',
-      locale,
-    }),
     title: {
       default: t('homeTitle'),
       template: '%s — Izky',
     },
+    description: t('homeDescription'),
     robots: {
       index: true,
       follow: true,

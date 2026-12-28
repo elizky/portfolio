@@ -11,10 +11,10 @@ export function Hero() {
     <section className="section-pad">
       <div className="site-grid items-start gap-y-10">
         <div className="col-span-4 md:col-span-7">
-          <BlueprintNote className="mb-3 block lg:hidden">
+          <BlueprintNote className="mb-3 block md:hidden">
             font-size 44px / font-weight 500
           </BlueprintNote>
-          <BlueprintNote className="mb-3 hidden lg:block">
+          <BlueprintNote className="mb-3 hidden md:block">
             font-size 68px / font-weight 500
           </BlueprintNote>
           <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
@@ -50,7 +50,7 @@ export function Hero() {
               />
             </div>
             <BlueprintNote className="mt-3 block">
-              :click → clipboard · “Copied”
+              {t('copyHint')}
             </BlueprintNote>
             <a
               id={HERO_EMAIL_ID}

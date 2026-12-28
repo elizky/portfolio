@@ -19,6 +19,12 @@ export function pageMetadata({
 }): Metadata {
   const url = absoluteUrl(path);
   const ogLocale = locale === 'es' ? 'es_AR' : 'en_US';
+  const ogImage = {
+    url: '/opengraph-image',
+    width: 1200,
+    height: 630,
+    alt: 'Nicolás González — Izky',
+  };
 
   return {
     title,
@@ -31,11 +37,13 @@ export function pageMetadata({
       siteName: 'Izky',
       locale: ogLocale,
       type: 'website',
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [ogImage.url],
     },
   };
 }

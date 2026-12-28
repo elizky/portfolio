@@ -92,8 +92,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-30 bg-bg">
       <div
-        className="relative z-30 site-container flex items-center justify-between bg-bg"
+        className={cn(
+          'relative z-30 site-container flex items-center justify-between bg-bg',
+          open && 'invisible pointer-events-none',
+        )}
         style={{ height: 'var(--header-height)' }}
+        aria-hidden={open}
       >
         <Link href="/" className="brand-link relative z-10" onClick={close}>
           Izky
@@ -115,7 +119,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <span className="menu-toggle-bar" />
         </button>
       </div>
-      <div className="site-container">
+      <div className="site-container" aria-hidden={open}>
         <div className="border-b border-line" />
       </div>
 
@@ -128,10 +132,25 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </div>
           <div className="relative z-10 flex min-h-0 flex-1 flex-col">
             <div
-              className="shrink-0"
+              className="site-container flex shrink-0 items-center justify-between"
               style={{ height: 'var(--header-height)' }}
-              aria-hidden="true"
-            />
+            >
+              <Link href="/" className="brand-link" onClick={close}>
+                Izky
+              </Link>
+              <button
+                type="button"
+                className="menu-toggle is-open"
+                aria-expanded
+                aria-controls={panelId}
+                aria-label={t('closeMenu')}
+                data-menu-close
+                onClick={close}
+              >
+                <span className="menu-toggle-bar" />
+                <span className="menu-toggle-bar" />
+              </button>
+            </div>
             <div className="site-container flex min-h-0 flex-1 flex-col pb-8 pt-6">
               <NavLinks
                 onNavigate={close}

@@ -195,22 +195,16 @@ export async function DesignSystem() {
 
       <section className="ds-section" id="color">
         <h2 className="ds-section-title">{t('sectionColor')}</h2>
-        {(['dark', 'light'] as const).map((mode) => (
-          <div key={mode} className="mt-8">
-            <p className="text-[16px] font-medium text-fg">
-              {mode === 'dark' ? t('colorDark') : t('colorLight')}
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-[var(--grid-gutter)] sm:grid-cols-4">
-              {COLOR_KEYS.map((key) => (
-                <Swatch
-                  key={`${mode}-${key}`}
-                  name={key}
-                  hex={colors[mode][key]}
-                />
-              ))}
-            </div>
+        <div className="mt-8">
+          <p className="text-[16px] font-medium text-fg">
+            {t('colorDark')} · #1C1C1C
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-[var(--grid-gutter)] sm:grid-cols-4">
+            {COLOR_KEYS.map((key) => (
+              <Swatch key={key} name={key} hex={colors.dark[key]} />
+            ))}
           </div>
-        ))}
+        </div>
       </section>
 
       <section className="ds-section" id="annotated">
