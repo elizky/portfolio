@@ -1,110 +1,4 @@
 {
-  "theme": {
-    "light": "light",
-    "dark": "dark",
-    "system": "system"
-  },
-  "personalInfo": {
-    "resumeBadge": "GET MY RESUME",
-    "heading": "I'm Izky 👋🏾",
-    "description": "Front End Dev from Córdoba, ARG.\nCurrently working at Globant.",
-    "copyEmailButton": "Copy Email",
-    "copiedEmailButton": "Copied "
-  },
-  "Projects": {
-    "title": "Projects",
-    "viewAll": "View All",
-    "aboutProjects": "As a developer, I’ve learned that the best ideas come from what I actually need. If something has made my life easier, it can definitely help others too. That’s why I’ve channeled my passion for tech into personal projects that solve everyday problems and offer creative solutions.",
-    "takeALook": "Take a look at my projects",
-    "bitacorizky": {
-      "name": "Bitacorizky",
-      "description": "A secure digital journal",
-      "article": {
-        "longDescription": "Bitacorizky is a digital journaling platform that combines the authenticity of traditional journaling with the convenience of modern technology. Here, you can express your thoughts and memories safely and privately.",
-        "problemSubtitle": "The problem to solve",
-        "problemContent": "In today's digital age, many people struggle to find a safe and private space to express their thoughts. Traditional journals can be lost or damaged, while digital solutions often lack the necessary privacy and security features. Bitacorizky was created to fill this gap, providing a digital journal that respects user privacy.",
-        "solutionSubtitle": "The solution",
-        "solutionContent": "Bitacorizky offers a user-friendly interface for daily journaling, along with robust security measures. You can create entries, attach photos, and record your location. We implemented end-to-end encryption to protect your data, ensuring that only you can access your entries. The app also includes features like language switching and cloud backup for added convenience.",
-        "stackSubtitle": "Tech Stack",
-        "stackContent": "The frontend is developed with Next.js, leveraging server-side rendering for optimal performance. We use Tailwind CSS for an elegant and minimalist design. On the backend, Auth.js, Prisma and PostgreSQL (Neon) handle authentication, data, and persistence.",
-        "featuresSubtitle": "Key Features of Bitacorizky",
-        "featuresContent": {
-          "1": "Secure, encrypted journal entries",
-          "2": "Photo attachment capability",
-          "3": "Location tagging for entries",
-          "4": "Multi-language support",
-          "5": "Cloud backup and sync"
-        },
-        "otherProjects": "Other Projects",
-        "goTo": "Live Website"
-      }
-    },
-    "calculizky": {
-      "name": "Calculizky",
-      "description": "Financial management app",
-      "article": {
-        "longDescription": "Calculizky is a financial management application that helps users efficiently track their income and expenses, providing a clear and detailed view of their finances from any device.",
-        "problemSubtitle": "The problem to solve",
-        "problemContent": "Many people struggle with keeping an organized and clear track of their financial activities. While spreadsheets are reliable, they can be tedious, and existing financial apps often lack the customization and security users need. The solution required a platform that is accessible, intuitive, and secure to simplify everyday financial management.",
-        "solutionSubtitle": "Our solution",
-        "solutionContent": "Calculizky provides an easy-to-use platform that allows users to quickly and efficiently record and categorize their income and expenses. With interactive charts and customizable budgeting tools, users can clearly visualize their finances and make informed decisions. The app also includes a dedicated section for managing credit card expenses called Tarjetizky and allows data export in .CSV and .XLSM formats. All of this is backed by secure authentication and encryption to protect users’ financial data.        ",
-        "stackSubtitle": "Tech Stack",
-        "stackContent": "The frontend is built using React and Next.js to deliver a fast and efficient user interface, while the backend is powered by Node.js, Express, and PostgreSQL, with Prisma as the ORM to simplify data management. Authentication is handled by NextAuth.js, and the application is deployed on Vercel, with the database hosted on neon.tech.",
-        "featuresSubtitle": "Explore the powerful features Calculizky puts at your fingertips",
-        "featuresContent": {
-          "1": "Effortlessly record and categorize income and expenses",
-          "2": "Dynamic charts to visualize spending patterns",
-          "3": "Credit card expense management in Tarjetizky",
-          "4": "Export data in .CSV and .XLSM formats",
-          "5": "Secure authentication and data encryption"
-        },
-        "otherProjects": "Other Projects",
-        "goTo": "Live Website"
-      }
-    },
-    "dividizky": {
-      "name": "Dividizky",
-      "description": "Expense divider",
-      "article": {
-        "longDescription": "Dividizky was born from the need to simplify the process of dividing expenses between friends. Whether it’s a dinner, a trip, or any other shared expense, the app quickly calculates how much each person owes and to whom. Designed with simplicity in mind, Dividizky focuses on making sure no one needs to do complicated math during fun times with friends. The app allows you to add participants, register their expenses, and get a clear breakdown of how to settle up. With just a few clicks, you can even share the results via WhatsApp.",
-        "problemSubtitle": "The problem to solve",
-        "problemContent": "When friends get together and share expenses, it’s common for someone to pay more, while others pay less or nothing at all. This can lead to confusion or awkward conversations about who owes whom. Dividizky solves this by automating the process of calculating expenses and ensuring everyone pays their fair share, eliminating misunderstandings and simplifying the process.",
-        "solutionSubtitle": "Our solution",
-        "solutionContent": "Dividizky offers an intuitive interface where users can quickly add participants and their expenses. The app calculates the total amount spent and determines who owes whom, ensuring fairness. Users can share the results with their group via WhatsApp for easy communication. Additionally, the app is multilingual, so users from different countries can use it without language barriers.",
-        "stackSubtitle": "Tech Stack",
-        "stackContent": "Dividizky was built using modern and efficient technologies that ensure a fast and scalable experience. Next.js was chosen as the main framework, complemented by shadcn-ui for a clean and functional design. Internationalization was managed with next-intl, allowing the app to support multiple languages seamlessly. Finally, Vercel was selected for deployment, ensuring quick and reliable access from any device.",
-        "featuresSubtitle": "Key Features of Dividizky",
-        "featuresContent": {
-          "1": "Add participants and their expenses.",
-          "2": "Automatically calculate how much each person owes and to whom.",
-          "3": "Share the results with friends via WhatsApp.",
-          "4": "Multilingual support thanks to next-intl integration."
-        },
-        "otherProjects": "Other Projects",
-        "goTo": "Live Website"
-      }
-    }
-  },
-  "TechStack": {
-    "title": "Tech Stack"
-  },
-  "LetsTalk": {
-    "title": "Let's Talk!",
-    "description": "Set up a meeting so we can talk!",
-    "15min": "15 min",
-    "30min": "30 min"
-  },
-  "FollowMe": {
-    "title": "Follow Me"
-  },
-  "AboutMe": {
-    "title": "Hi! I’m Izky, but when things get serious, my mom calls me Nicolás. I’ve been a Front-End Developer since the pandemic, but before that, I spent quite some time as a musician.",
-    "bio": {
-      "1": "I love what I do: creating digital solutions that make people’s lives easier. I’m always looking to improve, learn new technologies, and apply what I know to projects that I’m passionate about, like Bitacorizky, an app that combines digital security with the magic of traditional journaling, or Calculizky, which helps people manage their personal finances without the headaches.",
-      "2": "When I’m not coding, you’ll probably find me with a guitar in hand, composing a new song, or on the tennis or soccer field, trying to keep up. I’m a die-hard Boca Juniors fan, and there’s nothing like watching a game with friends.",
-      "3": "Oh, and if there’s one thing that defines me, it’s curiosity. I’m always exploring, whether it’s in code or in life."
-    }
-  },
   "error": {
     "title": "Oops!",
     "desc": "Something went wrong"
@@ -126,7 +20,9 @@
     "labDescription": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
     "designSystemTitle": "Design System",
     "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, 12-column grid, dark #1C1C1C.",
-    "workTitle": "{name}"
+    "workTitle": "{name}",
+    "workIndexTitle": "Work",
+    "workIndexDescription": "Kinecta, Calculizky, Bitacorizky, Dividizky, Fondo Agencia, and Fulbito."
   },
   "footer": {
     "createdBy": "Created by ",
@@ -192,7 +88,10 @@
       "name": "Fulbito",
       "description": "Football 7 with friends: balanced teams, matchdays and goals.",
       "badge": "Private group"
-    }
+    },
+    "allWork": "All work →",
+    "indexTitle": "Work",
+    "lead": "Six projects — client products and tools I use myself."
   },
   "lab": {
     "title": "Lab",

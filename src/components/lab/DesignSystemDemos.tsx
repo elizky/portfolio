@@ -70,8 +70,26 @@ export function MobileMenuDemo() {
 
   return (
     <div>
-      <div className="flex h-[28rem] flex-col overflow-hidden border border-line bg-bg">
-        <div className="flex h-14 shrink-0 items-center justify-between px-5">
+      <p className="ds-spec mb-3" aria-hidden="true">
+        position: relative · menu 100dvh · position: absolute · inset: 0
+      </p>
+      <div className="relative flex h-[28rem] flex-col overflow-hidden border border-line bg-bg">
+        <div
+          className="pointer-events-none absolute inset-0 grid grid-cols-4 gap-[14px] px-5"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 4 }, (_, index) => (
+            <span
+              key={index}
+              className="block h-full"
+              style={{
+                boxShadow:
+                  'inset 1px 0 0 var(--grid), inset -1px 0 0 var(--grid)',
+              }}
+            />
+          ))}
+        </div>
+        <div className="relative z-10 flex h-14 shrink-0 items-center justify-between px-5">
           <span className="brand-link">Izky</span>
           <button
             type="button"
@@ -88,8 +106,11 @@ export function MobileMenuDemo() {
         {open ? (
           <div
             id={panelId}
-            className="flex min-h-0 flex-1 flex-col px-5 pb-6 pt-4"
+            className="relative z-10 flex min-h-0 flex-1 flex-col px-5 pb-6 pt-4"
           >
+            <p className="ds-spec mb-4" aria-hidden="true">
+              display: flex · flex-direction: column · gap: 20px · height: 100dvh
+            </p>
             <div className="flex flex-col gap-5">
               <span className="menu-overlay-link">{tNav('work')}</span>
               <span className="menu-overlay-link">{tNav('lab')}</span>

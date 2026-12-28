@@ -25,11 +25,6 @@ function prefersReducedMotion() {
 }
 
 function isActive(href: string, pathname: string, hash: string) {
-  if (href === '/#work') {
-    return (
-      (pathname === '/' && hash === '#work') || pathname.startsWith('/work/')
-    );
-  }
   if (href.startsWith('/#')) {
     return pathname === '/' && hash === href.slice(1);
   }

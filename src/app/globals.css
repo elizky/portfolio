@@ -552,10 +552,12 @@ html[data-lab-view='list'] .lab-view-list,
 .lab-view-hint {
   color: var(--tech);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1.18;
+  pointer-events: none;
+  user-select: none;
 }
 
 .ds-meta {
@@ -578,10 +580,12 @@ html[data-lab-view='list'] .lab-view-list,
 .ds-spec {
   color: var(--tech);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1.18;
+  pointer-events: none;
+  user-select: none;
 }
 
 .ds-section {
@@ -675,7 +679,9 @@ html[data-lab-view='list'] .lab-view-list,
 
 .ed-btn:hover,
 .ed-btn:focus-visible {
-  opacity: 0.88;
+  background: #ffffff;
+  color: var(--bg);
+  opacity: 1;
 }
 
 .cta-dash {
@@ -750,7 +756,7 @@ html[data-lab-view='list'] .lab-view-list,
   place-items: center;
   width: 136px;
   height: 136px;
-  border: 1px dashed var(--dash);
+  border: 1px dashed var(--line);
   background: var(--surface);
   color: var(--tech);
   pointer-events: none;

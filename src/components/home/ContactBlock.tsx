@@ -8,7 +8,7 @@ import {
 } from '@/lib/site';
 import { CalLink } from '@/components/home/CalLink';
 import { CopyEmail } from '@/components/home/CopyEmail';
-import { BlueprintNote } from '@/components/BlueprintNote';
+import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
 export function ContactBlock() {
   const t = useTranslations('contact');
@@ -20,7 +20,7 @@ export function ContactBlock() {
     >
       <div className="site-grid items-start">
         <div className="col-span-4 md:col-span-4">
-          <BlueprintNote className="mb-2 hidden md:block">col 1–4</BlueprintNote>
+          <Bp m="col 1–4" d="col 1–4" className="mb-2" />
           <p className="ed-meta">{t('title')}</p>
           <h2 className="mt-4 text-[28px] font-medium tracking-[-0.02em] md:text-[40px] md:leading-[1.2]">
             {t('lead')}
@@ -29,13 +29,16 @@ export function ContactBlock() {
         <BlueprintNote className="col-span-2 hidden md:block">
           empty col 5–6
         </BlueprintNote>
-        <div className="col-span-4 mt-8 md:col-span-6 md:mt-0">
-          <BlueprintNote className="mb-2 hidden md:block">col 7–12</BlueprintNote>
+        <div className="col-span-4 mt-8 flex flex-col gap-3.5 md:col-span-6 md:mt-0 md:gap-6">
+          <Bp
+            m="display: flex · flex-direction: column · gap: 14px"
+            d="col 7–12 · display: flex · flex-direction: column · gap: 24px"
+          />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <CalLink href={CAL_LINKS.min15}>{t('cal15')}</CalLink>
             <CalLink href={CAL_LINKS.min30}>{t('cal30')}</CalLink>
           </div>
-          <div className="mt-6 flex flex-col items-start gap-3">
+          <div className="flex flex-col items-start gap-3">
             <CopyEmail
               copyLabel={t('copyEmail')}
               copiedLabel={t('copied')}
@@ -51,7 +54,7 @@ export function ContactBlock() {
               {SITE_EMAIL}
             </a>
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-4 gap-y-3">
+          <div className="flex flex-wrap gap-x-4 gap-y-3">
             <a
               href={SOCIAL_LINKS.linkedin}
               target="_blank"

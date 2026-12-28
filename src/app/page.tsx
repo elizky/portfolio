@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <SelectedWork />
+      <SelectedWork id="work" />
       <section className="section-pad border-t border-line">
         <LabTeaser />
       </section>

@@ -7,6 +7,7 @@ import { Locale } from '@/lib/config';
 import { setUserLocale } from '@/lib/service';
 import { cn } from '@/lib/utils';
 import { NavLinks } from '@/components/NavLinks';
+import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
 const DESKTOP_NAV = '(min-width: 768px)';
 
@@ -119,8 +120,13 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <span className="menu-toggle-bar" />
         </button>
       </div>
-      <div className="site-container" aria-hidden={open}>
+      <div className={cn('site-container', open && 'invisible')} aria-hidden={open}>
         <div className="border-b border-line" />
+        <Bp
+          m="position: sticky · top: 0 · display: flex · justify-between · items-center · height: 72px"
+          d="position: sticky · top: 0 · display: flex · justify-between · items-center · height: 88px"
+          className="py-1"
+        />
       </div>
 
       {open ? (
@@ -152,11 +158,19 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               </button>
             </div>
             <div className="site-container flex min-h-0 flex-1 flex-col pb-8 pt-6">
-              <NavLinks
-                onNavigate={close}
-                className="flex flex-col gap-5"
-                linkClassName="menu-overlay-link"
-              />
+              <BlueprintNote className="mb-4 block">
+                position: fixed · inset: 0 · height: 100dvh
+              </BlueprintNote>
+              <div className="grid min-h-0 grid-cols-4 gap-[14px]">
+                <NavLinks
+                  onNavigate={close}
+                  className="col-span-3 flex flex-col gap-5"
+                  linkClassName="menu-overlay-link"
+                />
+                <BlueprintNote className="col-span-1 pt-2">
+                  display: flex · flex-direction: column · gap: 20px
+                </BlueprintNote>
+              </div>
               <div className="mt-auto flex flex-col gap-4 pt-16">
                 <LocaleSwitch locale={locale} />
                 <p className="font-mono text-[11px] font-normal leading-[1.18] tracking-[0.04em] text-[#8A8A8A]">

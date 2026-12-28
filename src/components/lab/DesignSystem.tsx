@@ -21,9 +21,15 @@ const COLOR_KEYS = [
   'ruler',
 ] as const;
 
-function Spec({ children }: { children: React.ReactNode }) {
+function Spec({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <p className="ds-spec" aria-hidden="true">
+    <p className={['ds-spec', className].filter(Boolean).join(' ')} aria-hidden="true">
       {children}
     </p>
   );
@@ -126,6 +132,7 @@ export async function DesignSystem() {
       </p>
 
       <header className="mt-8 max-w-[36em]">
+        <Spec>col 1–7 · font-size: 40px / font-weight: 500</Spec>
         <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-fg-muted">
           {tLab('title')}
         </p>
@@ -139,6 +146,9 @@ export async function DesignSystem() {
 
       <section className="ds-section" id="typography">
         <h2 className="ds-section-title">{t('sectionType')}</h2>
+        <Spec className="mt-3">
+          font-size / font-weight / line-height · JetBrains Mono 10px · color: #525252
+        </Spec>
         <div className="mt-8 flex flex-col">
           <div className="border-b border-line py-8">
             <p className="font-sans text-[32px] font-normal leading-[1.25] tracking-[-0.02em] text-fg">
@@ -179,6 +189,14 @@ export async function DesignSystem() {
 
       <section className="ds-section" id="grid">
         <h2 className="ds-section-title">{t('sectionGrid')}</h2>
+        <Spec className="mt-3">
+          display: grid · grid-template-columns: repeat(12, minmax(0, 1fr)) · gap: 24px ·
+          safe-margin: 180px
+        </Spec>
+        <Spec>
+          display: grid · grid-template-columns: repeat(4, minmax(0, 1fr)) · gap: 14px ·
+          safe-margin: 20px
+        </Spec>
         <div className="mt-8 flex flex-col gap-10">
           <GridDiagram
             columns={desktop.columns}
@@ -195,6 +213,7 @@ export async function DesignSystem() {
 
       <section className="ds-section" id="color">
         <h2 className="ds-section-title">{t('sectionColor')}</h2>
+        <Spec className="mt-3">background: #1C1C1C · border: 1px solid #2E2E2E</Spec>
         <div className="mt-8">
           <p className="text-[16px] font-medium text-fg">
             {t('colorDark')} · #1C1C1C
@@ -209,6 +228,7 @@ export async function DesignSystem() {
 
       <section className="ds-section" id="annotated">
         <h2 className="ds-section-title">{t('sectionAnnotated')}</h2>
+        <Spec className="mt-3">display: grid · gap: 40px · background: #1C1C1C</Spec>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <Annotated
             spec={`font-size ${typography.logo.fontSize} / font-weight ${typography.logo.fontWeight} · bg --bg`}
@@ -241,6 +261,9 @@ export async function DesignSystem() {
 
       <section className="ds-section" id="interactive">
         <h2 className="ds-section-title">{t('sectionInteractive')}</h2>
+        <Spec className="mt-3">
+          :hover → opacity: 0.8 · :click → clipboard · onClick → change view
+        </Spec>
         <div className="mt-8 flex flex-col gap-12">
           <InteractiveButtons />
           <StateStrip />

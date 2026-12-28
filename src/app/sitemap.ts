@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly' as const,
       priority: 1,
     },
+    {
+      url: `${SITE_ORIGIN}/work`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
     ...workUrls,
     {
       url: `${SITE_ORIGIN}/lab`,

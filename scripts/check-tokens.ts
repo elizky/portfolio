@@ -39,7 +39,7 @@ assert.deepEqual(
   NAV_ITEMS.map((item) => item.key),
   ['work', 'lab', 'contact'],
 );
-assert.equal(NAV_ITEMS.find((item) => item.key === 'work')?.href, '/#work');
+assert.equal(NAV_ITEMS.find((item) => item.key === 'work')?.href, '/work');
 assert.equal(NAV_ITEMS.find((item) => item.key === 'lab')?.href, '/lab');
 assert.equal(NAV_ITEMS.find((item) => item.key === 'contact')?.href, '/#contact');
 assert.equal(
@@ -108,8 +108,8 @@ assert.match(
 
 const srcFiles = [
   '../src/lib/work.ts',
-  '../src/lib/data.ts',
   '../src/lib/lab.ts',
+  '../src/app/work/page.tsx',
   '../src/app/sitemap.ts',
   '../src/app/robots.ts',
   '../src/app/page.tsx',
@@ -137,6 +137,7 @@ const en = JSON.parse(
   contact: { lead: string };
   hero: { copyEmail: string; copyHint: string };
   notFound: { link: string };
+  selectedWork: { allWork: string };
 };
 const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
@@ -145,6 +146,7 @@ const es = JSON.parse(
   contact: { lead: string };
   hero: { copyEmail: string; copyHint: string };
   notFound: { link: string };
+  selectedWork: { allWork: string };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
@@ -188,6 +190,8 @@ assert.equal(
 const sitemap = readFileSync(new URL('../src/app/sitemap.ts', import.meta.url), 'utf8');
 assert.equal(sitemap.includes('/blog'), false);
 assert.equal(sitemap.includes('/about'), false);
+assert.equal(sitemap.includes('${SITE_ORIGIN}/work'), true);
+assert.equal(sitemap.includes('/work/${project.slug}'), true);
 
 const nextConfig = readFileSync(
   new URL('../next.config.mjs', import.meta.url),
@@ -195,6 +199,9 @@ const nextConfig = readFileSync(
 );
 assert.equal(nextConfig.includes("source: '/about'"), true);
 assert.equal(nextConfig.includes("destination: '/'"), true);
+assert.equal(nextConfig.includes("source: '/work'"), false);
+assert.equal(nextConfig.includes("destination: '/work'"), true);
+assert.equal(nextConfig.includes("destination: '/#work'"), false);
 
 const notFound = readFileSync(
   new URL('../src/app/not-found.tsx', import.meta.url),
@@ -203,6 +210,7 @@ const notFound = readFileSync(
 assert.equal(notFound.includes('index: false'), true);
 assert.equal(notFound.includes('follow: false'), true);
 assert.equal(notFound.includes("href=\"/\""), true);
+assert.equal(notFound.includes('href="/work"'), true);
 assert.equal(notFound.includes("canonical: null"), true);
 
 const seo = readFileSync(new URL('../src/lib/seo.ts', import.meta.url), 'utf8');
@@ -215,6 +223,46 @@ const header = readFileSync(
 );
 assert.equal(header.includes('data-menu-close'), true);
 assert.equal(header.includes("text-[#8A8A8A]"), true);
+assert.equal(header.includes('position: sticky · top: 0'), true);
+assert.equal(header.includes('height: 100dvh'), true);
+
+const bpNote = readFileSync(
+  new URL('../src/components/BlueprintNote.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(bpNote.includes("aria-hidden=\"true\""), true);
+assert.equal(bpNote.includes('bp-note'), true);
+
+const selectedWork = readFileSync(
+  new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(selectedWork.includes('empty col 9'), true);
+assert.equal(selectedWork.includes('::first-letter { color:'), true);
+assert.equal(selectedWork.includes('#EDEDED'), true);
+assert.equal(selectedWork.includes("variant === 'index'"), true);
+
+const caseStudy = readFileSync(
+  new URL('../src/components/work/CaseStudy.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(caseStudy.includes("context: '01'"), true);
+assert.equal(caseStudy.includes('col 9–12 · border: 1px solid #2E2E2E'), true);
+assert.equal(caseStudy.includes('aspect: 16/9'), true);
+assert.equal(caseStudy.includes('margin-top: 88px'), true);
+
+const labExplorer = readFileSync(
+  new URL('../src/components/lab/LabExplorer.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(labExplorer.includes('::first-letter'), true);
+assert.equal(labExplorer.includes('display: flex · justify-between'), true);
+assert.equal(labExplorer.includes('border-bottom: 1px solid #2E2E2E'), true);
+
+assert.match(css, /\.bp-note \{[\s\S]*font-size: 10px/);
+assert.match(css, /\.bp-note \{[\s\S]*pointer-events: none/);
+assert.match(css, /\.bp-note \{[\s\S]*user-select: none/);
+assert.match(css, /\.ed-btn:hover[\s\S]*background: #ffffff/);
 
 const ds = readFileSync(
   new URL('../src/components/lab/DesignSystem.tsx', import.meta.url),
@@ -227,6 +275,8 @@ assert.equal(en.hero.copyHint, ':click → clipboard · “Copied”');
 assert.equal(es.hero.copyHint, ':click → clipboard · “Copiado”');
 assert.equal(en.notFound.link, 'Back to home');
 assert.equal(es.notFound.link, 'Volver al inicio');
+assert.equal(en.selectedWork.allWork, 'All work →');
+assert.equal(es.selectedWork.allWork, 'Ver todo →');
 assert.equal(sitemap.includes("origin/work'"), false);
 assert.equal(sitemap.includes('${origin}/work`'), false);
 assert.equal(sitemap.includes('/work/${project.slug}'), true);

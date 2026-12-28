@@ -3,30 +3,41 @@ import { useTranslations } from 'next-intl';
 import { nextWork, type WorkProject } from '@/lib/work';
 import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
-import { BlueprintNote } from '@/components/BlueprintNote';
+import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
 const SECTIONS = ['context', 'problem', 'built', 'outcome'] as const;
+const CHAPTER: Record<(typeof SECTIONS)[number], string> = {
+  context: '01',
+  problem: '02',
+  built: '03',
+  outcome: '04',
+};
 
 export function CaseStudy({ project }: { project: WorkProject }) {
   const t = useTranslations('selectedWork');
   const tWork = useTranslations('work');
   const tCase = useTranslations(`cases.${project.slug}`);
   const next = nextWork(project.slug);
+  const letter = project.accent ?? '#EDEDED';
 
   return (
     <article className="section-pad">
-      <Link href="/#work" className="ed-cta">
+      <Link href="/work" className="ed-cta">
         ← {tWork('back')}
       </Link>
 
       <div className="site-grid mt-10 items-start gap-y-8">
         <div className="col-span-4 md:col-span-7">
+          <Bp m="col 1–4" d="col 1–7" className="mb-2" />
           <h1 className="text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">
             <BrandName
               name={t(`${project.i18nKey}.name`)}
               accent={project.accent}
             />
           </h1>
+          <BlueprintNote className="mt-2 block">
+            {`::first-letter { color: ${letter} }`}
+          </BlueprintNote>
           {t.has(`${project.i18nKey}.tagline`) ? (
             <p className="mt-3 text-[20px] leading-[1.45] text-fg-muted">
               {t(`${project.i18nKey}.tagline`)}
@@ -38,7 +49,14 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           )}
         </div>
 
-        <dl className="col-span-4 grid gap-4 md:col-span-5">
+        <BlueprintNote className="col-span-1 hidden md:block">
+          empty col 8
+        </BlueprintNote>
+
+        <dl className="col-span-4 grid gap-4 border border-line p-5 md:col-span-4">
+          <BlueprintNote className="hidden md:block">
+            col 9–12 · border: 1px solid #2E2E2E · padding: 20px
+          </BlueprintNote>
           <div>
             <dt className="ed-meta">{tWork('role')}</dt>
             <dd className="mt-1 text-[16px]">{tCase('role')}</dd>
@@ -71,18 +89,12 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         </dl>
       </div>
 
-      <div className="site-grid mt-12 items-start gap-y-6 md:mt-16">
+      <div className="site-grid mt-12 md:mt-16">
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 md:col-span-6"
-          note="col 1–6"
-          noteClassName="hidden md:block"
-        />
-        <MediaSlot
-          label={tWork('screenshot')}
-          className="col-span-4 md:col-span-5 md:col-start-8 md:mt-[88px]"
-          note="+88px · col 8–12"
-          noteClassName="hidden md:block"
+          className="col-span-4 md:col-span-12"
+          ratio="16 / 9"
+          note="col 1–12 · aspect: 16/9 · bg: #232323"
         />
       </div>
 
@@ -90,26 +102,56 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         {SECTIONS.map((section) => (
           <section key={section} className="site-grid items-start gap-y-3">
             <h2 className="col-span-4 text-[22px] font-medium tracking-[-0.02em] md:col-span-3">
-              {tWork(section)}
+              <BlueprintNote className="mb-2 hidden md:block">
+                col 1–3
+              </BlueprintNote>
+              {CHAPTER[section]} {tWork(section)}
             </h2>
-            <p className="col-span-4 text-[16px] leading-[1.6] text-fg-muted md:col-span-7 md:col-start-5">
+            <BlueprintNote className="col-span-1 hidden md:block">
+              empty col 4
+            </BlueprintNote>
+            <p className="col-span-4 max-w-[40em] text-[16px] leading-[1.6] text-fg-muted md:col-span-8">
+              <BlueprintNote className="mb-2 hidden md:block">
+                col 5–12 · max-width: 40em · line-height: 1.6
+              </BlueprintNote>
               {tCase(section)}
             </p>
           </section>
         ))}
       </div>
 
-      <p className="mt-16 border-t border-line pt-8 text-left md:mt-20 md:text-right">
-        <Link href={`/work/${next.slug}`} className="ed-cta">
-          {tWork('next')} → {t(`${next.i18nKey}.name`)}
-        </Link>
-        <BlueprintNote className="mt-2 block md:hidden">
-          safe-margin 20
+      <div className="site-grid mt-14 items-start gap-y-6 md:mt-20">
+        <MediaSlot
+          label={tWork('screenshot')}
+          className="col-span-4 md:col-span-6"
+          ratio="4 / 3"
+          note="col 1–6 · aspect: 4/3 · bg: #232323"
+          noteClassName="hidden md:block"
+        />
+        <BlueprintNote className="col-span-1 hidden md:block">
+          empty col 7
         </BlueprintNote>
-        <BlueprintNote className="mt-2 hidden md:block md:text-right">
-          safe-margin 180
-        </BlueprintNote>
-      </p>
+        <MediaSlot
+          label={tWork('screenshot')}
+          className="col-span-4 md:col-span-5 md:col-start-8 md:mt-[88px]"
+          ratio="4 / 3"
+          note="col 8–12 · aspect: 4/3 · margin-top: 88px"
+          noteClassName="hidden md:block"
+        />
+      </div>
+
+      <div className="mt-16 border-t border-line pt-8 md:mt-20">
+        <Bp
+          m="display: flex · border-top: 1px solid #2E2E2E · text-align: left"
+          d="display: flex · justify-between · border-top: 1px solid #2E2E2E"
+          className="mb-3"
+        />
+        <p className="flex justify-end">
+          <Link href={`/work/${next.slug}`} className="ed-cta">
+            {tWork('next')} → {t(`${next.i18nKey}.name`)}
+          </Link>
+        </p>
+      </div>
     </article>
   );
 }

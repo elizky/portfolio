@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { BlueprintNote } from '@/components/BlueprintNote';
 
 export function MediaSlot({
   label,
@@ -14,17 +15,15 @@ export function MediaSlot({
   noteClassName?: string;
 }) {
   return (
-    <div
-      className={cn('media-slot relative', className)}
-      style={{ aspectRatio: ratio }}
-      aria-hidden="true"
-    >
-      <span className="ed-meta px-4 text-center">{label}</span>
+    <div className={cn('min-w-0', className)}>
       {note ? (
-        <span className={cn('bp-note absolute bottom-2 left-2', noteClassName)}>
+        <BlueprintNote className={cn('mb-2 block', noteClassName)}>
           {note}
-        </span>
+        </BlueprintNote>
       ) : null}
+      <div className="media-slot" style={{ aspectRatio: ratio }} aria-hidden="true">
+        <span className="ed-meta px-4 text-center">{label}</span>
+      </div>
     </div>
   );
 }

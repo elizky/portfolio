@@ -21,18 +21,13 @@ const nextConfig = {
         statusCode: 308,
       },
       {
-        source: '/work',
-        destination: '/#work',
-        statusCode: 308,
-      },
-      {
         source: '/contact',
         destination: '/#contact',
         statusCode: 308,
       },
       {
         source: '/projects',
-        destination: '/#work',
+        destination: '/work',
         statusCode: 308,
       },
       ...WORK_SLUGS.map((slug) => ({
@@ -42,7 +37,7 @@ const nextConfig = {
       })),
       {
         source: '/projects/:slug',
-        destination: '/#work',
+        destination: '/work',
         statusCode: 308,
       },
     ];
