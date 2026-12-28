@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { nextWork, type WorkProject } from '@/lib/work';
 import { MediaSlot } from '@/components/work/MediaSlot';
+import { BrandName } from '@/components/work/BrandName';
+import { BlueprintNote } from '@/components/BlueprintNote';
 
 const SECTIONS = ['context', 'problem', 'built', 'outcome'] as const;
 
@@ -20,7 +22,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
       <div className="site-grid mt-10 items-start gap-y-8">
         <div className="col-span-4 md:col-span-7">
           <h1 className="text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">
-            {t(`${project.i18nKey}.name`)}
+            <BrandName
+              name={t(`${project.i18nKey}.name`)}
+              accent={project.accent}
+            />
           </h1>
           {t.has(`${project.i18nKey}.tagline`) ? (
             <p className="mt-3 text-[20px] leading-[1.45] text-fg-muted">
@@ -66,25 +71,39 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         </dl>
       </div>
 
-      <MediaSlot label={tWork('screenshot')} className="mt-12 md:mt-16" />
+      <div className="site-grid mt-12 items-start gap-y-6 md:mt-16">
+        <MediaSlot
+          label={tWork('screenshot')}
+          className="col-span-4 md:col-span-6"
+          note="col 1–6"
+        />
+        <MediaSlot
+          label={tWork('screenshot')}
+          className="col-span-4 md:col-span-5 md:col-start-8 md:mt-[88px]"
+          note="+88px · col 8–12"
+        />
+      </div>
 
-      <div className="site-grid mt-14 gap-y-12 md:mt-20">
+      <div className="mt-14 space-y-12 md:mt-20 md:space-y-16">
         {SECTIONS.map((section) => (
-          <section key={section} className="col-span-4 md:col-span-7">
-            <h2 className="text-[22px] font-medium tracking-[-0.02em]">
+          <section key={section} className="site-grid items-start gap-y-3">
+            <h2 className="col-span-4 text-[22px] font-medium tracking-[-0.02em] md:col-span-3">
               {tWork(section)}
             </h2>
-            <p className="mt-4 text-[16px] leading-[1.6] text-fg-muted">
+            <p className="col-span-4 text-[16px] leading-[1.6] text-fg-muted md:col-span-7 md:col-start-5">
               {tCase(section)}
             </p>
           </section>
         ))}
       </div>
 
-      <p className="mt-16 border-t border-line pt-8 md:mt-20">
+      <p className="mt-16 border-t border-line pt-8 text-left md:mt-20 md:text-right">
         <Link href={`/work/${next.slug}`} className="ed-cta">
           {tWork('next')} → {t(`${next.i18nKey}.name`)}
         </Link>
+        <BlueprintNote className="mt-2 block md:text-right">
+          safe-margin 180
+        </BlueprintNote>
       </p>
     </article>
   );

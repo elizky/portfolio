@@ -132,7 +132,7 @@
   "hero": {
     "name": "Nicolás González",
     "alias": "Izky",
-    "lead": "Frontend engineer. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
+    "lead": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
     "bookCall": "Agendar una llamada",
     "book15": "15 min",
     "book30": "30 min",
@@ -140,13 +140,13 @@
     "copied": "Copiado",
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "downloadCv": "Descargar CV",
-    "nowLabel": "Now",
+    "nowLabel": "Ahora",
     "nowRole": "Actualmente trabajo en Harley-Davidson",
     "nowPlace": "Córdoba, Argentina",
     "signature": "Firma"
   },
   "selectedWork": {
-    "title": "Selected work",
+    "title": "Trabajo seleccionado",
     "other": "Otros proyectos",
     "kinecta": {
       "name": "Kinecta",

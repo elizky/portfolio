@@ -3,6 +3,7 @@ import { CV_PDF_HREF } from '@/lib/nav';
 import { SITE_EMAIL, SITE_EMAIL_ID } from '@/lib/site';
 import { BookCall } from '@/components/home/BookCall';
 import { CopyEmail } from '@/components/home/CopyEmail';
+import { BlueprintNote } from '@/components/BlueprintNote';
 
 export function Hero() {
   const t = useTranslations('hero');
@@ -11,21 +12,31 @@ export function Hero() {
     <section className="section-pad">
       <div className="site-grid items-start gap-y-10">
         <div className="col-span-4 md:col-span-7">
-          <p className="ed-meta mb-4">{t('alias')}</p>
+          <BlueprintNote className="mb-3 block">
+            font-size 68px / font-weight 500
+          </BlueprintNote>
           <h1 className="text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
             {t('name')}
           </h1>
+          <p className="mt-4 text-[22px] font-medium leading-none tracking-[-0.02em] text-fg-muted md:text-[28px]">
+            {t('alias')}
+          </p>
           <p className="mt-6 max-w-[34rem] text-[20px] font-normal leading-[1.45] text-fg-muted">
             {t('lead')}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 pt-5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
-              <BookCall
-                label={t('bookCall')}
-                min15={t('book15')}
-                min30={t('book30')}
-              />
+              <div className="relative">
+                <BlueprintNote className="absolute -top-5 left-0">
+                  :hover
+                </BlueprintNote>
+                <BookCall
+                  label={t('bookCall')}
+                  min15={t('book15')}
+                  min30={t('book30')}
+                />
+              </div>
               <span className="text-fg-muted" aria-hidden="true">
                 ·
               </span>

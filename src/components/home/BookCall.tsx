@@ -38,7 +38,7 @@ export function BookCall({
     <div ref={wrapRef} className="relative">
       <button
         type="button"
-        className="ed-cta"
+        className="ed-btn"
         aria-expanded={open}
         aria-haspopup="menu"
         aria-controls={menuId}
@@ -50,7 +50,7 @@ export function BookCall({
         <div
           id={menuId}
           role="menu"
-          className="absolute left-0 top-full z-20 mt-2 min-w-40 border border-line bg-bg py-1"
+          className="absolute bottom-full left-0 z-20 mb-2 min-w-40 rounded-[8px] border border-line bg-bg py-1"
         >
           <a
             role="menuitem"

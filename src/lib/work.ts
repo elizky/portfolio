@@ -17,6 +17,7 @@ export type WorkProject = {
   stack: string;
   liveUrl?: string;
   liveLabel?: string;
+  accent?: string;
 };
 
 export const WORK: WorkProject[] = [
@@ -24,6 +25,7 @@ export const WORK: WorkProject[] = [
     slug: 'kinecta',
     i18nKey: 'kinecta',
     tier: 'featured',
+    accent: '#70CBFF',
     stack:
       'Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth',
   },
@@ -31,6 +33,7 @@ export const WORK: WorkProject[] = [
     slug: 'calculizky',
     i18nKey: 'calculizky',
     tier: 'secondary',
+    accent: '#7C3AED',
     stack:
       'Next.js · React · TypeScript · Tailwind CSS · Prisma · PostgreSQL (Neon) · NextAuth',
     liveUrl: 'https://www.calculizky.com',
@@ -40,6 +43,7 @@ export const WORK: WorkProject[] = [
     slug: 'bitacorizky',
     i18nKey: 'bitacorizky',
     tier: 'secondary',
+    accent: '#F97316',
     stack:
       'Next.js · TypeScript · Tailwind CSS · Auth.js · Prisma · PostgreSQL (Neon)',
     liveUrl: 'https://www.bitacorizky.com',
@@ -49,6 +53,7 @@ export const WORK: WorkProject[] = [
     slug: 'dividizky',
     i18nKey: 'dividizky',
     tier: 'other',
+    accent: '#22C55E',
     stack: 'Next.js · TypeScript · next-intl · Vercel',
     liveUrl: 'https://dividizky.izky.dev',
     liveLabel: 'dividizky.izky.dev',
@@ -63,6 +68,7 @@ export const WORK: WorkProject[] = [
     slug: 'fulbito',
     i18nKey: 'fulbito',
     tier: 'other',
+    accent: '#3D7A47',
     stack: 'Next.js · React · TypeScript · Tailwind CSS · Supabase',
   },
 ];
