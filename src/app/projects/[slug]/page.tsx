@@ -7,12 +7,13 @@ import { LetsTalk } from '@/components/LetsTalk';
 import FollowMe2 from '@/components/FollowMe2';
 import Footer from '@/components/Footer';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const project = sideProjects.find((p) => p.slug === params.slug);
+type ProjectPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = sideProjects.find((p) => p.slug === slug);
   const headerImage = project?.images[0] as string;
 
   return {
@@ -23,8 +24,9 @@ export async function generateMetadata({
   };
 }
 
-export default function Project({ params }: { params: { slug: string } }) {
-  const project = sideProjects.find((p) => p.slug === params.slug);
+export default async function Project({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = sideProjects.find((p) => p.slug === slug);
   const relatedProjects = sideProjects.filter(
     (relatedProject) => relatedProject.title !== project?.title
   );
@@ -34,23 +36,17 @@ export default function Project({ params }: { params: { slug: string } }) {
     notFound();
   }
 
-  function ProjectHeader() {
-    return (
+  return (
+    <Card className=" pb-6">
       <CardContent className="p-6">
         <Image
           src={headerImage}
-          alt={project?.title as string}
+          alt={project.title}
           width={494}
           height={191}
           className="rounded-lg"
         />
       </CardContent>
-    );
-  }
-
-  return (
-    <Card className=" pb-6">
-      <ProjectHeader />
       <ProjectDetailPage project={project} relatedProjects={relatedProjects} />
       <div className="space-y-8">
         <section>

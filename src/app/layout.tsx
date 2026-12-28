@@ -3,7 +3,7 @@ import { Lora, Noto_Sans } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getLocale } from 'next-intl/server';
 
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -79,8 +79,6 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
 
-  const messages = await getMessages();
-
   return (
     <html lang={locale} suppressHydrationWarning>
       <script
@@ -101,7 +99,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NextIntlClientProvider locale={locale} messages={messages}>
+          <NextIntlClientProvider>
             <main className="min-h-screen">
               <div className="max-w-lg sm:max-w-xl mx-auto p-4 space-y-6">
                 <SiteControls />

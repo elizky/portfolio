@@ -42,8 +42,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 
@@ -60,8 +59,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 
@@ -82,8 +80,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 
@@ -105,8 +102,7 @@ export function ProjectDetailPage({
             src={project.images[0]}
             alt={`${title} screenshot`}
             fill
-            objectFit="cover"
-            className="rounded-lg shadow-md"
+            className="rounded-lg shadow-md object-cover"
           />
         </div>
 

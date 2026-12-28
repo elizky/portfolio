@@ -2,37 +2,34 @@
 
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useSyncExternalStore } from 'react';
 
 import { cn } from '@/lib/utils';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 
-export function ModeToggle() {
-  const { setTheme, theme } = useTheme();
+const emptySubscribe = () => () => {};
 
-  return theme === 'light' ? (
+export function ModeToggle() {
+  const { setTheme, resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const isLight = mounted && resolvedTheme === 'light';
+
+  return (
     <Button
-      variant='ghost'
-      aria-label='toogle theme'
+      variant="ghost"
+      aria-label="toogle theme"
       className={cn(
         buttonVariants({ variant: 'ghost', size: 'icon' }),
         'size-12 rounded-full',
       )}
-      onClick={() => setTheme('dark')}
+      onClick={() => setTheme(isLight ? 'dark' : 'light')}
     >
-      <Sun className='size-4' />
-    </Button>
-  ) : (
-    <Button
-      variant='ghost'
-      aria-label='toogle theme'
-      className={cn(
-        buttonVariants({ variant: 'ghost', size: 'icon' }),
-        'size-12 rounded-full',
-      )}
-      onClick={() => setTheme('light')}
-    >
-      <Moon className='size-4' />
+      {isLight ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </Button>
   );
 }

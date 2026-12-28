@@ -10,10 +10,12 @@ function isLocale(value: string | undefined): value is Locale {
 }
 
 export async function getUserLocale(): Promise<Locale> {
-  const value = cookies().get(COOKIE_NAME)?.value;
+  const store = await cookies();
+  const value = store.get(COOKIE_NAME)?.value;
   return isLocale(value) ? value : defaultLocale;
 }
 
 export async function setUserLocale(locale: Locale) {
-  cookies().set(COOKIE_NAME, locale);
+  const store = await cookies();
+  store.set(COOKIE_NAME, locale);
 }
