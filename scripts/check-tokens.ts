@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { designTokens } from '../src/lib/design-tokens.ts';
 import { CV_PDF_HREF, NAV_ITEMS } from '../src/lib/nav.ts';
-import { SITE_EMAIL } from '../src/lib/site.ts';
+import { SITE_EMAIL, SITE_ORIGIN, SOCIAL_LINKS } from '../src/lib/site.ts';
+import { LAB_GALLERY, LAB_ITEMS } from '../src/lib/lab.ts';
 import { getWork, WORK, WORK_SLUGS } from '../src/lib/work.ts';
 
 assert.equal(designTokens.colors.dark.bg, '#1C1C1C');
@@ -29,17 +31,28 @@ assert.equal(designTokens.backgrounds.readableMeta, '#9B9B9B');
 assert.equal(designTokens.brand.kinecta, '#70CBFF');
 assert.equal(designTokens.brand.calculizky, '#7C3AED');
 assert.equal(designTokens.brand.bitacorizky, '#F97316');
-assert.equal(designTokens.brand.gastizky, '#7C3AED');
-assert.equal(designTokens.brand.izkito, '#22C55E');
+assert.equal(designTokens.brand.izkito, '#00D4FF');
 assert.equal(designTokens.brand.fulbito, '#3D7A47');
 assert.equal(designTokens.brand.dividizky, '#22C55E');
 assert.equal(CV_PDF_HREF, '/NicolasGonzalez-en.pdf');
 assert.deepEqual(
   NAV_ITEMS.map((item) => item.key),
-  ['work', 'lab', 'cv', 'contact'],
+  ['work', 'lab', 'contact'],
 );
-assert.equal(NAV_ITEMS[0].href, '/work');
+assert.equal(NAV_ITEMS.find((item) => item.key === 'work')?.href, '/#work');
+assert.equal(NAV_ITEMS.find((item) => item.key === 'lab')?.href, '/lab');
+assert.equal(NAV_ITEMS.find((item) => item.key === 'contact')?.href, '/#contact');
+assert.equal(
+  NAV_ITEMS.some((item) => 'download' in item && item.download),
+  false,
+);
 assert.equal(SITE_EMAIL, 'nigd22@gmail.com');
+assert.equal(SITE_ORIGIN, 'https://www.izky.dev');
+assert.equal(SOCIAL_LINKS.github, 'https://github.com/elizky');
+assert.equal(
+  SOCIAL_LINKS.linkedin,
+  'https://www.linkedin.com/in/nicogonzalez22/',
+);
 assert.deepEqual([...WORK_SLUGS], [
   'kinecta',
   'calculizky',
@@ -57,11 +70,9 @@ assert.equal(
   kinecta.stack,
   'Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth',
 );
-assert.equal(kinecta.stack.includes('Supabase'), false);
 const bitacorizky = getWork('bitacorizky');
 assert.ok(bitacorizky);
 assert.equal(bitacorizky.accent, designTokens.brand.bitacorizky);
-assert.equal(bitacorizky.stack.includes('Firebase'), false);
 assert.ok(bitacorizky.stack.includes('Auth.js'));
 assert.ok(bitacorizky.stack.includes('Prisma'));
 assert.ok(bitacorizky.stack.includes('PostgreSQL (Neon)'));
@@ -72,9 +83,117 @@ assert.equal(fulbito.accent, designTokens.brand.fulbito);
 const fondo = getWork('fondo-agencia');
 assert.ok(fondo);
 assert.equal(fondo.accent, undefined);
-const serialized = JSON.stringify(WORK);
-assert.equal(serialized.includes('tongapp'), false);
-assert.equal(serialized.includes('kinecta.izky'), false);
-assert.equal(kinecta.stack.includes('Supabase'), false);
+assert.equal(LAB_ITEMS.length, 5);
+assert.deepEqual(
+  LAB_ITEMS.map((item) => item.id),
+  ['izkito', 'vlogs', 'music', 'drawings', 'designSystem'],
+);
+assert.equal(LAB_ITEMS[0].id, 'izkito');
+assert.equal(LAB_ITEMS[4].href, '/lab/design-system');
+assert.equal(LAB_GALLERY.izkito.className.includes('col-span-6'), true);
+assert.equal(LAB_GALLERY.vlogs.className.includes('col-start-8'), true);
+assert.equal(LAB_GALLERY.music.className.includes('col-span-4'), true);
+assert.equal(LAB_GALLERY.drawings.className.includes('col-start-6'), true);
+assert.equal(LAB_GALLERY.designSystem.className.includes('col-start-2'), true);
+
+const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+assert.match(
+  css,
+  /@media \(min-width: 1024px\) \{[\s\S]*?\.grid-guides-inner--desktop/,
+);
+assert.match(
+  css,
+  /@media \(min-width: 1024px\) \{[\s\S]*?\.column-ruler-inner--desktop/,
+);
+
+const srcFiles = [
+  '../src/lib/work.ts',
+  '../src/lib/data.ts',
+  '../src/lib/lab.ts',
+  '../src/app/sitemap.ts',
+  '../src/app/robots.ts',
+  '../src/app/page.tsx',
+  '../src/components/home/ContactBlock.tsx',
+  '../src/components/home/Hero.tsx',
+  '../src/components/work/CaseStudy.tsx',
+  '../src/lib/nav.ts',
+];
+const srcBlob = srcFiles
+  .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8'))
+  .join('\n');
+assert.equal(srcBlob.toLowerCase().includes('supabase'), false);
+assert.equal(srcBlob.toLowerCase().includes('tongapp'), false);
+assert.equal(srcBlob.toLowerCase().includes('kinecta.izky'), false);
+assert.equal(srcBlob.includes('mailto:${SITE_EMAIL}'), true);
+assert.equal(
+  (srcBlob.match(/mailto:\$\{SITE_EMAIL\}/g) || []).length >= 2,
+  true,
+);
+
+const en = JSON.parse(
+  readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8'),
+) as {
+  lab: { izkito: { detail: string }; lead: string; viewHint: string };
+  contact: { lead: string };
+  hero: { copyEmail: string };
+};
+const es = JSON.parse(
+  readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
+) as {
+  lab: { izkito: { detail: string }; lead: string; viewHint: string };
+  contact: { lead: string };
+  hero: { copyEmail: string };
+};
+assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
+assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
+assert.equal(en.lab.viewHint, 'onClick → change view');
+assert.equal(es.lab.viewHint, 'onClick → change view');
+assert.equal(
+  en.lab.lead,
+  'Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.',
+);
+assert.equal(
+  es.lab.lead,
+  'Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.',
+);
+assert.equal(
+  en.contact.lead,
+  "Book a call or email me. I'm also on LinkedIn and GitHub.",
+);
+assert.equal(
+  es.contact.lead,
+  'Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.',
+);
+assert.equal(en.hero.copyEmail, 'Copy email');
+assert.equal(es.hero.copyEmail, 'Copiar mail');
+
+const messagesBlob = `${JSON.stringify(en)}\n${JSON.stringify(es)}`;
+assert.equal(messagesBlob.toLowerCase().includes('oled'), false);
+assert.equal(messagesBlob.toLowerCase().includes('supabase'), false);
+assert.equal(srcBlob.toLowerCase().includes('oled'), false);
+assert.equal(JSON.stringify(LAB_ITEMS).toLowerCase().includes('oled'), false);
+assert.equal(JSON.stringify(WORK).toLowerCase().includes('firebase'), false);
+assert.equal(srcBlob.toLowerCase().includes('firebase'), false);
+assert.equal(
+  messagesBlob
+    .toLowerCase()
+    .replaceAll('no firebase', '')
+    .replaceAll('sin firebase', '')
+    .includes('firebase'),
+  false,
+);
+
+const sitemap = readFileSync(new URL('../src/app/sitemap.ts', import.meta.url), 'utf8');
+assert.equal(sitemap.includes('/blog'), false);
+assert.equal(sitemap.includes('/about'), false);
+assert.equal(sitemap.includes("origin/work'"), false);
+assert.equal(sitemap.includes('${origin}/work`'), false);
+assert.equal(sitemap.includes('/work/${project.slug}'), true);
+assert.equal(sitemap.includes('/lab/design-system'), true);
+
+const pkg = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+assert.equal(pkg.version, '0.5.0');
 
 console.log('design-tokens check ok');

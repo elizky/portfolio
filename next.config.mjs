@@ -2,28 +2,42 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin();
 
+const WORK_SLUGS = [
+  'kinecta',
+  'calculizky',
+  'bitacorizky',
+  'dividizky',
+  'fondo-agencia',
+  'fulbito',
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/projects/adp_atp',
-        destination: '/work',
+        source: '/work',
+        destination: '/#work',
         statusCode: 308,
       },
       {
-        source: '/projects/planizky',
-        destination: '/work',
-        statusCode: 308,
-      },
-      {
-        source: '/projects/:slug',
-        destination: '/work/:slug',
+        source: '/contact',
+        destination: '/#contact',
         statusCode: 308,
       },
       {
         source: '/projects',
-        destination: '/work',
+        destination: '/#work',
+        statusCode: 308,
+      },
+      ...WORK_SLUGS.map((slug) => ({
+        source: `/projects/${slug}`,
+        destination: `/work/${slug}`,
+        statusCode: 308,
+      })),
+      {
+        source: '/projects/:slug',
+        destination: '/#work',
         statusCode: 308,
       },
     ];

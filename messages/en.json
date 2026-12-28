@@ -26,7 +26,7 @@
         "solutionSubtitle": "The solution",
         "solutionContent": "Bitacorizky offers a user-friendly interface for daily journaling, along with robust security measures. You can create entries, attach photos, and record your location. We implemented end-to-end encryption to protect your data, ensuring that only you can access your entries. The app also includes features like language switching and cloud backup for added convenience.",
         "stackSubtitle": "Tech Stack",
-        "stackContent": "The frontend is developed with Next.js 14, leveraging server-side rendering for optimal performance. We use Tailwind CSS for an elegant and minimalist design. On the backend, we utilize Firebase for user authentication, database management, and cloud storage.",
+        "stackContent": "The frontend is developed with Next.js, leveraging server-side rendering for optimal performance. We use Tailwind CSS for an elegant and minimalist design. On the backend, Auth.js, Prisma and PostgreSQL (Neon) handle authentication, data, and persistence.",
         "featuresSubtitle": "Key Features of Bitacorizky",
         "featuresContent": {
           "1": "Secure, encrypted journal entries",
@@ -110,8 +110,23 @@
     "desc": "Something went wrong"
   },
   "notFound": {
-    "title": "Nothing here 👀",
+    "title": "Page not found",
+    "body": "That URL is not a live page on izky.dev.",
+    "links": "Continue",
+    "work": "Work",
+    "lab": "Lab",
+    "contact": "Contact",
+    "fantasmita": "Fantasmita",
     "link": "Back to Home"
+  },
+  "meta": {
+    "homeTitle": "Nicolás González — Izky",
+    "homeDescription": "Frontend engineer. I design and build web apps, small experiments with hardware, video and drawing.",
+    "labTitle": "Lab",
+    "labDescription": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
+    "designSystemTitle": "Design System",
+    "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, 12-column grid, dark #1C1C1C.",
+    "workTitle": "{name}"
   },
   "footer": {
     "createdBy": "Created by ",
@@ -126,8 +141,8 @@
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close",
-    "themeLight": "Switch to light theme",
-    "themeDark": "Switch to dark theme"
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "name": "Nicolás González",
@@ -181,10 +196,36 @@
   "lab": {
     "title": "Lab",
     "lead": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
-    "cta": "Enter the lab",
+    "goToLab": "Go to the Lab",
+    "viewLabel": "View",
+    "viewGallery": "Gallery",
+    "viewList": "List",
+    "viewHint": "onClick → change view",
+    "filtersLabel": "Filter",
+    "empty": "Nothing matches this filter.",
+    "filters": {
+      "all": "All",
+      "izkito": "Izkito",
+      "vlogs": "Vlogs",
+      "music": "Music",
+      "drawings": "Drawings",
+      "designSystem": "Design System"
+    },
+    "type": {
+      "hardware": "Hardware",
+      "video": "Video",
+      "music": "Music",
+      "drawing": "Drawing",
+      "system": "System"
+    },
+    "links": {
+      "youtube": "YouTube",
+      "spotify": "Spotify"
+    },
     "izkito": {
       "name": "Izkito",
-      "detail": "Waveshare ESP32-S3 touch LCD"
+      "detail": "Waveshare ESP32-S3 touch LCD",
+      "description": "Desk companion connected via USB-C displaying the Fantasmita's visual states."
     },
     "vlogs": {
       "name": "Vlogs",
@@ -194,16 +235,51 @@
     "music": {
       "name": "Music",
       "detail": "Iski",
-      "description": "Spotify & YouTube"
+      "description": "Spotify and YouTube"
     },
     "drawings": {
       "name": "Drawings & doodles",
-      "detail": "Fantasmita en Sketchbook"
+      "detail": "Fantasmita in Sketchbook",
+      "description": "Original drawings and doodles (Fantasmita in Sketchbook)."
     },
     "designSystem": {
       "name": "Design System",
+      "detail": "Blueprint Editorial",
+      "description": "The Blueprint Editorial system behind izky.dev (Schibsted Grotesk + JetBrains Mono, 12-col grid, dark #1C1C1C).",
       "href": "/lab/design-system"
     }
+  },
+  "designSystem": {
+    "title": "Design System",
+    "lead": "Blueprint Editorial, the live system driving izky.dev.",
+    "back": "Back to the Lab",
+    "sectionType": "Typography",
+    "sectionGrid": "Grid & Safe Margins",
+    "sectionColor": "Color Tokens",
+    "sectionAnnotated": "Annotated Elements",
+    "sectionInteractive": "Interactive Components",
+    "sansName": "Schibsted Grotesk",
+    "monoName": "JetBrains Mono",
+    "weightRegular": "Regular",
+    "weightMedium": "Medium",
+    "weightSemibold": "Semibold",
+    "gridDesktop": "Desktop · 12 columns",
+    "gridMobile": "Mobile · 4 columns",
+    "colorDark": "Dark",
+    "colorLight": "Light",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "menu": "Menu",
+    "close": "Close",
+    "menuPattern": "Mobile menu",
+    "menuPatternBody": "40px control. Opens a stacked panel. Escape and widening past 768px close it on the live header.",
+    "statesRest": "Rest",
+    "statesHover": "Hover",
+    "statesActive": "Active",
+    "statesFocus": "Focus-visible",
+    "filterDemoLabel": "Filter tabs",
+    "linkDemo": "Text link",
+    "buttonDemo": "Button"
   },
   "contact": {
     "title": "Contact",
@@ -211,8 +287,13 @@
     "email": "nigd22@gmail.com",
     "cal15": "15 min",
     "cal30": "30 min",
+    "opening": "Opening…",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "copyFailed": "Clipboard blocked. The email is selected — copy it manually.",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "downloadCv": "Download CV"
   },
   "work": {
     "back": "Work",

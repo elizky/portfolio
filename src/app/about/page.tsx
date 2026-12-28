@@ -11,6 +11,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About me',
+  robots: { index: false, follow: false },
 };
 
 export default function AboutPage() {
@@ -28,44 +29,44 @@ export default function AboutPage() {
 
   return (
     <div className="mx-auto max-w-xl py-8">
-    <Card className="space-y-8 pb-6">
-      <PersonalInfo />
-      <section className="px-6">
-        <p>{aboutMe.about}</p>
-      </section>
-      <Image
-        src={aboutMe.avatar}
-        alt={aboutMe.name}
-        width={400}
-        height={400}
-        className="rounded-lg mx-auto px-6"
-      />
-      <section className="px-6 space-y-8">
-        {Object.values(moreAbout).map((val) => (
-          <p key={val}>{val}</p>
-        ))}
-      </section>
-      <section className="px-6">
-        <h2 className="text-2xl font-semibold mb-2">{tProjects('title')}</h2>
-        <div className="space-y-4 py-4">
-          {sideProjects.map(({ title, link, image }) => (
-            <ProjectCard
-              key={title}
-              name={tProjects(`${title.toLowerCase()}.name`)}
-              description={tProjects(`${title.toLowerCase()}.description`)}
-              link={link}
-              image={image}
-            />
+      <Card className="space-y-8 pb-6">
+        <PersonalInfo />
+        <section className="px-6">
+          <p>{aboutMe.about}</p>
+        </section>
+        <Image
+          src={aboutMe.avatar}
+          alt={aboutMe.name}
+          width={400}
+          height={400}
+          className="rounded-lg mx-auto px-6"
+        />
+        <section className="px-6 space-y-8">
+          {Object.values(moreAbout).map((val) => (
+            <p key={val}>{val}</p>
           ))}
-        </div>
-      </section>
-      <section>
-        <LetsTalk />
-      </section>
-      <section className="px-4">
-        <FollowMe2 />
-      </section>
-    </Card>
+        </section>
+        <section className="px-6">
+          <h2 className="text-2xl font-semibold mb-2">{tProjects('title')}</h2>
+          <div className="space-y-4 py-4">
+            {sideProjects.map(({ title, link, image }) => (
+              <ProjectCard
+                key={title}
+                name={tProjects(`${title.toLowerCase()}.name`)}
+                description={tProjects(`${title.toLowerCase()}.description`)}
+                link={link}
+                image={image}
+              />
+            ))}
+          </div>
+        </section>
+        <section>
+          <LetsTalk />
+        </section>
+        <section className="px-4">
+          <FollowMe2 />
+        </section>
+      </Card>
     </div>
   );
 }

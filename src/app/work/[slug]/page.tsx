@@ -1,19 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { CaseStudy } from '@/components/work/CaseStudy';
-import { getWork, WORK, type WorkSlug } from '@/lib/work';
+import { getWork, WORK } from '@/lib/work';
+import { pageMetadata } from '@/lib/seo';
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-};
-
-const TITLES: Record<WorkSlug, string> = {
-  kinecta: 'Kinecta',
-  calculizky: 'Calculizky',
-  bitacorizky: 'Bitacorizky',
-  dividizky: 'Dividizky',
-  'fondo-agencia': 'Fondo Agencia',
-  fulbito: 'Fulbito',
 };
 
 export function generateStaticParams() {
@@ -28,7 +21,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getWork(slug);
   if (!project) notFound();
-  return { title: TITLES[project.slug] };
+
+  const locale = await getLocale();
+  const tMeta = await getTranslations({ locale, namespace: 'meta' });
+  const tWork = await getTranslations({ locale, namespace: 'selectedWork' });
+  const name = tWork(`${project.i18nKey}.name`);
+  const description = tWork(`${project.i18nKey}.description`);
+
+  return pageMetadata({
+    title: tMeta('workTitle', { name }),
+    description,
+    path: `/work/${project.slug}`,
+    locale,
+  });
 }
 
 export default async function WorkCase({ params }: PageProps) {

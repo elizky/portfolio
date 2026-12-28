@@ -82,7 +82,7 @@ export function SelectedWork({
   const featured = featuredWork[0];
 
   return (
-    <section id={id} className="section-pad scroll-mt-8 border-t border-line">
+    <section id={id} className="section-pad scroll-anchor border-t border-line">
       <Heading className="text-[28px] font-medium tracking-[-0.02em] md:text-[32px]">
         {t('title')}
       </Heading>

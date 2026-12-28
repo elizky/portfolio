@@ -6,7 +6,7 @@ export const sideProjects: SideProjects[] = [
     title: 'Bitacorizky',
     link: 'https://bitacorizky.com',
     slug: 'bitacorizky',
-    techStack: ['Next.js', 'React', 'Tailwind CSS', 'Firebase', 'TypeScript'],
+    techStack: ['Next.js', 'React', 'Tailwind CSS', 'Auth.js', 'Prisma', 'TypeScript'],
     images: ['/bitacorizky.png'],
   },
   {

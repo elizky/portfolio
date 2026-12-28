@@ -69,7 +69,7 @@ export const WORK: WorkProject[] = [
     i18nKey: 'fulbito',
     tier: 'other',
     accent: '#3D7A47',
-    stack: 'Next.js · React · TypeScript · Tailwind CSS · Supabase',
+    stack: 'Next.js · React · TypeScript · Tailwind CSS',
   },
 ];
 

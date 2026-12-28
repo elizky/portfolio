@@ -20,22 +20,43 @@ function useHash() {
   return hash;
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function isActive(href: string, pathname: string, hash: string) {
+  if (href === '/#work') {
+    return (
+      (pathname === '/' && hash === '#work') || pathname.startsWith('/work/')
+    );
+  }
   if (href.startsWith('/#')) {
     return pathname === '/' && hash === href.slice(1);
   }
-  if (href === '/work') {
-    return pathname === '/work' || pathname.startsWith('/work/');
+  if (href !== '/' && pathname.startsWith(href)) {
+    return true;
   }
   return pathname === href;
+}
+
+function scrollToHash(hash: string) {
+  const id = hash.replace('#', '');
+  const node = document.getElementById(id);
+  if (!node) return;
+  node.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'start',
+  });
 }
 
 export function NavLinks({
   onNavigate,
   className,
+  linkClassName,
 }: {
   onNavigate?: () => void;
   className?: string;
+  linkClassName?: string;
 }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
@@ -45,24 +66,13 @@ export function NavLinks({
     <nav className={className} aria-label={t('label')}>
       {NAV_ITEMS.map((item) => {
         const label = t(item.key);
-        const active = !('download' in item && item.download)
-          ? isActive(item.href, pathname, hash)
-          : false;
-        const itemClassName = cn('nav-link', active && 'is-active');
-
-        if ('download' in item && item.download) {
-          return (
-            <a
-              key={item.key}
-              href={item.href}
-              download
-              className={itemClassName}
-              onClick={onNavigate}
-            >
-              {label}
-            </a>
-          );
-        }
+        const active = isActive(item.href, pathname, hash);
+        const itemClassName = cn(
+          'nav-link',
+          active && 'is-active',
+          linkClassName,
+        );
+        const isHash = item.href.startsWith('/#');
 
         return (
           <Link
@@ -70,7 +80,16 @@ export function NavLinks({
             href={item.href}
             className={itemClassName}
             aria-current={active ? 'page' : undefined}
-            onClick={onNavigate}
+            onClick={(event) => {
+              if (isHash && pathname === '/') {
+                event.preventDefault();
+                const nextHash = item.href.slice(1);
+                scrollToHash(nextHash);
+                window.history.replaceState(null, '', item.href);
+                window.dispatchEvent(new HashChangeEvent('hashchange'));
+              }
+              onNavigate?.();
+            }}
           >
             {label}
           </Link>

@@ -15,7 +15,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
 
   return (
     <article className="section-pad">
-      <Link href="/work" className="ed-cta">
+      <Link href="/#work" className="ed-cta">
         ← {tWork('back')}
       </Link>
 

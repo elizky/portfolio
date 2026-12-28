@@ -1,16 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { SITE_EMAIL, SITE_EMAIL_ID } from '@/lib/site';
+import { Copy } from 'lucide-react';
+import { SITE_EMAIL } from '@/lib/site';
 
 export function CopyEmail({
   copyLabel,
   copiedLabel,
   failedLabel,
+  emailId,
 }: {
   copyLabel: string;
   copiedLabel: string;
   failedLabel: string;
+  emailId: string;
 }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
@@ -20,7 +23,7 @@ export function CopyEmail({
       setStatus('copied');
       window.setTimeout(() => setStatus('idle'), 2000);
     } catch {
-      const node = document.getElementById(SITE_EMAIL_ID);
+      const node = document.getElementById(emailId);
       if (node) {
         const range = document.createRange();
         range.selectNodeContents(node);
@@ -36,8 +39,9 @@ export function CopyEmail({
     status === 'copied' ? copiedLabel : status === 'failed' ? failedLabel : '';
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <button type="button" className="ed-cta" onClick={onCopy}>
+    <>
+      <button type="button" className="cta-dash pressable" onClick={onCopy}>
+        <Copy className="size-4" aria-hidden="true" />
         {status === 'copied' ? copiedLabel : copyLabel}
       </button>
       <p aria-live="polite" className="sr-only">
@@ -46,6 +50,6 @@ export function CopyEmail({
       {status === 'failed' ? (
         <p className="text-[14px] text-fg-muted">{failedLabel}</p>
       ) : null}
-    </div>
+    </>
   );
 }

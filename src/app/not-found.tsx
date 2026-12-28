@@ -1,37 +1,38 @@
-import FollowMe2 from "@/components/FollowMe2";
-import { LetsTalk } from "@/components/LetsTalk";
-import PersonalInfo from "@/components/PersonalInfo";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { Metadata } from "next";
+import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Errrrrrrrrooooorrrrr',
-};
-
-
-export default function NotFound() {
-  const t = useTranslations("notFound");
+export default async function NotFound() {
+  const t = await getTranslations('notFound');
 
   return (
-    <div className="mx-auto max-w-xl py-8">
-    <Card className="space-y-8 pb-6 container m-auto">
-      <PersonalInfo />
-      <div className="flex flex-col gap-4 py-32 text-center">
-        <h4>{t("title")}</h4>
-        <Button variant="link">
-          <Link href="/">{t("link")}</Link>
-        </Button>
+    <section className="section-pad">
+      <div className="site-grid items-start gap-y-10">
+        <div className="col-span-4 md:col-span-7">
+          <p className="ed-meta">404</p>
+          <h1 className="mt-4 text-[44px] font-medium leading-none tracking-[-0.03em] md:text-[68px]">
+            {t('title')}
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-[20px] font-normal leading-[1.45] text-fg-muted">
+            {t('body')}
+          </p>
+          <nav className="mt-8 flex flex-wrap gap-x-5 gap-y-3" aria-label={t('links')}>
+            <Link href="/#work" className="ed-cta">
+              {t('work')}
+            </Link>
+            <Link href="/lab" className="ed-cta">
+              {t('lab')}
+            </Link>
+            <Link href="/#contact" className="ed-cta">
+              {t('contact')}
+            </Link>
+          </nav>
+        </div>
+        <div className="col-span-4 md:col-span-5 md:flex md:justify-end">
+          <div className="signature-slot" aria-hidden="true">
+            <span className="ed-meta">{t('fantasmita')}</span>
+          </div>
+        </div>
       </div>
-      <section>
-        <LetsTalk />
-      </section>
-      <section className="px-4">
-        <FollowMe2 />
-      </section>
-    </Card>
-    </div>
+    </section>
   );
 }

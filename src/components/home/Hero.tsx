@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { CV_PDF_HREF } from '@/lib/nav';
-import { SITE_EMAIL, SITE_EMAIL_ID } from '@/lib/site';
+import { HERO_EMAIL_ID, SITE_EMAIL } from '@/lib/site';
 import { BookCall } from '@/components/home/BookCall';
 import { CopyEmail } from '@/components/home/CopyEmail';
 import { BlueprintNote } from '@/components/BlueprintNote';
@@ -44,18 +43,16 @@ export function Hero() {
                 copyLabel={t('copyEmail')}
                 copiedLabel={t('copied')}
                 failedLabel={t('copyFailed')}
+                emailId={HERO_EMAIL_ID}
               />
-              <span className="text-fg-muted" aria-hidden="true">
-                ·
-              </span>
-              <a href={CV_PDF_HREF} download className="ed-cta">
-                {t('downloadCv')}
-              </a>
             </div>
+            <BlueprintNote className="mt-3 block">
+              :click → clipboard · “Copied”
+            </BlueprintNote>
             <a
-              id={SITE_EMAIL_ID}
+              id={HERO_EMAIL_ID}
               href={`mailto:${SITE_EMAIL}`}
-              className="ed-cta mt-3 inline-block text-[14px] font-normal"
+              className="mailto-link mt-3 inline-block"
             >
               {SITE_EMAIL}
             </a>

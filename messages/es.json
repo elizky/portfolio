@@ -26,7 +26,7 @@
         "solutionSubtitle": "La Solución",
         "solutionContent": "Bitacorizky ofrece una interfaz amigable para el journaling diario, junto con medidas de seguridad robustas. Puedes crear entradas, adjuntar fotos y registrar tu ubicación. Implementamos cifrado de extremo a extremo para proteger tus datos, asegurando que solo tú puedas acceder a tus entradas. Además, la aplicación incluye funciones como cambio de idioma y respaldo en la nube para mayor conveniencia.",
         "stackSubtitle": "Tecnologías Utilizadas",
-        "stackContent": "El frontend está desarrollado con Next.js 14, aprovechando el renderizado del lado del servidor para un rendimiento óptimo. Usamos Tailwind CSS para un diseño elegante y minimalista. En el backend, utilizamos Firebase para la autenticación de usuarios, gestión de bases de datos y almacenamiento en la nube.",
+        "stackContent": "El frontend está desarrollado con Next.js, aprovechando el renderizado del lado del servidor para un rendimiento óptimo. Usamos Tailwind CSS para un diseño elegante y minimalista. En el backend, Auth.js, Prisma y PostgreSQL (Neon) cubren autenticación, datos y persistencia.",
         "featuresSubtitle": "Key Features of Bitacorizky",
         "featuresContent": {
           "1": "Entradas de diario seguras y cifradas",
@@ -110,8 +110,23 @@
     "desc": "Algo salió mal"
   },
   "notFound": {
-    "title": "Nada por aqui 👀",
+    "title": "Página no encontrada",
+    "body": "Esa URL no es una página activa de izky.dev.",
+    "links": "Seguir",
+    "work": "Trabajo",
+    "lab": "Lab",
+    "contact": "Contacto",
+    "fantasmita": "Fantasmita",
     "link": "Volver al inicio"
+  },
+  "meta": {
+    "homeTitle": "Nicolás González — Izky",
+    "homeDescription": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
+    "labTitle": "Lab",
+    "labDescription": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "designSystemTitle": "Design System",
+    "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas, dark #1C1C1C.",
+    "workTitle": "{name}"
   },
   "footer": {
     "createdBy": "Creado por ",
@@ -126,8 +141,8 @@
     "contact": "Contacto",
     "menu": "Menú",
     "close": "Cerrar",
-    "themeLight": "Cambiar a tema claro",
-    "themeDark": "Cambiar a tema oscuro"
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "hero": {
     "name": "Nicolás González",
@@ -181,10 +196,36 @@
   "lab": {
     "title": "Lab",
     "lead": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
-    "cta": "Entrar al lab",
+    "goToLab": "Ir al Lab",
+    "viewLabel": "Vista",
+    "viewGallery": "Galería",
+    "viewList": "Lista",
+    "viewHint": "onClick → change view",
+    "filtersLabel": "Filtro",
+    "empty": "Nada coincide con este filtro.",
+    "filters": {
+      "all": "Todos",
+      "izkito": "Izkito",
+      "vlogs": "Vlogs",
+      "music": "Música",
+      "drawings": "Dibujos",
+      "designSystem": "Design System"
+    },
+    "type": {
+      "hardware": "Hardware",
+      "video": "Video",
+      "music": "Música",
+      "drawing": "Dibujo",
+      "system": "Sistema"
+    },
+    "links": {
+      "youtube": "YouTube",
+      "spotify": "Spotify"
+    },
     "izkito": {
       "name": "Izkito",
-      "detail": "Waveshare ESP32-S3 touch LCD"
+      "detail": "Waveshare ESP32-S3 touch LCD",
+      "description": "Compañero de escritorio conectado por USB-C que muestra los estados visuales del Fantasmita."
     },
     "vlogs": {
       "name": "Vlogs",
@@ -192,18 +233,53 @@
       "description": "Documentando días comunes"
     },
     "music": {
-      "name": "Music",
+      "name": "Música",
       "detail": "Iski",
-      "description": "Spotify & YouTube"
+      "description": "Spotify y YouTube"
     },
     "drawings": {
-      "name": "Drawings & doodles",
-      "detail": "Fantasmita en Sketchbook"
+      "name": "Dibujos y garabatos",
+      "detail": "Fantasmita en Sketchbook",
+      "description": "Dibujos y garabatos originales (Fantasmita en Sketchbook)."
     },
     "designSystem": {
       "name": "Design System",
+      "detail": "Blueprint Editorial",
+      "description": "El sistema Blueprint Editorial detrás de izky.dev (Schibsted Grotesk + JetBrains Mono, grilla de 12 columnas, dark #1C1C1C).",
       "href": "/lab/design-system"
     }
+  },
+  "designSystem": {
+    "title": "Design System",
+    "lead": "Blueprint Editorial, el sistema vivo que mueve izky.dev.",
+    "back": "Volver al Lab",
+    "sectionType": "Tipografía",
+    "sectionGrid": "Grilla y márgenes de seguridad",
+    "sectionColor": "Tokens de color",
+    "sectionAnnotated": "Elementos anotados",
+    "sectionInteractive": "Componentes interactivos",
+    "sansName": "Schibsted Grotesk",
+    "monoName": "JetBrains Mono",
+    "weightRegular": "Regular",
+    "weightMedium": "Medium",
+    "weightSemibold": "Semibold",
+    "gridDesktop": "Desktop · 12 columnas",
+    "gridMobile": "Mobile · 4 columnas",
+    "colorDark": "Dark",
+    "colorLight": "Light",
+    "copyEmail": "Copiar mail",
+    "copied": "Copiado",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "menuPattern": "Menú mobile",
+    "menuPatternBody": "Control de 40px. Abre un panel apilado. Escape y ensanchar más de 768px lo cierran en el header real.",
+    "statesRest": "Reposo",
+    "statesHover": "Hover",
+    "statesActive": "Active",
+    "statesFocus": "Focus-visible",
+    "filterDemoLabel": "Filtros",
+    "linkDemo": "Link de texto",
+    "buttonDemo": "Botón"
   },
   "contact": {
     "title": "Contacto",
@@ -211,8 +287,13 @@
     "email": "nigd22@gmail.com",
     "cal15": "15 min",
     "cal30": "30 min",
+    "opening": "Abriendo…",
+    "copyEmail": "Copiar mail",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "downloadCv": "Descargar CV"
   },
   "work": {
     "back": "Trabajo",
