@@ -14,10 +14,10 @@ import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
-const SIZES_FULL = '(min-width: 1280px) 1080px, 100vw';
-const SIZES_LEFT = '(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw';
+const SIZES_FULL = '(min-width: 1440px) 1080px, 100vw';
+const SIZES_LEFT = '(min-width: 1440px) 528px, (min-width: 1024px) 50vw, 100vw';
 const SIZES_RIGHT =
-  '(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw';
+  '(min-width: 1440px) 436px, (min-width: 1024px) 39vw, 100vw';
 const NOTE_MOBILE = 'col 1–4 · contain · bg: #232323';
 
 const CHAPTER = {

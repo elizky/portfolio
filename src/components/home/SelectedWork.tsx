@@ -62,13 +62,13 @@ function LetterNote({ project }: { project: WorkProject }) {
 }
 
 const SIZES_FEATURED =
-  '(min-width: 1280px) 712px, (min-width: 1024px) 66vw, 100vw';
+  '(min-width: 1440px) 712px, (min-width: 1024px) 66vw, 100vw';
 const SIZES_COLS_5 =
-  '(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw';
+  '(min-width: 1440px) 436px, (min-width: 1024px) 39vw, 100vw';
 const SIZES_COLS_6 =
-  '(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw';
+  '(min-width: 1440px) 528px, (min-width: 1024px) 50vw, 100vw';
 const SIZES_COLS_7 =
-  '(min-width: 1280px) 700px, (min-width: 1024px) 54vw, 100vw';
+  '(min-width: 1440px) 620px, (min-width: 1024px) 56vw, 100vw';
 
 const SECONDARY_LAYOUT: Record<
   string,

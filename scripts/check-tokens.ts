@@ -356,7 +356,7 @@ assert.equal(selectedWork.includes('bitacorizky-screenshot.png'), true);
 assert.equal(selectedWork.includes('mobileSrc'), true);
 assert.equal(
   selectedWork.includes(
-    '(min-width: 1280px) 712px, (min-width: 1024px) 66vw, 100vw',
+    '(min-width: 1440px) 712px, (min-width: 1024px) 66vw, 100vw',
   ),
   true,
 );
@@ -375,7 +375,7 @@ assert.equal(caseStudy.includes('hidden lg:block'), true);
 assert.equal(caseStudy.includes('kinecta.izky'), false);
 assert.equal(caseStudy.includes('project.hero?.src'), true);
 assert.equal(
-  caseStudy.includes('(min-width: 1280px) 1080px, 100vw'),
+  caseStudy.includes('(min-width: 1440px) 1080px, 100vw'),
   true,
 );
 assert.equal(caseStudy.includes('kinecta-patient-mobile.png'), true);
@@ -518,18 +518,18 @@ assert.equal(izkitoCase.toLowerCase().includes('oled'), false);
 assert.equal(izkitoCase.includes('17420'), false);
 assert.equal(izkitoCase.includes('127.0.0.1'), false);
 assert.equal(
-  izkitoCase.includes('(min-width: 1280px) 1080px, 100vw'),
+  izkitoCase.includes('(min-width: 1440px) 1080px, 100vw'),
   true,
 );
 assert.equal(
   izkitoCase.includes(
-    '(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw',
+    '(min-width: 1440px) 528px, (min-width: 1024px) 50vw, 100vw',
   ),
   true,
 );
 assert.equal(
   izkitoCase.includes(
-    '(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw',
+    '(min-width: 1440px) 436px, (min-width: 1024px) 39vw, 100vw',
   ),
   true,
 );
