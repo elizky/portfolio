@@ -13,6 +13,7 @@ import {
 import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+import { BlueprintDimension } from '@/components/BlueprintDimension';
 
 const SIZES_FULL =
   '(min-width: 1440px) 1080px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)';
@@ -90,8 +91,8 @@ export function IzkitoCase() {
         ← {tLab('caseBack')}
       </Link>
 
-      <div className="site-grid mt-10 items-start gap-y-8">
-        <div className="col-span-4 lg:col-span-7">
+      <div className="site-grid bp-dimension-grid mt-10 items-start gap-y-8">
+        <div className="col-span-4 lg:col-start-1 lg:col-span-7 lg:row-start-1">
           <Bp from="lg" m="col 1–4" d="col 1–7" className="mb-2" />
           <h1 className="text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">
             <BrandName name={tLab('izkito.name')} accent={IZKITO_ACCENT} />
@@ -104,11 +105,10 @@ export function IzkitoCase() {
           </p>
         </div>
 
-        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
-          empty · 8
-        </BlueprintNote>
-
-        <dl className="col-span-4 min-w-0 lg:col-span-4">
+        <dl
+          className="col-span-4 min-w-0 lg:col-span-4 lg:col-start-9 lg:row-start-1"
+          data-dimension-id="izkito-meta"
+        >
           <Bp
             from="lg"
             m="flex · justify-between · border-bottom: 1px solid #2E2E2E"
@@ -140,6 +140,7 @@ export function IzkitoCase() {
             </dd>
           </div>
         </dl>
+        <BlueprintDimension target="izkito-meta" column={8} />
       </div>
 
       <div className="site-grid mt-12 md:mt-16">
@@ -240,10 +241,10 @@ export function IzkitoCase() {
         </Chapter>
       </div>
 
-      <div className="site-grid mt-10 items-start gap-y-6 md:mt-12">
+      <div className="site-grid bp-dimension-grid mt-10 items-start gap-y-6 md:mt-12">
         <MediaSlot
           label={tCase('processV1Alt')}
-          className="col-span-4 lg:col-span-6"
+          className="col-span-4 lg:col-start-1 lg:col-span-6 lg:row-start-1"
           ratio={ratio(IZKITO_IMAGES.processV1)}
           note="col 1–6 · V1 mockup · contain"
           noteMobile={NOTE_MOBILE}
@@ -253,12 +254,9 @@ export function IzkitoCase() {
           legend={tCase('processV1Caption')}
           fit="contain"
         />
-        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
-          empty · 7
-        </BlueprintNote>
         <MediaSlot
           label={tCase('processV2Alt')}
-          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
+          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-20"
           ratio={ratio(IZKITO_IMAGES.processV2)}
           note="col 8–12 · V2 mockup · +80"
           noteMobile={NOTE_MOBILE}
@@ -267,7 +265,9 @@ export function IzkitoCase() {
           alt={tCase('processV2Alt')}
           legend={tCase('processV2Caption')}
           fit="contain"
+          dimensionId="izkito-v2-mockup"
         />
+        <BlueprintDimension target="izkito-v2-mockup" column={7} />
       </div>
 
       <div className="mt-14 md:mt-20">
@@ -287,10 +287,10 @@ export function IzkitoCase() {
         </Chapter>
       </div>
 
-      <div className="site-grid mt-14 items-start gap-y-6 md:mt-20">
+      <div className="site-grid bp-dimension-grid mt-14 items-start gap-y-6 md:mt-20">
         <MediaSlot
           label={tCase('galleryEditorAlt')}
-          className="col-span-4 lg:col-span-6"
+          className="col-span-4 lg:col-start-1 lg:col-span-6 lg:row-start-1"
           ratio={ratio(IZKITO_IMAGES.editor)}
           note="col 1–6 · editor render · contain"
           noteMobile={NOTE_MOBILE}
@@ -300,12 +300,9 @@ export function IzkitoCase() {
           legend={tCase('galleryEditorCaption')}
           fit="contain"
         />
-        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
-          empty · 7
-        </BlueprintNote>
         <MediaSlot
           label={tCase('galleryShapesAlt')}
-          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
+          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-20"
           ratio={ratio(IZKITO_IMAGES.shapes)}
           note="col 8–12 · shapes render · +80"
           noteMobile={NOTE_MOBILE}
@@ -314,7 +311,9 @@ export function IzkitoCase() {
           alt={tCase('galleryShapesAlt')}
           legend={tCase('galleryShapesCaption')}
           fit="contain"
+          dimensionId="izkito-shapes"
         />
+        <BlueprintDimension target="izkito-shapes" column={7} />
         <MediaSlot
           label={tCase('galleryPanelAlt')}
           className="col-span-4 lg:col-span-12"

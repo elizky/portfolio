@@ -43,25 +43,33 @@ export function LabThumb({
   item,
   label,
   className,
+  dimensionId,
+  aspect,
+  decorativeImage,
 }: {
   item: LabItem;
   label: string;
   className?: string;
+  dimensionId?: string;
+  aspect?: string;
+  decorativeImage?: boolean;
 }) {
   const spec = LAB_GALLERY[item.id];
   const media = spec.media;
   const isRow = className?.includes('lab-thumb--row');
+  const decorative = Boolean(decorativeImage) || media !== 'image';
 
   return (
     <div
       className={cn('lab-thumb', className)}
-      style={isRow ? undefined : { aspectRatio: spec.aspect }}
-      aria-hidden={media === 'image' ? undefined : true}
+      style={isRow ? undefined : { aspectRatio: aspect ?? spec.aspect }}
+      aria-hidden={decorative ? true : undefined}
+      data-dimension-id={dimensionId}
     >
       {media === 'image' && 'src' in spec && spec.src ? (
         <Image
           src={spec.src}
-          alt={label}
+          alt={decorativeImage ? '' : label}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover"

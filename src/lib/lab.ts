@@ -103,7 +103,7 @@ export const LAB_GALLERY = {
   },
   vlogs: {
     className: 'col-span-4 lg:col-start-8 lg:col-span-5 lg:mt-[72px]',
-    note: 'empty col 7 · col 8–12 · 16:10 · youtube',
+    note: 'col 8–12 · 16:10 · youtube',
     aspect: '16 / 10',
     media: 'play' as const,
   },
@@ -115,7 +115,7 @@ export const LAB_GALLERY = {
   },
   drawings: {
     className: 'col-span-4 lg:col-start-6 lg:col-span-5 lg:mt-[56px]',
-    note: 'empty col 5 · col 6–10 · 4:3 · sketchbook',
+    note: 'col 6–10 · 4:3 · sketchbook',
     aspect: '4 / 3',
     media: 'pencil' as const,
   },

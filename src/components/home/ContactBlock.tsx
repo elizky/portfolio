@@ -10,6 +10,7 @@ import { BookCall } from '@/components/home/BookCall';
 import { CalLink } from '@/components/home/CalLink';
 import { CopyEmail } from '@/components/home/CopyEmail';
 import { BlueprintNote } from '@/components/BlueprintNote';
+import { BlueprintDimension } from '@/components/BlueprintDimension';
 
 export function ContactBlock() {
   const t = useTranslations('contact');
@@ -20,8 +21,8 @@ export function ContactBlock() {
       id="contact"
       className="section-pad scroll-anchor border-t border-line"
     >
-      <div className="site-grid items-start">
-        <div className="col-span-4">
+      <div className="site-grid bp-dimension-grid items-start">
+        <div className="col-span-4 lg:col-start-1 lg:row-start-1">
           <BlueprintNote className="mb-2 block">col 1–4</BlueprintNote>
           <h2 className="text-[32px] font-medium tracking-[-0.02em] md:text-[40px] md:leading-[1.2]">
             {t('title')}
@@ -40,10 +41,10 @@ export function ContactBlock() {
             </BlueprintNote>
           </div>
         </div>
-        <BlueprintNote className="col-span-2 hidden lg:block whitespace-nowrap">
-          empty col 5–6
-        </BlueprintNote>
-        <div className="col-span-4 mt-8 flex flex-col gap-3.5 md:gap-6 lg:col-span-6 lg:mt-0">
+        <div
+          className="col-span-4 mt-8 flex flex-col gap-3.5 md:gap-6 lg:col-span-6 lg:col-start-7 lg:mt-0 lg:row-start-1"
+          data-dimension-id="contact-right"
+        >
           <BlueprintNote className="block md:hidden">
             display: flex · flex-direction: column · gap: 14px
           </BlueprintNote>
@@ -95,6 +96,7 @@ export function ContactBlock() {
             </a>
           </div>
         </div>
+        <BlueprintDimension target="contact-right" column={6} />
       </div>
     </section>
   );

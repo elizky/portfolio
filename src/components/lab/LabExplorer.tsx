@@ -25,6 +25,7 @@ import { BrandName } from '@/components/lab/BrandName';
 import { LabThumb } from '@/components/lab/LabThumb';
 import { LabItemLinks, needsStretch } from '@/components/lab/LabItemLinks';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+import { BlueprintDimension } from '@/components/BlueprintDimension';
 
 const FILTER_FADE_MS = 180;
 
@@ -105,12 +106,12 @@ function LabHit({
   );
 }
 
-function LabCard({ item }: { item: LabItem }) {
+function LabCard({ item, dimensionId }: { item: LabItem; dimensionId?: string }) {
   const t = useTranslations('lab');
   const stretch = needsStretch(item);
   const body = (
     <>
-      <LabThumb item={item} label={t(`${item.id}.name`)} />
+      <LabThumb item={item} label={t(`${item.id}.name`)} dimensionId={dimensionId} />
       <div className="mt-3 flex min-w-0 flex-col gap-1">
         <HitTitle
           item={item}
@@ -333,7 +334,7 @@ export function LabExplorer() {
         ) : (
           <div className={cn('lab-views', view === 'list' && 'is-list')}>
             <div className="lab-view lab-view-gallery">
-              <div className="site-grid lab-gallery">
+              <div className="site-grid lab-gallery bp-dimension-grid">
                 {items.map((item) => (
                   <div
                     key={item.id}
@@ -343,9 +344,39 @@ export function LabExplorer() {
                     <p className="lab-view-hint mb-2 hidden lg:block whitespace-nowrap" aria-hidden="true" inert>
                       {LAB_GALLERY[item.id].note}
                     </p>
-                    <LabCard item={item} />
+                    <LabCard
+                      item={item}
+                      dimensionId={
+                        item.id === 'vlogs' ||
+                        item.id === 'drawings' ||
+                        item.id === 'designSystem'
+                          ? `lab-gallery-${item.id}`
+                          : undefined
+                      }
+                    />
                   </div>
                 ))}
+                {items.some((item) => item.id === 'vlogs') ? (
+                  <BlueprintDimension
+                    key={`dim-vlogs-${filter}-${view}`}
+                    target="lab-gallery-vlogs"
+                    column={7}
+                  />
+                ) : null}
+                {items.some((item) => item.id === 'drawings') ? (
+                  <BlueprintDimension
+                    key={`dim-drawings-${filter}-${view}`}
+                    target="lab-gallery-drawings"
+                    column={5}
+                  />
+                ) : null}
+                {items.some((item) => item.id === 'designSystem') ? (
+                  <BlueprintDimension
+                    key={`dim-ds-${filter}-${view}`}
+                    target="lab-gallery-designSystem"
+                    column={1}
+                  />
+                ) : null}
               </div>
             </div>
             <div className="lab-view lab-view-list">

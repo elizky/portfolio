@@ -429,7 +429,8 @@ const selectedWork = readFileSync(
   new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
   'utf8',
 );
-assert.equal(selectedWork.includes('empty · 9'), true);
+assert.equal(selectedWork.includes("target=\"work-kinecta\" column={9}"), true);
+assert.equal(selectedWork.includes('empty · 9'), false);
 assert.equal(selectedWork.includes('::first-letter { color:'), true);
 assert.equal(selectedWork.includes('#EDEDED'), true);
 assert.equal(selectedWork.includes("variant === 'index'"), true);
@@ -570,7 +571,7 @@ const pkg = JSON.parse(
   engines?: { node?: string };
   dependencies?: Record<string, string>;
 };
-assert.equal(pkg.version, '0.7.4');
+assert.equal(pkg.version, '0.8.0');
 assert.equal(pkg.engines?.node, '22.x');
 assert.equal(pkg.dependencies?.['@calcom/embed-react'], undefined);
 

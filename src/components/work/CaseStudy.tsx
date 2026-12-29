@@ -4,6 +4,7 @@ import { nextWork, type WorkProject } from '@/lib/work';
 import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+import { BlueprintDimension } from '@/components/BlueprintDimension';
 
 const SECTIONS = ['context', 'problem', 'built', 'outcome'] as const;
 const CHAPTER: Record<(typeof SECTIONS)[number], string> = {
@@ -31,8 +32,8 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         ← {tWork('back')}
       </Link>
 
-      <div className="site-grid mt-10 items-start gap-y-8">
-        <div className="col-span-4 lg:col-span-7">
+      <div className="site-grid bp-dimension-grid mt-10 items-start gap-y-8">
+        <div className="col-span-4 lg:col-start-1 lg:col-span-7 lg:row-start-1">
           <Bp from="lg" m="col 1–4" d="col 1–7" className="mb-2" />
           <h1 className="text-[32px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[40px]">
             <BrandName
@@ -48,11 +49,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           </p>
         </div>
 
-        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
-          empty · 8
-        </BlueprintNote>
-
-        <dl className="col-span-4 lg:col-span-4">
+        <dl
+          className="col-span-4 lg:col-span-4 lg:col-start-9 lg:row-start-1"
+          data-dimension-id="case-meta"
+        >
           <Bp
             from="lg"
             m="flex · justify-between · border-bottom: 1px solid #2E2E2E"
@@ -89,6 +89,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
             </div>
           ) : null}
         </dl>
+        <BlueprintDimension target="case-meta" column={8} />
       </div>
 
       <div className="site-grid mt-12 md:mt-16">
@@ -136,10 +137,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
         ))}
       </div>
 
-      <div className="site-grid mt-14 items-start gap-y-6 md:mt-20">
+      <div className="site-grid bp-dimension-grid mt-14 items-start gap-y-6 md:mt-20">
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 lg:col-span-6"
+          className="col-span-4 lg:col-start-1 lg:col-span-6 lg:row-start-1"
           ratio="4 / 3"
           note={
             project.gallery
@@ -161,12 +162,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               : tWork('screenshot')
           }
         />
-        <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
-          empty · 7
-        </BlueprintNote>
         <MediaSlot
           label={tWork('screenshot')}
-          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
+          className="col-span-4 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-20"
+          dimensionId="case-gallery-right"
           ratio="4 / 3"
           note={
             project.gallery
@@ -185,6 +184,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               : tWork('screenshot')
           }
         />
+        <BlueprintDimension target="case-gallery-right" column={7} />
       </div>
 
       <div className="mt-16 border-t border-line pt-8 md:mt-20">
