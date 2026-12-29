@@ -1,115 +1,107 @@
 import type { Metadata } from 'next';
-import { Lora, Noto_Sans } from 'next/font/google';
+import { headers } from 'next/headers';
+import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
+import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { ThemeProvider } from '@/lib/theme-provider';
-import { DockFooter } from '@/components/Dock';
+import { SiteHeader } from '@/components/SiteHeader';
+import Footer from '@/components/Footer';
+import { GridGuides } from '@/components/GridGuides';
+import { ColumnRuler } from '@/components/ColumnRuler';
+import { JsonLd } from '@/components/JsonLd';
+import { SkipLink } from '@/components/SkipLink';
+import { Locale } from '@/lib/config';
+import { LAB_VIEW_KEY } from '@/lib/lab';
+import { SITE_ORIGIN } from '@/lib/site';
 
-const noto = Noto_Sans({
-  weight: ['400', '700'],
+const sans = Schibsted_Grotesk({
+  weight: ['400', '500', '600'],
   subsets: ['latin'],
-  variable: '--font-noto',
+  variable: '--font-sans',
 });
 
-const lora = Lora({
-  weight: ['400', '500', '700'],
-  style: ['normal', 'italic'],
+const mono = JetBrains_Mono({
+  weight: ['400', '500'],
   subsets: ['latin'],
-  variable: '--font-lora',
+  variable: '--font-mono',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://www.izky.dev/'),
-  title: {
-    default: 'Izky',
-    template: 'Izky | %s',
-  },
-  description: 'Developer, producer, and creator.',
-  keywords: [
-    'Izky',
-    'Nicolas Gonzalez',
-    'izky dev',
-    'calculizky',
-    'bitacorizky',
-    'dividizky',
-    'isqui',
-    'izki',
-  ],
-  openGraph: {
-    title: 'Izky',
-    description: 'Developer, producer, and creator.',
-    url: 'https://www.izky.dev/',
-    siteName: 'Izky',
-    images: [
-      {
-        url: '/avatar.png',
-        width: 800,
-        height: 600,
-        alt: 'Imagen de izky',
-      },
-    ],
-    locale: 'en-US',
-    type: 'website',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: 'meta' });
+
+  return {
+    metadataBase: new URL(SITE_ORIGIN),
+    title: {
+      default: t('homeTitle'),
+      template: '%s — Izky',
+    },
+    description: t('homeDescription'),
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
     },
-  },
-  icons: {
-    shortcut: '/favicon.ico',
-  },
-};
+    icons: {
+      shortcut: '/favicon.ico',
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      ],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    },
+  };
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-
-  const messages = await getMessages();
+  const locale = (await getLocale()) as Locale;
+  const tNav = await getTranslations({ locale, namespace: 'nav' });
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
-    <html lang={locale}>
-      <script
-        defer
-        src="https://cloud.umami.is/script.js"
-        data-website-id="9d91314b-e6d3-4b91-b8af-83d7f07067f0"
-      ></script>
+    <html lang={locale} className="dark" suppressHydrationWarning>
+      <head>
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var v=localStorage.getItem('${LAB_VIEW_KEY}');if(v==='list'||v==='gallery')document.documentElement.dataset.labView=v;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={cn(
-          'min-h-screen bg-primary-foreground font-sans antialiased',
-          lora.variable,
-          noto.variable
+          'min-h-screen bg-bg font-sans text-fg antialiased',
+          sans.variable,
+          mono.variable,
         )}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider messages={messages}>
-            <main className="min-h-screen">
-              <div className="max-w-lg sm:max-w-xl mx-auto p-4 pb-20 space-y-6">
-                {children}
-              </div>
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="9d91314b-e6d3-4b91-b8af-83d7f07067f0"
+          strategy="afterInteractive"
+          nonce={nonce}
+        />
+        <NextIntlClientProvider>
+          <JsonLd />
+          <SkipLink label={tNav('skipToContent')} />
+          <GridGuides />
+          <div id="site-shell" className="relative z-10 flex min-h-screen flex-col">
+            <SiteHeader locale={locale} />
+            <ColumnRuler />
+            <main id="main-content" tabIndex={-1} className="flex-1">
+              <div className="site-container">{children}</div>
             </main>
-            <DockFooter />
-          </NextIntlClientProvider>
-        </ThemeProvider>
+            <Footer />
+          </div>
+        </NextIntlClientProvider>
         <SpeedInsights />
       </body>
     </html>

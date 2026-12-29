@@ -1,0 +1,4 @@
+Contact: mailto:nigd22@gmail.com
+Expires: 2027-12-28T00:00:00.000Z
+Canonical: https://www.izky.dev/.well-known/security.txt
+Preferred-Languages: en, es
