@@ -1,4 +1,4 @@
-export const CV_PDF_HREF = '/NicolasGonzalez-en.pdf';
+export const CV_PDF_HREF = '/nicolas-gonzalez-resume.pdf';
 
 export const NAV_ITEMS = [
   { key: 'work', href: '/work' },

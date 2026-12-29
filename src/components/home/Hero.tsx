@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { CV_PDF_HREF } from '@/lib/nav';
 import { HERO_EMAIL_ID, SITE_EMAIL } from '@/lib/site';
@@ -87,7 +88,13 @@ export function Hero() {
           </div>
           <div className="mt-6 flex items-center gap-4">
             <div className="fantasmita-thumb" aria-hidden="true" inert>
-              PNG
+              <Image
+                src="/avatar.png"
+                alt=""
+                width={64}
+                height={64}
+                className="size-full object-cover"
+              />
             </div>
             <div className="min-w-0">
               <p className="text-[15px] font-medium leading-[1.27] text-fg">

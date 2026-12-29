@@ -1,13 +1,13 @@
 {
   "error": {
-    "title": "Oops!",
+    "title": "Uy",
     "desc": "Algo salió mal"
   },
   "notFound": {
-    "title": "Página no encontrada",
-    "body": "Esa URL no es una página activa de izky.dev.",
-    "links": "Seguir",
-    "work": "Trabajo",
+    "title": "Esta página no existe",
+    "body": "Revisá la dirección: en izky.dev no hay ninguna página con esa URL.",
+    "links": "Otras páginas",
+    "work": "Proyectos",
     "lab": "Lab",
     "contact": "Contacto",
     "fantasmita": "Fantasmita",
@@ -15,37 +15,37 @@
   },
   "meta": {
     "homeTitle": "Nicolás González — Izky",
-    "homeDescription": "Ingeniero frontend en Córdoba, Argentina. Diseño y desarrollo apps web y experimentos chicos con hardware, video y dibujo.",
+    "homeDescription": "Soy desarrollador frontend en Córdoba, Argentina. Diseño y desarrollo apps web, y hago experimentos chicos con hardware, video y dibujo.",
     "labTitle": "Lab",
-    "labDescription": "Fuera del trabajo: Izkito en ESP32, vlogs, música como Iski, dibujos de Fantasmita y el design system Blueprint Editorial.",
+    "labDescription": "Lo que hago fuera del trabajo: Izkito con un ESP32, vlogs, música como Izky, dibujos del Fantasmita y el design system Blueprint Editorial.",
     "designSystemTitle": "Design System",
-    "designSystemDescription": "Blueprint Editorial, el sistema vivo de izky.dev: Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas y dark #1C1C1C.",
+    "designSystemDescription": "Blueprint Editorial es el design system que uso en izky.dev: tipografías Schibsted Grotesk y JetBrains Mono, grilla de 12 columnas y fondo oscuro #1C1C1C.",
     "drawingsTitle": "Dibujos del Fantasmita",
-    "drawingsDescription": "Ilustraciones originales en Sketchbook y estudios de personaje.",
+    "drawingsDescription": "Dibujos del Fantasmita hechos en Sketchbook: ilustraciones originales y pruebas con el personaje. Forman parte del Lab de izky.dev.",
     "izkitoTitle": "Izkito",
-    "izkitoDescription": "Compañero de escritorio en un Waveshare ESP32-S3 touch LCD: reuniones, avisos, pendientes, clima y dólar MEP de un vistazo, más concentración.",
+    "izkitoDescription": "Izkito es una pantalla táctil LCD de escritorio con un Waveshare ESP32-S3. Muestra reuniones, avisos, pendientes, clima y dólar MEP, y ayuda a concentrarse.",
     "workTitle": "{name}",
-    "workIndexTitle": "Trabajo",
-    "workIndexDescription": "Trabajo seleccionado: Kinecta para kinesiología, Calculizky, Bitacorizky, Dividizky, Fondo Agencia y Fulbito — productos que diseño y armo.",
+    "workIndexTitle": "Proyectos",
+    "workIndexDescription": "Proyectos que diseño y desarrollo: Kinecta para kinesiología, Calculizky, Bitacorizky, Dividizky, Fondo Agencia y Fulbito.",
     "homeLabel": "Inicio",
     "cases": {
-      "kinecta": "App web clínica para que fisioterapeutas gestionen pacientes, planes y sesiones con validaciones, en lugar del Excel compartido, y no se pierda el dato clínico.",
-      "calculizky": "App de finanzas personales para cargar ingresos y gastos con categorías, cuotas Tarjetizky, ARS/USD/cripto, gráficos y exportación a CSV/XLSM.",
-      "bitacorizky": "Diario digital privado para entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
-      "dividizky": "Divide gastos compartidos entre amigos, calcula quién le paga a quién y mandá el resultado por WhatsApp, sin crear una cuenta.",
-      "fondoAgencia": "Estudio de marcas y landings que llevo con un amigo, para negocios chicos que necesitan identidad sin el proceso inflado de una agencia.",
-      "fulbito": "Herramienta privada de fútbol 7 entre amigos: equipos parejos, fechas y goles, para no armar el partido semanal en un chat desordenado."
+      "kinecta": "App clínica para kinesiólogos: manejan pacientes, planes y sesiones. Reemplaza el Excel compartido y controla lo que se carga para no perder datos clínicos.",
+      "calculizky": "Anotá tus ingresos y gastos por categoría, con cuotas de tarjeta en Tarjetizky. Calculizky maneja ARS, USD y cripto, tiene gráficos y exporta a CSV/XLSM.",
+      "bitacorizky": "Un diario privado para escribir cada día y guardar fotos y el lugar donde estabas. Bitacorizky te muestra tus rachas, los lugares y tus hábitos de escritura.",
+      "dividizky": "Dividí los gastos entre amigos y fijate quién le tiene que pagar a quién. Mandás el resultado por WhatsApp y no hace falta crear una cuenta.",
+      "fondoAgencia": "Agencia que llevo con un amigo: hacemos marcas y landings para negocios chicos que quieren su propia identidad, sin el proceso largo de una agencia.",
+      "fulbito": "Fulbito es una app privada para el fútbol 7 entre amigos. Sirve para armar equipos parejos y anotar las fechas y los goles, en vez de usar el chat."
     }
   },
   "footer": {
-    "createdBy": "Creado por ",
+    "createdBy": "Hecho por ",
     "name": "Izky",
     "copyright": "© 2026 Nicolás González",
-    "navLabel": "Pie de página"
+    "navLabel": "Navegación del pie de página"
   },
   "nav": {
-    "label": "Principal",
-    "work": "Trabajo",
+    "label": "Navegación principal",
+    "work": "Proyectos",
     "lab": "Lab",
     "cv": "CV (PDF)",
     "contact": "Contacto",
@@ -53,77 +53,77 @@
     "close": "Cerrar",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "skipToContent": "Saltar al contenido",
+    "skipToContent": "Ir al contenido",
     "home": "Inicio"
   },
   "hero": {
     "name": "Nicolás González",
     "alias": "Izky",
-    "lead": "Ingeniero frontend creando productos web minimalistas y experimentos lúdicos.",
+    "lead": "Soy desarrollador frontend. Diseño y construyo productos web",
     "bookCall": "Agendar llamada",
     "book15": "15 min",
     "book30": "30 min",
-    "copyEmail": "Copiar email",
+    "copyEmail": "Copiar mail",
     "copied": "Copiado",
     "copyHint": ":click → clipboard · “Copiado”",
     "copyFailed": "No se pudo copiar. El mail quedó seleccionado: copialo a mano.",
     "downloadCv": "Descargar CV (EN)",
     "downloadCvPdf": "Descargar CV (EN)",
-    "nowLabel": "NOW",
-    "nowRole": "Actualmente trabajo en <company>Harley-Davidson</company>",
-    "nowPlace": "Córdoba, Argentina",
+    "nowLabel": "AHORA",
+    "nowRole": "Trabajo en <company>Harley-Davidson</company>",
+    "nowPlace": "desde Córdoba, Argentina",
     "signature": "Firma",
-    "fantasmitaTitle": "Fantasmita — Sketchbook PNG",
-    "fantasmitaNote": "v1: signature · v2: click → chat"
+    "fantasmitaTitle": "Izky",
+    "fantasmitaNote": "v1: avatar · v2: fantasmita goes live"
   },
   "selectedWork": {
-    "title": "Trabajo seleccionado",
+    "title": "Algunos proyectos",
     "kinecta": {
       "name": "Kinecta",
-      "tagline": "Entrenamiento adaptativo para kinesiología",
-      "description": "Aplicación web clínica en producción para que fisioterapeutas gestionen pacientes, planes de entrenamiento e historiales de sesiones, mientras los pacientes registran sus ejercicios con datos obligatorios y comentarios. Reemplaza el seguimiento en Excel con validaciones y controles para mejorar la adherencia y evitar la pérdida de información."
+      "tagline": "Entrenamiento de kinesiología adaptado a cada paciente",
+      "description": "App clínica que ya está en producción. Los kinesiólogos manejan sus pacientes, los planes de entrenamiento y el historial de sesiones. Los pacientes registran sus ejercicios con los datos obligatorios y pueden dejar comentarios. Reemplaza el Excel y agrega validaciones y controles para ayudar a que los pacientes sigan el tratamiento y no se pierda información."
     },
     "calculizky": {
       "name": "Calculizky",
-      "tagline": "App de finanzas personales",
-      "description": "Registrá ingresos y gastos en segundos con categorías, cuotas de tarjeta (Tarjetizky), ARS/USD/cripto, gráficos interactivos y exportación a CSV/XLSM."
+      "tagline": "Para llevar la cuenta de la plata",
+      "description": "Anotás tus ingresos y gastos en segundos y los separás por categorías. También podés cargar cuotas de tarjeta (Tarjetizky) y movimientos en pesos, dólares y cripto. Tiene gráficos interactivos y exporta a CSV/XLSM."
     },
     "bitacorizky": {
       "name": "Bitacorizky",
-      "tagline": "Diario digital",
-      "description": "Un diario digital privado para escribir entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura."
+      "tagline": "Un diario privado",
+      "description": "Escribís lo que pasó en el día y le agregás fotos y el lugar donde estabas. Después podés ver tus rachas de escritura, los lugares donde escribiste y tus hábitos."
     },
     "dividizky": {
       "name": "Dividizky",
-      "description": "Divide gastos compartidos entre amigos y calcula quién le paga a quién, listo para compartir por WhatsApp."
+      "description": "Dividís los gastos entre amigos, te dice quién le tiene que pagar a quién y mandás el resultado por WhatsApp."
     },
     "fondoAgencia": {
       "name": "Fondo Agencia",
-      "description": "Agencia que llevo con un amigo, enfocada en desarrollo de marcas y landings.",
+      "description": "Con un amigo tenemos una agencia donde hacemos marcas y landings.",
       "badge": "Agencia"
     },
     "fulbito": {
       "name": "Fulbito",
-      "description": "Fútbol 7 entre amigos: equipos parejos, fechas y goles.",
+      "description": "Para organizar el fútbol 7 entre amigos: equipos parejos, fechas y goles.",
       "badge": "Grupo privado"
     },
-    "allWork": "Ver todo →",
-    "indexTitle": "Trabajo",
-    "lead": "Seis proyectos — productos para clientes y herramientas que uso yo."
+    "allWork": "Ver todos →",
+    "indexTitle": "Proyectos",
+    "lead": "Son seis proyectos: algunos los hice para clientes y otros son herramientas que uso yo."
   },
   "lab": {
     "title": "Lab",
-    "lead": "Experimentos de hardware, vlogs, música como Iski y bocetos de Fantasmita — fuera del trabajo para clientes.",
-    "teaserLead": "Lo que hago fuera del trabajo para clientes: Izkito, los vlogs de @soyelizky, música como Iski y los dibujos de Fantasmita.",
+    "lead": "Acá junto lo que hago por mi cuenta: experimentos con hardware, vlogs, música como Izky y bocetos del Fantasmita.",
+    "teaserLead": "Lo que hago cuando no trabajo para clientes: Izkito, los vlogs de @soyelizky, música como Izky y dibujos del Fantasmita.",
     "goToLab": "Ir al Lab",
     "musicDrawings": "Música y dibujos",
-    "musicDrawingsDetail": "Temas publicados como Iski, y dibujos de Fantasmita.",
+    "musicDrawingsDetail": "Los temas que publiqué como Izky y los dibujos del Fantasmita.",
     "viewLabel": "Vista",
     "viewGallery": "Galería",
     "viewList": "Lista",
     "viewHint": "onClick → change view",
     "filtersLabel": "Filtro",
-    "empty": "Nada coincide con este filtro.",
+    "empty": "No hay nada en esta categoría.",
     "filters": {
       "all": "Todos",
       "izkito": "Izkito",
@@ -144,35 +144,35 @@
       "spotify": "Spotify"
     },
     "hit": {
-      "music": "Música como Iski — Spotify",
-      "vlogs": "Vlogs @soyelizky — YouTube"
+      "music": "Escuchar a Izky en Spotify",
+      "vlogs": "Ver los vlogs de @soyelizky en YouTube"
     },
-    "iskiYoutube": "Iski en YouTube (canal de música)",
+    "iskiYoutube": "Izky en YouTube (música)",
     "izkito": {
       "name": "Izkito",
       "detail": "Waveshare ESP32-S3 touch LCD",
-      "description": "Compañero de escritorio conectado por USB-C que muestra los estados visuales del Fantasmita."
+      "description": "Una pantalla para el escritorio que se conecta por USB-C y muestra al Fantasmita con distintas caras."
     },
     "vlogs": {
       "name": "Vlogs @soyelizky",
       "detail": "@soyelizky",
-      "description": "“Documentando días comunes” — vlogs cortos en YouTube.",
+      "description": "Vlogs cortos en YouTube: “Documentando días comunes”.",
       "teaser": "“Documentando días comunes”, en YouTube"
     },
     "music": {
-      "name": "Música como Iski",
-      "detail": "Iski",
-      "description": "Temas y sketches publicados como Iski."
+      "name": "Mi música como Izky",
+      "detail": "Izky",
+      "description": "Temas y bocetos de música que publiqué como Izky."
     },
     "drawings": {
-      "name": "Dibujos Fantasmita",
-      "detail": "Fantasmita en Sketchbook",
-      "description": "Ilustraciones originales y estudios de personaje en Sketchbook."
+      "name": "Dibujos del Fantasmita",
+      "detail": "El Fantasmita en Sketchbook",
+      "description": "Ilustraciones originales del Fantasmita y pruebas con el personaje, hechas en Sketchbook."
     },
     "designSystem": {
       "name": "Design System",
       "detail": "Blueprint Editorial",
-      "description": "El sistema Blueprint Editorial detrás de izky.dev (Schibsted Grotesk + JetBrains Mono, grilla de 12 columnas, dark #1C1C1C).",
+      "description": "Blueprint Editorial es el design system de izky.dev. Usa Schibsted Grotesk y JetBrains Mono, una grilla de 12 columnas y fondo oscuro #1C1C1C.",
       "href": "/lab/design-system"
     },
     "caseBack": "Lab",
@@ -184,11 +184,11 @@
   "drawings": {
     "back": "Volver al Lab",
     "title": "Dibujos del Fantasmita",
-    "lead": "Ilustraciones originales en Sketchbook y estudios de personaje.",
+    "lead": "Acá están las ilustraciones originales del Fantasmita y las pruebas que hago con el personaje en Sketchbook.",
     "count": "{n} dibujos",
     "medium": "Sketchbook",
     "emptyTitle": "Todavía no hay dibujos",
-    "emptyBody": "Los dibujos nuevos de Sketchbook van a aparecer acá.",
+    "emptyBody": "Los dibujos nuevos que haga en Sketchbook van a aparecer acá.",
     "open": "Abrir dibujo: {title}",
     "unavailable": "imagen no disponible",
     "close": "Cerrar",
@@ -196,32 +196,32 @@
     "next": "Dibujo siguiente",
     "live": "{n} de {total}: {title}",
     "hintDesktop": "flechas: anterior / siguiente · Esc: cerrar",
-    "hintMobile": "swipe izquierda / derecha: anterior / siguiente · swipe abajo: cerrar"
+    "hintMobile": "deslizá a los costados: anterior / siguiente · deslizá hacia abajo: cerrar"
   },
   "designSystem": {
     "title": "Design System",
-    "lead": "Blueprint Editorial, el sistema vivo que mueve izky.dev.",
+    "lead": "Blueprint Editorial es el design system que usa izky.dev.",
     "back": "Volver al Lab",
     "sectionType": "Tipografía",
     "sectionGrid": "Grilla y márgenes de seguridad",
     "sectionColor": "Tokens de color",
-    "sectionAnnotated": "Elementos anotados",
+    "sectionAnnotated": "Elementos con anotaciones",
     "sectionInteractive": "Componentes interactivos",
     "sansName": "Schibsted Grotesk",
     "monoName": "JetBrains Mono",
     "weightRegular": "Regular",
     "weightMedium": "Medium",
     "weightSemibold": "Semibold",
-    "gridDesktop": "Desktop · 12 columnas",
-    "gridMobile": "Mobile · 4 columnas",
-    "colorDark": "Dark",
-    "colorLight": "Light",
+    "gridDesktop": "Computadora · 12 columnas",
+    "gridMobile": "Celular · 4 columnas",
+    "colorDark": "Oscuro",
+    "colorLight": "Claro",
     "copyEmail": "Copiar mail",
     "copied": "Copiado",
     "menu": "Menú",
     "close": "Cerrar",
-    "menuPattern": "Menú mobile",
-    "menuPatternBody": "Control de 40px, 2 líneas. Abre un overlay 100dvh a pantalla completa. Escape y ensanchar más de 768px lo cierran en el header real.",
+    "menuPattern": "Menú en el celular",
+    "menuPatternBody": "El botón mide 40px y tiene 2 líneas. Al tocarlo, abre un menú que ocupa toda la pantalla (100dvh). En el sitio, se cierra con Escape o si la ventana pasa de 768px de ancho.",
     "statesRest": "Reposo",
     "statesHover": "Hover",
     "statesActive": "Active",
@@ -246,157 +246,157 @@
     "downloadCv": "Descargar CV (EN)"
   },
   "work": {
-    "back": "Trabajo",
-    "next": "Siguiente caso",
+    "back": "Proyectos",
+    "next": "Siguiente proyecto",
     "live": "Sitio",
-    "caseStudy": "Caso",
-    "viewCase": "Ver caso de estudio",
+    "caseStudy": "Proyecto",
+    "viewCase": "Ver el proyecto",
     "featured": "Destacado",
     "role": "Rol",
     "year": "Año",
     "stack": "Stack",
     "screenshot": "Captura",
-    "context": "Contexto",
+    "context": "De qué se trata",
     "problem": "El problema",
-    "built": "Qué construí",
-    "outcome": "Resultado y notas"
+    "built": "Qué armé",
+    "outcome": "Cómo quedó"
   },
   "cases": {
     "kinecta": {
-      "subtitle": "Plataforma de entrenamiento y rehabilitación adaptativa que conecta fisioterapeutas con sus pacientes.",
+      "subtitle": "App de entrenamiento y rehabilitación adaptativa para kinesiólogos y sus pacientes.",
       "role": "Producto y frontend",
-      "year": "2026 — Presente",
-      "context": "Una aplicación web clínica en producción para fisioterapeutas y sus pacientes — no es una app de fitness genérica. El fisio gestiona pacientes, planes e historiales; el paciente registra cada ejercicio con datos obligatorios y comentarios.",
-      "problem": "El Excel compartido no tenía validaciones. Los datos clínicos (cargas, RPE, RIR, sensaciones) se podían editar por error o perder, y el registro dependía por completo de la disciplina del paciente.",
-      "built": "Lado fisio: pacientes, historial clínico, planes y días, biblioteca de ejercicios con YouTube, drag-and-drop, RPE/RIR, superseries, baja lógica de ejercicios e historial comparativo de carga y sensación. Lado paciente: entrenamiento ejercicio a ejercicio con datos obligatorios, motivo de salteo, retomar a mitad de sesión, resumen 1–10 con comentarios, y aviso de fin de plan.",
-      "outcome": "En producción y en evolución. El Excel queda reemplazado por un flujo clínico validado y trazable.",
-      "galleryPatientAlt": "Vista mobile del paciente en Kinecta — sesión de entrenamiento en el teléfono",
-      "galleryPlanAlt": "Constructor de planes de Kinecta — encabezado del plan, pestañas de días y bloque Movilidad"
+      "year": "2026 — hoy",
+      "context": "Es una app web clínica que ya está en producción. La usan kinesiólogos y sus pacientes; no es una app de gimnasio. El kinesiólogo maneja los pacientes, los planes y los historiales. El paciente registra cada ejercicio, con datos obligatorios y comentarios.",
+      "problem": "Antes anotaban todo en un Excel compartido que no controlaba lo que se cargaba. Los datos clínicos (cargas, RPE, RIR, sensaciones) se podían cambiar por error o perder, y el registro dependía por completo de lo constante que fuera el paciente.",
+      "built": "Del lado del kinesiólogo: pacientes, historial clínico, planes divididos en días y una biblioteca de ejercicios con videos de YouTube, que se pueden ordenar arrastrándolos. También carga RPE/RIR y superseries, permite dar de baja ejercicios sin borrarlos y comparar a lo largo del tiempo las cargas y las sensaciones. Del lado del paciente: hace el entrenamiento ejercicio por ejercicio y tiene que completar los datos obligatorios. Si saltea uno, explica por qué. Puede retomar una sesión que dejó a medias, cerrarla con un resumen del 1 al 10 y comentarios, y recibe un aviso cuando termina el plan.",
+      "outcome": "Ya está en producción y se sigue mejorando. En lugar del Excel, ahora hay un circuito clínico que valida los datos y deja registro de cada uno.",
+      "galleryPatientAlt": "Sesión de entrenamiento de Kinecta vista desde el celular del paciente",
+      "galleryPlanAlt": "Armado de un plan en Kinecta: encabezado del plan, pestañas de los días y bloque Movilidad"
     },
     "calculizky": {
-      "role": "Diseño e ingeniería",
+      "role": "Diseño y desarrollo",
       "year": "En curso",
-      "context": "Una app de finanzas personales para registrar plata en ARS, USD y cripto, incluidas las cuotas de tarjeta (Tarjetizky).",
-      "problem": "Las planillas son lentas para el día a día. La mayoría de las apps no cubren cuotas, monedas mixtas o una exportación limpia.",
-      "built": "Carga rápida de ingresos y gastos con categorías, cuotas en Tarjetizky, multi-moneda, gráficos interactivos y exportación a CSV/XLSM. Auth y datos con NextAuth, Prisma y PostgreSQL (Neon).",
-      "outcome": "En calculizky.com. Se usa todos los días; no es un demo."
+      "context": "Una app para anotar la plata que entra y sale en pesos, dólares y cripto, incluidas las cuotas de la tarjeta (Tarjetizky).",
+      "problem": "Anotar cada gasto del día en una planilla lleva tiempo. La mayoría de las apps no resuelven las cuotas, el uso de varias monedas o una exportación prolija.",
+      "built": "Los ingresos y gastos se cargan rápido y se separan por categorías. Tiene cuotas en Tarjetizky, varias monedas, gráficos interactivos y exportación a CSV/XLSM. El inicio de sesión y los datos funcionan con NextAuth, Prisma y PostgreSQL (Neon).",
+      "outcome": "Está en calculizky.com. Se usa todos los días, no es una demo."
     },
     "bitacorizky": {
-      "role": "Diseño e ingeniería",
+      "role": "Diseño y desarrollo",
       "year": "En curso",
-      "context": "Un diario digital privado para entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
-      "problem": "Los diarios en papel se pierden o se rompen. Muchos diarios digitales son demasiado sociales o flojos de privacidad.",
-      "built": "Entradas privadas con fotos y ubicación, más estadísticas de hábitos y rachas. Next.js, Auth.js, Prisma y PostgreSQL (Neon) — sin Firebase.",
-      "outcome": "En bitacorizky.com. Un lugar quieto para escribir, con registro de dónde y con qué frecuencia."
+      "context": "Un diario privado para escribir todos los días, con fotos y ubicación. Además, guarda estadísticas de rachas, lugares y hábitos de escritura.",
+      "problem": "Los cuadernos se pierden o se rompen. Muchos diarios digitales se parecen demasiado a una red social o no cuidan bien la privacidad.",
+      "built": "Las entradas son privadas y pueden llevar fotos y ubicación. La app muestra estadísticas de hábitos y rachas de escritura. Está hecha con Next.js, Auth.js, Prisma y PostgreSQL (Neon), sin Firebase.",
+      "outcome": "Está en bitacorizky.com. Es un lugar tranquilo para escribir, donde queda registrado dónde y cada cuánto escribís."
     },
     "dividizky": {
-      "role": "Diseño e ingeniería",
+      "role": "Diseño y desarrollo",
       "year": "En curso",
-      "context": "Una herramienta chica que divide gastos compartidos entre amigos y muestra quién le paga a quién, lista para mandar por WhatsApp.",
-      "problem": "Después de una cena o un viaje, alguien siempre pagó de más. Hacer las cuentas en el grupo es un lío.",
-      "built": "Agregar personas y gastos, calcular el saldo y compartir el resultado por WhatsApp. Next.js y next-intl, en un subdominio de izky.dev.",
-      "outcome": "Sirve en el momento exacto de saldar. No pide cuenta."
+      "context": "Una herramienta chica para dividir gastos entre amigos. Te muestra quién le tiene que pagar a quién y lo podés mandar por WhatsApp.",
+      "problem": "Después de una cena o un viaje, siempre hay alguien que pagó de más. Sacar las cuentas en el grupo es un lío.",
+      "built": "Agregás a las personas y los gastos, la app calcula los saldos y compartís el resultado por WhatsApp. Está hecha con Next.js y next-intl, y funciona en un subdominio de izky.dev.",
+      "outcome": "Se usa cuando hay que arreglar cuentas entre todos. No pide crear una cuenta."
     },
     "fondo-agencia": {
       "role": "Cofundador",
       "year": "En curso",
-      "context": "Una agencia de marcas y landings que llevo con un amigo.",
-      "problem": "Amigos y negocios chicos necesitaban identidad y una landing sin el proceso inflado de una agencia grande.",
-      "built": "Una práctica de agencia enfocada en desarrollo de marcas y páginas de aterrizaje.",
-      "outcome": "Trabajo de estudio en curso. Solo caso de estudio — sin URL de producto público."
+      "context": "Con un amigo tenemos una agencia de marcas y landings.",
+      "problem": "Algunos amigos y negocios chicos necesitaban una identidad de marca y una landing, pero no querían pasar por el proceso largo y complicado de una agencia grande.",
+      "built": "Armamos una agencia dedicada a crear marcas y hacer landings.",
+      "outcome": "La agencia sigue en marcha. No tiene un link público."
     },
     "fulbito": {
-      "role": "Diseño e ingeniería",
+      "role": "Diseño y desarrollo",
       "year": "En curso",
-      "context": "Fútbol 7 entre amigos: equipos parejos, fechas y goles.",
-      "problem": "Armar el semanal en un chat no deja equipos justos ni anota quién metió.",
-      "built": "Una herramienta de grupo privado para equipos balanceados, fechas y goles.",
-      "outcome": "La usa el grupo. Sin URL pública."
+      "context": "Un proyecto para el fútbol 7 entre amigos: equipos parejos, fechas y goles.",
+      "problem": "Cuando el partido de cada semana se organiza por chat, los equipos no quedan parejos y nadie anota quién hizo los goles.",
+      "built": "Una app privada para el grupo. Sirve para armar equipos parejos y llevar las fechas y los goles.",
+      "outcome": "La usa el grupo. No tiene un link público."
     },
     "izkito": {
-      "subtitle": "Un compañero de escritorio conectado por USB-C que muestra los estados del Fantasmita y datos de un vistazo.",
+      "subtitle": "Una pantalla de escritorio conectada por USB-C. Muestra los estados del Fantasmita y datos que se leen de un vistazo.",
       "role": "Producto, diseño e iteración",
       "context": [
-        "Izkito es un compañero de escritorio siempre conectado por USB-C a una MacBook Pro. Su pantalla táctil de 1,83\" rota sola entre una cara animada y varios widgets, y cambia según el contexto: avisa antes de una reunión, se queda en una cara fija durante la llamada y muestra qué música está sonando. Se configura desde un panel web local en la Mac, con un editor visual de caras, sin volver a flashear la placa. Empezó en agosto de 2026 como un asistente de voz personal y, después de varias iteraciones, Nicolas lo simplificó para que sirviera todos los días con el mínimo de interacción.",
-        "Nicolas quería un asistente propio porque Alexa no le alcanzaba: necesitaba anotar recordatorios, consultar cosas y manejar sus notas y recordatorios dentro del ecosistema Apple (iPhone, iPad y Mac). Por eso compró la ESP32 y armó Izkito."
+        "Izkito está siempre conectado por USB-C a una MacBook Pro. Su pantalla táctil LCD de 1,83\" va alternando entre una cara animada y varios widgets. También cambia según lo que esté pasando: avisa antes de una reunión, deja una cara fija durante la llamada y muestra qué música suena. Se configura desde un panel web local en la Mac, que tiene un editor visual de caras, sin tener que volver a cargar el firmware en la placa. Lo empecé en agosto de 2026 como asistente de voz personal. Después de varias versiones lo simplifiqué para usarlo todos los días y casi no tener que tocarlo.",
+        "Quería un asistente propio porque Alexa no me alcanzaba. Necesitaba anotar recordatorios, hacer consultas y manejar mis notas y recordatorios en el iPhone, el iPad y la Mac. Por eso compré la ESP32 y armé Izkito."
       ],
       "problem": [
-        "Mientras trabaja en la Mac, revisar el calendario, los mensajes, los pendientes u otros datos obliga a cambiar de ventana. Izkito pone esa información en una pantalla aparte, silenciosa, que se lee de reojo, sin tener que deslizar ni desbloquear nada. Durante un Pomodoro reduce la pantalla a una cara y un borde que muestra el progreso, para no distraer.",
-        "Usa la placa que Nicolas ya tenía, sin soldar. No tiene parlante: todo el feedback es visual. La mayor parte del procesamiento y de las integraciones corre en local, en la Mac o en la placa."
+        "Cuando trabajo en la Mac, para ver el calendario, los mensajes, los pendientes u otros datos tengo que cambiar de ventana. Izkito muestra esa información en otra pantalla, sin hacer ruido. Alcanza con mirar de reojo, sin deslizar ni desbloquear nada. Durante un Pomodoro muestra solo una cara y un borde que marca el progreso, para no distraer.",
+        "Usé la placa que ya tenía y no soldé nada. No tiene parlante: todo lo muestra en la pantalla. La mayor parte del procesamiento y de las integraciones corre en la Mac o en la misma placa."
       ],
       "built": [
-        "Cuatro vistas por defecto — Cara, Métricas, Clima y Dólar MEP — rotan cada 12 s. Un swipe cambia de vista y pausa la rotación 30 s; también se puede usar modo manual. La cara animada tiene seis estados base: reposo con parpadeo, dormido, trabajando, escuchando, OK/festejo y error, más extras opcionales (corazón al tocar, mareo al sacudir, animaciones de reposo). Pantalla y touch girados 180° porque el USB-C queda a la izquierda, con selector 0°/180°.",
-        "Métricas pone arriba, a todo el ancho, la próxima reunión del calendario laboral de Outlook, leída a través de Calendario de macOS; abajo, Avisos y Pendientes (recordatorios incompletos de Apple Reminders). Avisos cuenta los avisos del día de WhatsApp, Teams y Grok Bot, hasta 99. Cuando llega uno, la cara aparece 5 s con el color y el nombre de la app; un toque la cierra. Los contadores vuelven a cero a las 00:00 o desde el panel. Cuenta los avisos que llegaron durante el día, no los que quedan sin leer. Tocar Pendientes abre Recordatorios; Próxima reunión abre Calendario; Avisos abre la app del último aviso. El clima viene de Open-Meteo. El dólar muestra solo compra y venta del MEP, desde dolarapi.com, con una flecha contra la cotización anterior guardada en la placa.",
-        "El Pomodoro se inicia desde la placa o desde el panel (25 min por defecto): frena la rotación, deja la cara de concentración y el borde se llena en sentido horario según el tiempo transcurrido. Al terminar festeja 5 s en verde. Al iniciar un Pomodoro, la Mac activa Concentración mediante Atajos; al terminar, Izkito muestra cuántos avisos llegaron y de qué app.",
-        "Reglas de contexto, en este orden: Pomodoro, aviso 5 min antes de una reunión (configurable de 1 a 15, una vez, 10 s), cara de reunión en curso con el texto “En reunión”, música en Spotify o Apple Music, y la rotación normal. Notas de voz: decir “Jarvis” o mantener apretada la cara graba hasta 60 s. La Mac transcribe en local con whisper.cpp y guarda el texto en Apple Notes, carpeta Izkito. Si la Mac no está disponible, el audio queda en la microSD y se envía al reconectar.",
-        "Un panel web local en la Mac ordena y activa vistas, elige rotación, color, brillo, modo noche y orientación, crea hasta 4 vistas personalizadas y controla el editor visual de caras — un canvas de 240×284 con 10 formas de ojos, 7 de cejas y 9 de boca — sin volver a flashear la placa. La configuración se guarda en la Mac y en la NVS de la placa."
+        "Por defecto tiene cuatro vistas: Cara, Métricas, Clima y Dólar MEP. Cambian solas cada 12 segundos. Si deslizás el dedo, pasa a otra vista y deja de alternar durante 30 segundos. También tiene modo manual. La cara animada tiene seis estados básicos: en reposo y parpadeando, dormida, trabajando, escuchando, OK/festejo y error. Opcionalmente se pueden activar otros: un corazón cuando la tocás, mareo cuando la sacudís y animaciones de reposo. La imagen y el área táctil están giradas 180° porque el USB-C queda a la izquierda, y se puede elegir entre 0° y 180°.",
+        "En Métricas, toda la parte de arriba muestra la próxima reunión de mi calendario laboral de Outlook, que Izkito lee desde Calendario de macOS. Abajo están Avisos y Pendientes; este último muestra los recordatorios sin completar de Apple Reminders. Avisos cuenta los del día que llegaron de WhatsApp, Teams y Grok Bot, hasta 99. Cuenta todo lo que llegó, aunque ya se haya leído. Cuando llega un aviso, aparece la cara durante 5 segundos con el color y el nombre de la app, y se cierra al tocarla. Los contadores vuelven a cero a las 00:00 o desde el panel. Si tocás Pendientes, se abre Recordatorios; si tocás Próxima reunión, Calendario; y si tocás Avisos, la app del último aviso. El clima sale de Open-Meteo. En la vista del dólar aparecen solo la compra y la venta del MEP, tomadas de dolarapi.com, con una flecha que compara el valor con la cotización anterior guardada en la placa.",
+        "El Pomodoro se puede iniciar desde la placa o desde el panel; por defecto dura 25 minutos. Mientras corre, las vistas dejan de alternar y queda la cara de concentración. El borde de la pantalla se va llenando en el sentido de las agujas del reloj a medida que pasa el tiempo. Al terminar, Izkito festeja en verde durante 5 segundos. Cuando empieza un Pomodoro, la Mac activa Concentración mediante Atajos. Al terminar, Izkito muestra cuántos avisos llegaron y de qué app.",
+        "Según lo que esté pasando, Izkito muestra esto, en orden de prioridad: el Pomodoro; un aviso único de 10 segundos antes de una reunión (5 minutos antes, configurable entre 1 y 15); una cara con el texto “En reunión”; la música que suena en Spotify o Apple Music; y, si no pasa nada de eso, las vistas de siempre. Para grabar una nota de voz de hasta 60 segundos, decís “Jarvis” o mantenés apretada la cara. La Mac la pasa a texto sin mandarla afuera, con whisper.cpp, y la guarda en la carpeta Izkito de Apple Notes. Si la Mac no está disponible, el audio queda en la microSD y se envía cuando se vuelve a conectar.",
+        "Desde el panel web local de la Mac se pueden ordenar y activar las vistas, elegir la rotación, el color, el brillo, el modo noche y la orientación, y crear hasta 4 vistas personalizadas. Ahí también está el editor visual de caras, un área de dibujo de 240×284 con 10 formas de ojos, 7 de cejas y 9 de boca. Nada de esto requiere volver a cargar el firmware. La configuración se guarda en la Mac y en la memoria NVS de la placa."
       ],
       "architecture": [
-        "El bridge en Python junta datos de macOS y decide qué regla de contexto corresponde. Manda configuración, métricas y estados a la placa por USB. La placa dibuja la interfaz, controla la rotación y el Pomodoro, y devuelve por USB el audio grabado y los toques que abren apps. El panel web le habla al bridge por HTTP local; la configuración queda guardada en la Mac y en la memoria NVS de la placa.",
-        "La placa es un Waveshare ESP32-S3-Touch-LCD-1.83: ST7789 de 240×284, touch capacitivo, USB-C para alimentación y datos serie. El firmware es C sobre ESP-IDF v6.0.2 y FreeRTOS, con LVGL 9. Las integraciones de macOS usan EventKit vía JavaScript for Automation para Calendario, JXA para Recordatorios, log stream para notificaciones, y AppleScript para Spotify, Apple Music y Apple Notes. La voz es PCM de 16 kHz transcrito en local con whisper.cpp. APIs externas: Open-Meteo y dolarapi.com."
+        "El bridge, escrito en Python, junta datos de macOS y decide qué tiene que mostrar Izkito. Por USB le manda a la placa la configuración, las métricas y los estados. La placa dibuja la interfaz y se encarga de alternar las vistas y del Pomodoro. Por el mismo USB devuelve el audio grabado y los toques que abren apps. El panel web se comunica con el bridge por HTTP local. La configuración queda guardada en la Mac y en la memoria NVS de la placa.",
+        "La placa es una Waveshare ESP32-S3-Touch-LCD-1.83: pantalla LCD ST7789 de 240×284, táctil capacitiva, con un USB-C para alimentarla y para transmitir datos por serie. El firmware está escrito en C sobre ESP-IDF v6.0.2 y FreeRTOS, con LVGL 9. Para conectarse con macOS usa EventKit a través de JavaScript for Automation en Calendario, JXA en Recordatorios, log stream para las notificaciones y AppleScript para Spotify, Apple Music y Apple Notes. La voz es audio PCM de 16 kHz y se transcribe localmente con whisper.cpp. Las APIs externas son Open-Meteo y dolarapi.com."
       ],
       "timeline": [
         {
           "when": "Agosto 2026",
-          "body": "Asistente de voz original. La placa detectaba “Jarvis” y mandaba el audio a Cerebrizky. Esa etapa ya tenía cara, reloj, clima, dólar, Pomodoro y un menú de herramientas."
+          "body": "El primer asistente de voz. La placa detectaba “Jarvis” y le mandaba el audio a Cerebrizky. Ya tenía cara, reloj, clima, dólar, Pomodoro y un menú de herramientas."
         },
         {
-          "when": "Noviembre – mediados de diciembre 2026",
-          "body": "Pausa y exploración de un asistente de bolsillo. Nicolas decidió quedarse con la Waveshare y respuestas visuales, sin comprar otra placa solo para tener parlante."
+          "when": "Noviembre – mediados de diciembre de 2026",
+          "body": "Hice una pausa y probé la idea de un asistente de bolsillo. Decidí quedarme con la Waveshare y mostrar todo en pantalla, sin comprar otra placa solo para tener parlante."
         },
         {
-          "when": "25/12/2026 — primer pivote",
-          "body": "Aparato fijo de escritorio, siempre enchufado por USB-C a la MacBook Pro. Se descartaron el modo bolsillo, la batería y el panel de Home Assistant en esta placa. Cerebrizky se retiró a favor de las apps de Apple. La V1 y la V1.1 sumaron el puente por USB, una lámina de 16 estados de cara, notas de voz locales hacia Apple Notes y “Jarvis” a manos libres sobre el flujo nuevo."
+          "when": "25/12/2026 — primer cambio",
+          "body": "Pasó a ser un aparato fijo para el escritorio, siempre enchufado por USB-C a la MacBook Pro. Descarté el modo bolsillo, la batería y un panel de Home Assistant en esta placa. Dejé Cerebrizky y pasé a las apps de Apple. En la V1 y la V1.1 se sumaron la conexión con la Mac por USB, una lámina con 16 estados de la cara, notas de voz que se transcriben localmente y van a Apple Notes, y la activación con “Jarvis” en esta versión nueva."
         },
         {
-          "when": "25/12/2026 — segundo pivote",
-          "body": "Izkito V2: un mostrador rotativo de widgets, menos estados de cara, el Pomodoro como borde alrededor de la cara y un panel local en la Mac para personalizarlo. La voz se simplificó a una sola bandeja en Apple Notes. Tiempos fijos: 12 s de rotación, 30 s de pausa después de un swipe y 5 s de festejo."
+          "when": "25/12/2026 — segundo cambio",
+          "body": "Izkito V2: una pantalla que va mostrando distintos widgets, menos estados de la cara, el Pomodoro como un borde alrededor de la cara y un panel local en la Mac para personalizarlo. La voz quedó reducida a una sola bandeja en Apple Notes. Los tiempos quedaron fijos: 12 segundos entre vistas, 30 segundos de pausa después de deslizar y 5 segundos de festejo."
         },
         {
           "when": "26/12/2026",
-          "body": "El calendario laboral de Outlook, leído a través de Calendario de macOS, reemplazó el consumo de Cursor en la vista de métricas para que el título de la reunión ocupe toda la fila superior. Después se sumaron las reglas de contexto: aviso de reunión, cara en reunión y música en reproducción."
+          "body": "En la vista de métricas saqué el consumo de Cursor y puse mi calendario laboral de Outlook, leído desde Calendario de macOS. Así, el título de la reunión ocupa toda la fila de arriba. Después se agregaron las reglas para mostrar el aviso de reunión, la cara de reunión en curso y la música que está sonando."
         },
         {
           "when": "28/12/2026",
-          "body": "El contador de avisos quedó como acumulado diario, con el cero enviado a medianoche. Tocar una celda de métricas abre la app correspondiente en la Mac. El Pomodoro también activa Concentración de macOS."
+          "body": "El contador de avisos pasó a sumar los de todo el día, y a medianoche se manda el cero a la placa. Al tocar una celda de métricas se abre la app correspondiente en la Mac. El Pomodoro también activa Concentración de macOS."
         }
       ],
       "challenges": [
         {
           "title": "Conectar por USB sin reiniciar la placa",
-          "body": "Abrir o cerrar el puerto serie podía cambiar las líneas DTR/RTS y reiniciar el ESP32-S3. El bridge mantiene el puerto abierto en modo raw y desactiva HUPCL, así conectar o cerrar la conexión no reinicia la placa. Se siguió el contador de reinicios durante las pruebas."
+          "body": "Al abrir o cerrar el puerto serie podían cambiar las líneas DTR/RTS y reiniciar el ESP32-S3. El bridge deja el puerto abierto en modo raw y desactiva HUPCL, así la placa no se reinicia al conectar ni al cerrar la conexión. Durante las pruebas se controló el contador de reinicios."
         },
         {
-          "title": "Rotar 180° imagen y touch",
-          "body": "Girar la pantalla no alcanzaba: había que invertir también las coordenadas del touch (x′ = 239 − x, y′ = 283 − y), y solo al presionar, porque al soltar LVGL conserva el último punto. La memoria del controlador ST7789 es de 240×320 aunque la pantalla tiene 284 filas; al espejar hay que desplazar la escritura 36 filas. La orientación quedó fija en 180° y se desactivó la rotación automática del IMU."
+          "title": "Girar 180° la imagen y la parte táctil",
+          "body": "No alcanzaba con girar la imagen: también había que invertir las coordenadas de los toques (x′ = 239 − x, y′ = 283 − y). Eso se hace solo al apoyar el dedo, porque cuando lo soltás LVGL conserva el último punto. La memoria del controlador ST7789 es de 240×320, aunque la pantalla tiene 284 filas, así que al invertir la imagen hay que correr lo que se dibuja 36 filas. La orientación quedó fija en 180° y se desactivó el giro automático con el IMU."
         },
         {
           "title": "Que el editor web y la placa dibujen lo mismo",
-          "body": "El canvas del navegador y LVGL renderizaban distintas algunas formas: trazos diferentes, arcos atados al lado más chico, figuras que ignoraban ancho y alto por separado, y una boca llena en el panel y vacía en la placa. Se unificó la geometría en píxeles de 240×284, usando polilíneas en LVGL. El buffer de dibujo de LVGL quedó en RAM interna con DMA: un buffer en PSRAM podía colgar la pantalla."
+          "body": "El navegador y LVGL dibujaban algunas formas de manera distinta: cambiaban los trazos, los arcos dependían del lado más corto, algunas figuras no respetaban el ancho y el alto por separado, y había una boca rellena en el panel que aparecía vacía en la placa. Se definió una misma geometría para los dos, en píxeles sobre 240×284, usando polilíneas en LVGL. El buffer donde dibuja LVGL quedó en la RAM interna, con DMA, porque ponerlo en PSRAM podía colgar la pantalla."
         },
         {
-          "title": "Contar notificaciones con los logs unificados de macOS",
-          "body": "WhatsApp, Teams y Grok Bot no ofrecen una integración común. El bridge escucha log stream, identifica la app por su identificador y aplica un antirrebote de 2 s para no contar dos veces la misma entrega. Sabe cuándo llega un aviso, pero no cuándo se lee. El cambio de día reseteaba el valor interno y la pantalla podía seguir mostrando el número viejo; ahora un hilo manda el cero a la placa a las 00:00."
+          "title": "Contar notificaciones con los registros de macOS",
+          "body": "WhatsApp, Teams y Grok Bot no tienen una forma común de conectarse. El bridge escucha log stream, reconoce la app por su identificador y usa un antirrebote de 2 segundos para no contar dos veces el mismo aviso. Sabe cuándo llega un aviso, pero no cuándo se lee. Al cambiar el día, el valor interno volvía a cero, pero la pantalla podía seguir mostrando el número anterior. Ahora un hilo le manda el cero a la placa a las 00:00."
         },
         {
           "title": "No perder notas si la Mac se duerme",
-          "body": "El audio viaja por serie en bloques Base64 con verificación CRC32. Si la Mac no responde, la grabación se guarda en la microSD (hasta 20 notas o 40 MB) con un índice que se escribe en un archivo temporal y después se renombra. Al volver la conexión, la cola se vacía sola."
+          "body": "El audio viaja por serie en bloques Base64 con verificación CRC32. Si la Mac no responde, la grabación se guarda en la microSD, donde entran hasta 20 notas o 40 MB. El índice de las notas se escribe primero en un archivo temporal y después se renombra. Cuando vuelve la conexión, las notas pendientes se envían solas."
         }
       ],
-      "coverAlt": "Render de las pantallas actuales de Izkito V2 desde el preview del panel web: cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
-      "coverCaption": "Render del preview del panel web actual. Pantallas actuales de Izkito V2: cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
-      "architectureAlt": "Diagrama de arquitectura de Izkito: placa ESP32, USB serie, bridge en Python y fuentes de macOS.",
-      "architectureCaption": "Diagrama: ESP32, USB serie, bridge en Python y fuentes de macOS.",
-      "processV1Alt": "Diseño inicial. Mockup de diseño de los 16 estados de la mascota de la V1, antes de simplificar a seis estados base. Datos de ejemplo.",
-      "processV1Caption": "Diseño inicial. Mockup de diseño de los 16 estados de la mascota de la V1, punto de partida antes de simplificar a seis estados base. Datos de ejemplo.",
-      "processV2Alt": "Diseño inicial. Mockup de diseño de la propuesta de pantallas de la V2, con decisiones que después cambiaron. Datos de ejemplo.",
-      "processV2Caption": "Diseño inicial. Mockup de diseño de la propuesta inicial de V2. Muestra decisiones que después cambiaron: borde con tiempo restante, tarjetas de Cursor y Agentes, dólar oficial y festejo de 3 s. Datos de ejemplo.",
-      "galleryEditorAlt": "Render del panel web del editor visual de caras, con una cara de ejemplo.",
-      "galleryEditorCaption": "Render del panel web actual. Editor visual de caras, con una cara de ejemplo.",
-      "galleryShapesAlt": "Render de las formas del editor: 10 formas de ojos, 7 opciones de cejas y 9 de boca.",
-      "galleryShapesCaption": "Render con el código del editor. Las 10 formas de ojos, 7 opciones de cejas y 9 de boca.",
-      "galleryPanelAlt": "Render del panel web local: orden de vistas, galería de caras y vista previa. Datos de ejemplo.",
-      "galleryPanelCaption": "Render del panel web actual: orden de vistas, galería de caras y vista previa. Datos de ejemplo."
+      "coverAlt": "Render hecho con la vista previa del panel web: pantallas actuales de Izkito V2, con la cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
+      "coverCaption": "Render de la vista previa del panel web actual. Son las pantallas actuales de Izkito V2: cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
+      "architectureAlt": "Diagrama de arquitectura de Izkito, con la placa ESP32, la conexión USB serie, el bridge en Python y las fuentes de datos de macOS.",
+      "architectureCaption": "Diagrama con la ESP32, la conexión USB serie, el bridge en Python y las fuentes de datos de macOS.",
+      "processV1Alt": "Diseño inicial. Mockup de los 16 estados de la mascota de la V1, antes de reducirlos a seis estados básicos. Datos de ejemplo.",
+      "processV1Caption": "Diseño inicial. Mockup de los 16 estados de la mascota de la V1. Fue el punto de partida para simplificarla a seis estados básicos. Datos de ejemplo.",
+      "processV2Alt": "Diseño inicial. Mockup de las pantallas propuestas para la V2. Algunas decisiones cambiaron después. Datos de ejemplo.",
+      "processV2Caption": "Diseño inicial. Mockup de la primera propuesta de la V2. Después cambiaron varias cosas: el borde que marcaba el tiempo restante, las tarjetas de Cursor y Agentes, el dólar oficial y el festejo de 3 segundos. Datos de ejemplo.",
+      "galleryEditorAlt": "Render del editor visual de caras en el panel web, con una cara de ejemplo.",
+      "galleryEditorCaption": "Render del panel web actual: el editor visual de caras, con una cara de ejemplo.",
+      "galleryShapesAlt": "Render de las opciones del editor: 10 formas de ojos, 7 opciones de cejas y 9 de boca.",
+      "galleryShapesCaption": "Render hecho con el código del editor. Muestra las 10 formas de ojos, las 7 opciones de cejas y las 9 de boca.",
+      "galleryPanelAlt": "Render del panel web local, con el orden de las vistas, la galería de caras y la vista previa. Datos de ejemplo.",
+      "galleryPanelCaption": "Render del panel web actual, con el orden de las vistas, la galería de caras y la vista previa. Datos de ejemplo."
     }
   }
 }

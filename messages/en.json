@@ -17,7 +17,7 @@
     "homeTitle": "Nicolás González — Izky",
     "homeDescription": "Frontend engineer based in Córdoba. I design and build web apps, plus small experiments with hardware, video and drawing.",
     "labTitle": "Lab",
-    "labDescription": "Outside client work: Izkito on ESP32, vlogs, music as Iski, Fantasmita drawings, and the Blueprint Editorial design system.",
+    "labDescription": "Outside client work: Izkito on ESP32, vlogs, music as Izky, Fantasmita drawings, and the Blueprint Editorial design system.",
     "designSystemTitle": "Design System",
     "designSystemDescription": "Blueprint Editorial, the live system behind izky.dev: Schibsted Grotesk, JetBrains Mono, a 12-column grid, dark #1C1C1C.",
     "drawingsTitle": "Fantasmita drawings",
@@ -73,8 +73,8 @@
     "nowRole": "Currently working at <company>Harley-Davidson</company>",
     "nowPlace": "Córdoba, Argentina",
     "signature": "Signature",
-    "fantasmitaTitle": "Fantasmita — Sketchbook PNG",
-    "fantasmitaNote": "v1: signature · v2: click → chat"
+    "fantasmitaTitle": "Izky",
+    "fantasmitaNote": "v1: avatar · v2: fantasmita goes live"
   },
   "selectedWork": {
     "title": "Selected work",
@@ -113,11 +113,11 @@
   },
   "lab": {
     "title": "Lab",
-    "lead": "Hardware experiments, vlogs, music as Iski, and Fantasmita sketches — outside client work.",
-    "teaserLead": "What I make outside client work: Izkito, the @soyelizky vlogs, music as Iski, and Fantasmita drawings.",
+    "lead": "Hardware experiments, vlogs, music as Izky, and Fantasmita sketches — outside client work.",
+    "teaserLead": "What I make outside client work: Izkito, the @soyelizky vlogs, music as Izky, and Fantasmita drawings.",
     "goToLab": "Go to the Lab",
     "musicDrawings": "Music and drawings",
-    "musicDrawingsDetail": "Tracks released as Iski, and Fantasmita drawings.",
+    "musicDrawingsDetail": "Tracks released as Izky, and Fantasmita drawings.",
     "viewLabel": "View",
     "viewGallery": "Gallery",
     "viewList": "List",
@@ -144,10 +144,10 @@
       "spotify": "Spotify"
     },
     "hit": {
-      "music": "Music as Iski — Spotify",
+      "music": "Music as Izky — Spotify",
       "vlogs": "Vlogs @soyelizky — YouTube"
     },
-    "iskiYoutube": "Iski on YouTube (music channel)",
+    "iskiYoutube": "Izky on YouTube (music channel)",
     "izkito": {
       "name": "Izkito",
       "detail": "Waveshare ESP32-S3 touch LCD",
@@ -160,9 +160,9 @@
       "teaser": "“Documentando días comunes”, on YouTube"
     },
     "music": {
-      "name": "Music as Iski",
-      "detail": "Iski",
-      "description": "Tracks and sketches released under Iski."
+      "name": "Music as Izky",
+      "detail": "Izky",
+      "description": "Tracks and sketches released under Izky."
     },
     "drawings": {
       "name": "Fantasmita drawings",

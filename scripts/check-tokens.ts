@@ -62,7 +62,7 @@ assert.equal(designTokens.brand.bitacorizky, '#F97316');
 assert.equal(designTokens.brand.izkito, '#00D4FF');
 assert.equal(designTokens.brand.fulbito, '#56A964');
 assert.equal(designTokens.brand.dividizky, '#22C55E');
-assert.equal(CV_PDF_HREF, '/NicolasGonzalez-en.pdf');
+assert.equal(CV_PDF_HREF, '/nicolas-gonzalez-resume.pdf');
 assert.deepEqual(
   NAV_ITEMS.map((item) => item.key),
   ['work', 'lab', 'contact'],
@@ -294,11 +294,11 @@ assert.equal(en.lab.viewHint, 'onClick → change view');
 assert.equal(es.lab.viewHint, 'onClick → change view');
 assert.equal(
   en.lab.lead,
-  'Hardware experiments, vlogs, music as Iski, and Fantasmita sketches — outside client work.',
+  'Hardware experiments, vlogs, music as Izky, and Fantasmita sketches — outside client work.',
 );
 assert.equal(
   es.lab.lead,
-  'Experimentos de hardware, vlogs, música como Iski y bocetos de Fantasmita — fuera del trabajo para clientes.',
+  'Acá junto lo que hago por mi cuenta: experimentos con hardware, vlogs, música como Izky y bocetos del Fantasmita.',
 );
 assert.equal(
   en.contact.lead,
@@ -309,19 +309,19 @@ assert.equal(
   'Agendá una llamada o escribime por mail. También estoy en LinkedIn y GitHub.',
 );
 assert.equal(en.hero.copyEmail, 'Copy email');
-assert.equal(es.hero.copyEmail, 'Copiar email');
+assert.equal(es.hero.copyEmail, 'Copiar mail');
 assert.equal(
   en.hero.lead,
   'Frontend engineer crafting minimal web products and playful side experiments.',
 );
 assert.equal(
   es.hero.lead,
-  'Ingeniero frontend creando productos web minimalistas y experimentos lúdicos.',
+  'Soy desarrollador frontend. Diseño y construyo productos web',
 );
 assert.equal(es.hero.bookCall, 'Agendar llamada');
 assert.equal(en.hero.nowLabel, 'NOW');
-assert.equal(en.hero.fantasmitaTitle, 'Fantasmita — Sketchbook PNG');
-assert.equal(en.hero.fantasmitaNote, 'v1: signature · v2: click → chat');
+assert.equal(en.hero.fantasmitaTitle, 'Izky');
+assert.equal(en.hero.fantasmitaNote, 'v1: avatar · v2: fantasmita goes live');
 const heroSrc = readFileSync(
   new URL('../src/components/home/Hero.tsx', import.meta.url),
   'utf8',
@@ -531,12 +531,12 @@ assert.equal(existsSync(new URL('../public/images/work/bitacorizky.png', import.
 assert.equal(existsSync(new URL('../public/images/work/fulbito.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/lab/izkito.png', import.meta.url)), true);
 assert.equal(en.work.viewCase, 'View case study');
-assert.equal(es.work.viewCase, 'Ver caso de estudio');
+assert.equal(es.work.viewCase, 'Ver el proyecto');
 assert.equal(en.hero.downloadCvPdf, 'Download CV (PDF)');
 assert.equal(es.hero.downloadCvPdf, 'Descargar CV (EN)');
 assert.equal(en.cases.kinecta.subtitle.includes('physiotherapists'), true);
 assert.equal(en.lab.vlogs.name, 'Vlogs @soyelizky');
-assert.equal(en.lab.music.name, 'Music as Iski');
+assert.equal(en.lab.music.name, 'Music as Izky');
 assert.equal(en.lab.drawings.name, 'Fantasmita drawings');
 assert.equal(srcBlob.includes('NicolasGonzalez-es.pdf'), false);
 assert.equal(messagesBlob.includes('NicolasGonzalez-es.pdf'), false);
@@ -553,7 +553,7 @@ assert.equal(es.hero.copyHint, ':click → clipboard · “Copiado”');
 assert.equal(en.notFound.link, 'Back to home');
 assert.equal(es.notFound.link, 'Volver al inicio');
 assert.equal(en.selectedWork.allWork, 'All work →');
-assert.equal(es.selectedWork.allWork, 'Ver todo →');
+assert.equal(es.selectedWork.allWork, 'Ver todos →');
 assert.equal(sitemap.includes("origin/work'"), false);
 assert.equal(sitemap.includes('${origin}/work`'), false);
 assert.equal(sitemap.includes('/work/${project.slug}'), true);
@@ -625,8 +625,8 @@ assert.equal(/uses: actions\/setup-node@[0-9a-f]{40}/.test(ciYml), true);
 
 assert.equal(en.drawings.emptyTitle, 'No drawings yet');
 assert.equal(es.drawings.emptyTitle, 'Todavía no hay dibujos');
-assert.equal(en.lab.hit.music, 'Music as Iski — Spotify');
-assert.equal(es.lab.hit.music, 'Música como Iski — Spotify');
+assert.equal(en.lab.hit.music, 'Music as Izky — Spotify');
+assert.equal(es.lab.hit.music, 'Escuchar a Izky en Spotify');
 assert.equal(
   allowDrawingsFixture({ VERCEL_ENV: 'production', ALLOW_DRAWINGS_FIXTURE: '1' }),
   false,
@@ -770,9 +770,9 @@ for (const key of Object.keys(en.meta.cases)) {
   assertMetaLength(`es.cases.${key}`, es.meta.cases[key]);
 }
 assert.equal(en.nav.skipToContent, 'Skip to content');
-assert.equal(es.nav.skipToContent, 'Saltar al contenido');
+assert.equal(es.nav.skipToContent, 'Ir al contenido');
 assert.equal(en.footer.navLabel, 'Footer');
-assert.equal(es.footer.navLabel, 'Pie de página');
+assert.equal(es.footer.navLabel, 'Navegación del pie de página');
 assert.equal(JSON.stringify(es).includes('que tenemos con un amigo'), false);
 assert.equal(es.meta.cases.fondoAgencia.includes('que llevo con un amigo'), true);
 const layout = readFileSync(
