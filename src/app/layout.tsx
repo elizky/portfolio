@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
+import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -12,6 +13,7 @@ import { GridGuides } from '@/components/GridGuides';
 import { ColumnRuler } from '@/components/ColumnRuler';
 import { JsonLd } from '@/components/JsonLd';
 import { Locale } from '@/lib/config';
+import { LAB_VIEW_KEY } from '@/lib/lab';
 import { SITE_ORIGIN } from '@/lib/site';
 
 const sans = Schibsted_Grotesk({
@@ -56,11 +58,13 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className="dark" suppressHydrationWarning>
-      <script
-        defer
-        src="https://cloud.umami.is/script.js"
-        data-website-id="9d91314b-e6d3-4b91-b8af-83d7f07067f0"
-      ></script>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var v=localStorage.getItem('${LAB_VIEW_KEY}');if(v==='list'||v==='gallery')document.documentElement.dataset.labView=v;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={cn(
           'min-h-screen bg-bg font-sans text-fg antialiased',
@@ -68,6 +72,11 @@ export default async function RootLayout({
           mono.variable,
         )}
       >
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="9d91314b-e6d3-4b91-b8af-83d7f07067f0"
+          strategy="afterInteractive"
+        />
         <NextIntlClientProvider>
           <JsonLd />
           <GridGuides />

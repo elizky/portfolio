@@ -372,6 +372,6 @@ assert.equal(sitemap.includes('/lab/design-system'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.0');
+assert.equal(pkg.version, '0.5.1');
 
 console.log('design-tokens check ok');
