@@ -13,7 +13,8 @@ export function buildCsp(nonce: string, { isDev }: { isDev: boolean }): string {
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    `style-src 'self' 'nonce-${nonce}'`,
+    // Dev overlay injects inline styles. A nonce on style-src disables 'unsafe-inline'.
+    `style-src ${isDev ? "'self' 'unsafe-inline'" : `'self' 'nonce-${nonce}'`}`,
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",

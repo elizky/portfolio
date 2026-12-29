@@ -570,7 +570,7 @@ const pkg = JSON.parse(
   engines?: { node?: string };
   dependencies?: Record<string, string>;
 };
-assert.equal(pkg.version, '0.7.3');
+assert.equal(pkg.version, '0.7.4');
 assert.equal(pkg.engines?.node, '22.x');
 assert.equal(pkg.dependencies?.['@calcom/embed-react'], undefined);
 
@@ -583,9 +583,14 @@ assert.equal(cspProd.includes("base-uri 'self'"), true);
 assert.equal(cspProd.includes("form-action 'self'"), true);
 assert.equal(cspProd.includes("frame-ancestors 'none'"), true);
 assert.equal(cspProd.includes("style-src-attr 'unsafe-inline'"), true);
+assert.equal(cspProd.includes("style-src 'self' 'nonce-testnonce'"), true);
+assert.equal(cspProd.includes("style-src 'self' 'unsafe-inline'"), false);
 assert.equal(cspProd.includes(UMAMI_SCRIPT_ORIGIN), true);
 assert.equal(cspProd.includes(UMAMI_GATEWAY_ORIGIN), true);
-assert.equal(buildCsp('n', { isDev: true }).includes("'unsafe-eval'"), true);
+const cspDev = buildCsp('testnonce', { isDev: true });
+assert.equal(cspDev.includes("'unsafe-eval'"), true);
+assert.equal(cspDev.includes("style-src 'self' 'unsafe-inline'"), true);
+assert.equal(cspDev.includes("style-src 'self' 'nonce-testnonce'"), false);
 assert.equal(CANONICAL_HOST, 'www.izky.dev');
 assert.equal(PRODUCTION_ALIAS_HOSTS.has('portfolio-psi-six-78.vercel.app'), true);
 assert.equal(LOCALE_COOKIE_MAX_AGE, 60 * 60 * 24 * 365);
