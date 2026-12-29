@@ -67,13 +67,13 @@ function LabRow({ item }: { item: LabItem }) {
       : t(`${item.id}.description`);
   const inner = (
     <>
-      <div className="flex min-w-0 items-start gap-4">
+      <div className="lab-row-main">
         <LabThumb
-            item={item}
-            label={t(`${item.id}.name`)}
-            className="lab-thumb--row"
-          />
-        <div className="min-w-0">
+          item={item}
+          label={t(`${item.id}.name`)}
+          className="lab-thumb--row"
+        />
+        <div className="lab-row-body">
           <h2 className="text-[16px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
             <BrandName id={item.id} name={t(`${item.id}.name`)} />
           </h2>
@@ -85,23 +85,18 @@ function LabRow({ item }: { item: LabItem }) {
           <p className="mt-1 text-[14px] leading-[1.35] text-fg-muted">
             {description}
           </p>
-          <p className="mt-2 font-mono text-[11px] tracking-[0.04em] text-fg-muted md:hidden">
+          <p className="lab-row-meta">
             {type} · {item.year}
           </p>
           <LabItemLinks item={item} />
         </div>
       </div>
-      <p className="hidden font-mono text-[11px] tracking-[0.04em] text-fg-muted md:block">
-        {type}
-      </p>
-      <p className="hidden font-mono text-[11px] tracking-[0.04em] text-fg-muted tabular-nums md:block">
-        {item.year}
-      </p>
+      <p className="lab-row-type">{type}</p>
+      <p className="lab-row-year">{item.year}</p>
     </>
   );
 
-  const className =
-    'lab-row flex flex-col gap-3 border-b border-line py-5 md:flex-row md:items-center md:justify-between md:gap-6';
+  const className = 'lab-row';
 
   if (item.href) {
     return (
@@ -260,8 +255,9 @@ export function LabExplorer() {
             </div>
             <div className="lab-view lab-view-list">
               <Bp
+                from="lg"
                 m="display: flex · flex-direction: column · border-bottom: 1px solid #2E2E2E · padding-block: 20px"
-                d="display: flex · justify-between · border-bottom: 1px solid #2E2E2E · padding-block: 20px"
+                d="display: grid · cols 1 / 2–9 / 10–11 / 12 · column-gap: 24px · padding-block: 20px"
                 className="mb-3"
               />
               <BlueprintNote className="mb-3 block">
