@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
@@ -17,20 +23,100 @@ import {
 } from '@/lib/lab';
 import { BrandName } from '@/components/lab/BrandName';
 import { LabThumb } from '@/components/lab/LabThumb';
-import { LabItemLinks } from '@/components/lab/LabItemLinks';
+import { LabItemLinks, needsStretch } from '@/components/lab/LabItemLinks';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
 const FILTER_FADE_MS = 180;
 
+function HitTitle({
+  item,
+  className,
+  stretch,
+}: {
+  item: LabItem;
+  className: string;
+  stretch: boolean;
+}) {
+  const t = useTranslations('lab');
+  const name = <BrandName id={item.id} name={t(`${item.id}.name`)} />;
+  if (!stretch || !item.href) {
+    return <h2 className={className}>{name}</h2>;
+  }
+  if (item.external) {
+    return (
+      <h2 className={className}>
+        <a
+          className="lab-stretched"
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t(`hit.${item.id}`)}
+        >
+          {name}
+        </a>
+      </h2>
+    );
+  }
+  return (
+    <h2 className={className}>
+      <Link className="lab-stretched" href={item.href}>
+        {name}
+      </Link>
+    </h2>
+  );
+}
+
+function LabHit({
+  item,
+  className,
+  stretch,
+  label,
+  children,
+}: {
+  item: LabItem;
+  className: string;
+  stretch: boolean;
+  label?: string;
+  children: ReactNode;
+}) {
+  if (stretch) {
+    return <div className={className}>{children}</div>;
+  }
+  if (!item.href) {
+    return <article className={className}>{children}</article>;
+  }
+  if (item.external) {
+    return (
+      <a
+        href={item.href}
+        className={className}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 function LabCard({ item }: { item: LabItem }) {
   const t = useTranslations('lab');
+  const stretch = needsStretch(item);
   const body = (
     <>
       <LabThumb item={item} label={t(`${item.id}.name`)} />
       <div className="mt-3 flex min-w-0 flex-col gap-1">
-        <h2 className="text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
-          <BrandName id={item.id} name={t(`${item.id}.name`)} />
-        </h2>
+        <HitTitle
+          item={item}
+          stretch={stretch}
+          className="text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-fg"
+        />
         {item.id === 'izkito' ? (
           <BlueprintNote className="whitespace-nowrap">
             {'::first-letter { color: #00D4FF }'}
@@ -47,19 +133,21 @@ function LabCard({ item }: { item: LabItem }) {
     </>
   );
 
-  if (item.href) {
-    return (
-      <Link href={item.href} className="lab-card block min-w-0">
-        {body}
-      </Link>
-    );
-  }
-
-  return <article className="lab-card min-w-0">{body}</article>;
+  return (
+    <LabHit
+      item={item}
+      stretch={stretch}
+      className={stretch ? 'lab-card lab-card--ext min-w-0' : 'lab-card block min-w-0'}
+      label={item.external ? t(`hit.${item.id}`) : undefined}
+    >
+      {body}
+    </LabHit>
+  );
 }
 
 function LabRow({ item }: { item: LabItem }) {
   const t = useTranslations('lab');
+  const stretch = needsStretch(item);
   const type = t(`type.${item.type}`);
   const description =
     item.id === 'izkito'
@@ -74,9 +162,11 @@ function LabRow({ item }: { item: LabItem }) {
           className="lab-thumb--row"
         />
         <div className="lab-row-body">
-          <h2 className="text-[16px] font-medium leading-[1.25] tracking-[-0.02em] text-fg">
-            <BrandName id={item.id} name={t(`${item.id}.name`)} />
-          </h2>
+          <HitTitle
+            item={item}
+            stretch={stretch}
+            className="text-[16px] font-medium leading-[1.25] tracking-[-0.02em] text-fg"
+          />
           {item.id === 'izkito' ? (
             <BlueprintNote className="mt-1 block whitespace-nowrap">
               {'::first-letter { color: #00D4FF }'}
@@ -96,17 +186,16 @@ function LabRow({ item }: { item: LabItem }) {
     </>
   );
 
-  const className = 'lab-row';
-
-  if (item.href) {
-    return (
-      <Link href={item.href} className={className}>
-        {inner}
-      </Link>
-    );
-  }
-
-  return <article className={className}>{inner}</article>;
+  return (
+    <LabHit
+      item={item}
+      stretch={stretch}
+      className={stretch ? 'lab-row lab-row--ext' : 'lab-row'}
+      label={item.external ? t(`hit.${item.id}`) : undefined}
+    >
+      {inner}
+    </LabHit>
+  );
 }
 
 export function LabExplorer() {
@@ -249,6 +338,7 @@ export function LabExplorer() {
                   <div
                     key={item.id}
                     className={cn('min-w-0', LAB_GALLERY[item.id].className)}
+                    data-lab-id={item.id}
                   >
                     <p className="lab-view-hint mb-2 hidden lg:block whitespace-nowrap" aria-hidden="true">
                       {LAB_GALLERY[item.id].note}
@@ -266,7 +356,12 @@ export function LabExplorer() {
                 className="mb-3"
               />
               <BlueprintNote className="mb-3 block">
-                :hover → bg #232323 · links only
+                {
+                  'primary: <a> on title + ::after · { position: absolute; inset: 0 } · secondary: <a> sibling, z-index: 2 · no nested <a>'
+                }
+              </BlueprintNote>
+              <BlueprintNote className="mb-3 block">
+                :hover → bg #232323 · :active → scale(0.97) · :focus-visible → outline on row (::after)
               </BlueprintNote>
               <div className="lab-list">
                 {items.map((item) => (

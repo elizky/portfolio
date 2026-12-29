@@ -84,7 +84,7 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <JsonLd nonce={nonce} />
           <GridGuides />
-          <div className="relative z-10 flex min-h-screen flex-col">
+          <div id="site-shell" className="relative z-10 flex min-h-screen flex-col">
             <SiteHeader locale={locale} />
             <ColumnRuler />
             <main className="flex-1">

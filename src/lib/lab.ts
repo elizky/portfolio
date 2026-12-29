@@ -23,12 +23,19 @@ export type LabType = 'hardware' | 'video' | 'music' | 'drawing' | 'system';
 
 export type LabLinkId = 'youtube' | 'spotify';
 
+export const SPOTIFY_ISKI =
+  'https://open.spotify.com/artist/1TLNdNsxQmjBxwRsIZECVG';
+export const YOUTUBE_ISKI = 'https://www.youtube.com/@izkymusica';
+export const YOUTUBE_VLOGS = 'https://www.youtube.com/@soyelizky';
+
 export type LabItem = {
   id: LabItemId;
   filter: Exclude<LabFilter, 'all'>;
   type: LabType;
   year: number;
   href?: string;
+  external?: boolean;
+  primaryDest?: LabLinkId;
   links: ReadonlyArray<{ id: LabLinkId; href: string | null }>;
 };
 
@@ -46,23 +53,27 @@ export const LAB_ITEMS: readonly LabItem[] = [
     filter: 'vlogs',
     type: 'video',
     year: 2026,
-    links: [{ id: 'youtube', href: null }],
+    href: YOUTUBE_VLOGS,
+    external: true,
+    primaryDest: 'youtube',
+    links: [],
   },
   {
     id: 'music',
     filter: 'music',
     type: 'music',
     year: 2026,
-    links: [
-      { id: 'spotify', href: null },
-      { id: 'youtube', href: null },
-    ],
+    href: SPOTIFY_ISKI,
+    external: true,
+    primaryDest: 'spotify',
+    links: [{ id: 'youtube', href: YOUTUBE_ISKI }],
   },
   {
     id: 'drawings',
     filter: 'drawings',
     type: 'drawing',
     year: 2026,
+    href: '/lab/drawings',
     links: [],
   },
   {
