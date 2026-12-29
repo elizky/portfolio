@@ -174,6 +174,35 @@ for (const file of published) {
     false,
     `${file} OCR still has En desarrollo:\n${text}`,
   );
+  if (file.endsWith('-en.webp')) {
+    const editorial = [
+      'pantallas actuales',
+      'Bridge en Python',
+      'Servicios por Internet',
+      'Calendario y Recordatorios',
+      'Acciones en macOS',
+      'Logs unificados',
+      'Ojos · 10',
+      'Cejas · 7',
+      'Bocas · 9',
+      'estadíos de la mascota',
+      'Parpadeo cada',
+      'Propuesta de diseño',
+      'Fila 1',
+      'mostrador rotativo',
+      'El borde muestra',
+      'Fin del Pomodoro',
+      'Mismo preview del panel',
+    ];
+    const hit = editorial.filter((s) =>
+      text.toLowerCase().includes(s.toLowerCase()),
+    );
+    assert.equal(
+      hit.length,
+      0,
+      `${file} OCR still has Spanish editorial labels: ${hit}\n${text}`,
+    );
+  }
 }
 
 async function assertPaddedNotCropped(page, label) {
@@ -268,7 +297,7 @@ for (const locale of LOCALES) {
 
     await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
     const hoverTargets = await page.evaluate(() => {
-      const card = document.querySelector('a.lab-card[href="/lab/izkito"] .lab-thumb');
+      const card = document.querySelector('.lab-stretched[href="/lab/izkito"]');
       const dead = document.querySelector('article.lab-card .lab-thumb');
       return {
         linked: Boolean(card),
@@ -276,10 +305,10 @@ for (const locale of LOCALES) {
       };
     });
     assert.equal(hoverTargets.linked, true, `${label}: linked lab thumb missing`);
-    assert.equal(hoverTargets.dead, true, `${label}: unlinked lab thumb missing`);
+    assert.equal(hoverTargets.dead, false, `${label}: leftover unlinked lab card`);
     await page.getByRole('tab', { name: locale === 'es' ? 'Todos' : 'All' }).click();
     await page.getByRole('button', { name: galleryName }).click();
-    const galleryCard = page.locator('a.lab-card[href="/lab/izkito"]');
+    const galleryCard = page.locator('.lab-card .lab-stretched[href="/lab/izkito"]');
     assert.ok((await galleryCard.count()) >= 1, `${label}: gallery card missing`);
     await galleryCard.first().click();
     await page.waitForURL('**/lab/izkito');
@@ -287,7 +316,7 @@ for (const locale of LOCALES) {
 
     await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: listName }).click();
-    const listRow = page.locator('a.lab-row[href="/lab/izkito"]');
+    const listRow = page.locator('.lab-row .lab-stretched[href="/lab/izkito"]');
     assert.ok((await listRow.count()) >= 1, `${label}: list row missing`);
     const cursor = await listRow.first().evaluate((el) => getComputedStyle(el).cursor);
     assert.equal(cursor, 'pointer', `${label}: list row cursor`);

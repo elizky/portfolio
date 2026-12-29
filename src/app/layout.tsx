@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -63,11 +64,13 @@ export default async function RootLayout({
 }>) {
   const locale = (await getLocale()) as Locale;
   const tNav = await getTranslations({ locale, namespace: 'nav' });
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
     <html lang={locale} className="dark" suppressHydrationWarning>
       <head>
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var v=localStorage.getItem('${LAB_VIEW_KEY}');if(v==='list'||v==='gallery')document.documentElement.dataset.labView=v;}catch(e){}})();`,
           }}
@@ -84,12 +87,13 @@ export default async function RootLayout({
           src="https://cloud.umami.is/script.js"
           data-website-id="9d91314b-e6d3-4b91-b8af-83d7f07067f0"
           strategy="afterInteractive"
+          nonce={nonce}
         />
         <NextIntlClientProvider>
           <JsonLd />
           <SkipLink label={tNav('skipToContent')} />
           <GridGuides />
-          <div className="relative z-10 flex min-h-screen flex-col">
+          <div id="site-shell" className="relative z-10 flex min-h-screen flex-col">
             <SiteHeader locale={locale} />
             <ColumnRuler />
             <main id="main-content" tabIndex={-1} className="flex-1">

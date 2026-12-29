@@ -2,6 +2,7 @@
 
 import { cookies } from 'next/headers';
 import { Locale, defaultLocale, locales } from './config';
+import { LOCALE_COOKIE_MAX_AGE } from './csp';
 
 const COOKIE_NAME = 'NEXT_LOCALE';
 
@@ -15,7 +16,13 @@ export async function getUserLocale(): Promise<Locale> {
   return isLocale(value) ? value : defaultLocale;
 }
 
-export async function setUserLocale(locale: Locale) {
+export async function setUserLocale(locale: string) {
+  if (!isLocale(locale)) return;
   const store = await cookies();
-  store.set(COOKIE_NAME, locale);
+  store.set(COOKIE_NAME, locale, {
+    path: '/',
+    maxAge: LOCALE_COOKIE_MAX_AGE,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+  });
 }

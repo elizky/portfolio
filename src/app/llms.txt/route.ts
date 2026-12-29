@@ -18,6 +18,7 @@ Nicolás González is a frontend engineer working at Harley-Davidson, based in C
 
 ### Lab
 - [Izkito](${SITE_ORIGIN}/lab/izkito) — USB-C desktop companion on a Waveshare ESP32-S3 touch LCD: meetings, alerts, reminders, weather, MEP dollar and focus sessions.
+- [Fantasmita drawings](${SITE_ORIGIN}/lab/drawings) — Original Sketchbook illustrations and character studies.
 - [Design System](${SITE_ORIGIN}/lab/design-system) — Blueprint Editorial: Schibsted Grotesk, JetBrains Mono, 12-column grid, dark #1C1C1C.
 
 ## Español
@@ -34,6 +35,7 @@ Nicolás González es ingeniero frontend, trabaja en Harley-Davidson y vive en C
 
 ### Lab
 - [Izkito](${SITE_ORIGIN}/lab/izkito) — Compañero de escritorio por USB-C en un Waveshare ESP32-S3 touch LCD: reuniones, avisos, pendientes, clima, dólar MEP y concentración.
+- [Dibujos del Fantasmita](${SITE_ORIGIN}/lab/drawings) — Ilustraciones originales en Sketchbook y estudios de personaje.
 - [Design System](${SITE_ORIGIN}/lab/design-system) — Blueprint Editorial: Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas, dark #1C1C1C.
 
 ## Contact
