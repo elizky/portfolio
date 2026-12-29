@@ -1,5 +1,9 @@
+'use client';
+
+import { useLayoutEffect, useRef } from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { registerReveal } from '@/lib/scroll-reveal';
 import { BlueprintNote } from '@/components/BlueprintNote';
 
 export function MediaSlot({
@@ -37,10 +41,32 @@ export function MediaSlot({
   unoptimized?: boolean;
   dimensionId?: string;
 }) {
+  const mediaRef = useRef<HTMLElement | null>(null);
   const imgClass =
     fit === 'contain'
       ? 'h-full w-full object-contain object-center'
       : 'h-full w-full object-cover object-top';
+
+  useLayoutEffect(() => {
+    const el = mediaRef.current;
+    if (!el || priority || !src) return;
+    return registerReveal(el, {
+      kind: 'image',
+      persistKey: `${window.location.pathname}:media:${dimensionId ?? src}`,
+      onArm() {
+        el.dataset.reveal = 'pending';
+      },
+      onReveal(delayMs) {
+        if (delayMs === null) {
+          delete el.dataset.reveal;
+          el.style.removeProperty('--reveal-delay');
+          return;
+        }
+        el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+        el.dataset.reveal = 'in';
+      },
+    });
+  }, [priority, src, dimensionId]);
 
   const frame = (
     <div
@@ -53,6 +79,9 @@ export function MediaSlot({
       {src ? (
         mobileSrc ? (
           <picture
+            ref={(node) => {
+              mediaRef.current = node;
+            }}
             className={cn(
               'media-slot-media',
               fit === 'contain' && 'media-slot-media--padded',
@@ -69,6 +98,9 @@ export function MediaSlot({
           </picture>
         ) : (
           <span
+            ref={(node) => {
+              mediaRef.current = node;
+            }}
             className={cn(
               'media-slot-media',
               fit === 'contain' && 'media-slot-media--padded',

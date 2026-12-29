@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
+import { registerReveal } from '@/lib/scroll-reveal';
 
 const DESKTOP_MQ = '(min-width: 1024px)';
 const MIN_LINE_PX = 8;
@@ -215,6 +216,33 @@ export function BlueprintDimension({
     };
   }, [target, column]);
 
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || !box) return;
+    let doneTimer = 0;
+    const stop = registerReveal(root, {
+      kind: 'guide',
+      persistKey: `${window.location.pathname}:${target}`,
+      onArm() {
+        root.dataset.draw = 'pending';
+      },
+      onReveal(delayMs) {
+        if (delayMs === null) {
+          delete root.dataset.draw;
+          return;
+        }
+        root.dataset.draw = 'in';
+        doneTimer = window.setTimeout(() => {
+          root.dataset.draw = 'done';
+        }, 600);
+      },
+    });
+    return () => {
+      if (doneTimer) window.clearTimeout(doneTimer);
+      stop();
+    };
+  }, [box, target]);
+
   return (
     <div
       ref={rootRef}
@@ -236,9 +264,9 @@ export function BlueprintDimension({
     >
       {box ? (
         <>
-          <span className="bp-dimension-segment" />
+          <span className="bp-dimension-segment bp-dimension-segment--start" />
           <span className="bp-note">{box.label}</span>
-          <span className="bp-dimension-segment" />
+          <span className="bp-dimension-segment bp-dimension-segment--end" />
           {ticks === 'ends' ? (
             <>
               <span className="bp-dimension-tick bp-dimension-tick--start" />
