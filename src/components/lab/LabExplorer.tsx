@@ -256,7 +256,7 @@ export function LabExplorer() {
             <div className="lab-view lab-view-list">
               <Bp
                 from="lg"
-                m="display: flex · flex-direction: column · border-bottom: 1px solid #2E2E2E · padding-block: 20px"
+                m="display: block · inner: flex · flex-direction: row · gap: 16px · border-bottom: 1px solid #2E2E2E · padding-block: 20px"
                 d="display: grid · cols 1 / 2–9 / 10–11 / 12 · column-gap: 24px · padding-block: 20px"
                 className="mb-3"
               />

@@ -317,6 +317,12 @@ assert.equal(labExplorer.includes('::first-letter'), true);
 assert.equal(labExplorer.includes('display: flex · justify-between'), true);
 assert.equal(labExplorer.includes('border-bottom: 1px solid #2E2E2E'), true);
 assert.equal(labExplorer.includes('cols 1 / 2–9 / 10–11 / 12'), true);
+assert.equal(
+  labExplorer.includes(
+    'display: block · inner: flex · flex-direction: row · gap: 16px',
+  ),
+  true,
+);
 
 assert.match(css, /\.bp-note \{[\s\S]*font-size: 10px/);
 assert.match(css, /\.bp-note \{[\s\S]*pointer-events: none/);
@@ -373,6 +379,6 @@ assert.equal(sitemap.includes('/lab/design-system'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.2');
+assert.equal(pkg.version, '0.5.3');
 
 console.log('design-tokens check ok');
