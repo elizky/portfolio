@@ -278,9 +278,12 @@
       "outcome": "La usa el grupo. Sin URL pública."
     },
     "izkito": {
-      "subtitle": "Izkito es un compañero de escritorio siempre conectado por USB-C a una MacBook Pro. Su pantalla táctil de 1,83\" rota sola entre una cara animada y varios widgets, y cambia según el contexto: avisa antes de una reunión, se queda en una cara fija durante la llamada y muestra qué música está sonando. Se configura desde un panel web local en la Mac, con un editor visual de caras, sin volver a flashear la placa. Empezó en agosto de 2026 como un asistente de voz personal y, después de varias iteraciones, Nicolas lo simplificó para que sirviera todos los días con el mínimo de interacción.",
+      "subtitle": "Un compañero de escritorio conectado por USB-C que muestra los estados del Fantasmita y datos de un vistazo.",
       "role": "Producto, diseño e iteración",
-      "context": "Nicolas quería un asistente propio porque Alexa no le alcanzaba: necesitaba anotar recordatorios, consultar cosas y manejar sus notas y recordatorios dentro del ecosistema Apple (iPhone, iPad y Mac). Por eso compró la ESP32 y armó Izkito.",
+      "context": [
+        "Izkito es un compañero de escritorio siempre conectado por USB-C a una MacBook Pro. Su pantalla táctil de 1,83\" rota sola entre una cara animada y varios widgets, y cambia según el contexto: avisa antes de una reunión, se queda en una cara fija durante la llamada y muestra qué música está sonando. Se configura desde un panel web local en la Mac, con un editor visual de caras, sin volver a flashear la placa. Empezó en agosto de 2026 como un asistente de voz personal y, después de varias iteraciones, Nicolas lo simplificó para que sirviera todos los días con el mínimo de interacción.",
+        "Nicolas quería un asistente propio porque Alexa no le alcanzaba: necesitaba anotar recordatorios, consultar cosas y manejar sus notas y recordatorios dentro del ecosistema Apple (iPhone, iPad y Mac). Por eso compró la ESP32 y armó Izkito."
+      ],
       "problem": [
         "Mientras trabaja en la Mac, revisar el calendario, los mensajes, los pendientes u otros datos obliga a cambiar de ventana. Izkito pone esa información en una pantalla aparte, silenciosa, que se lee de reojo, sin tener que deslizar ni desbloquear nada. Durante un Pomodoro reduce la pantalla a una cara y un borde que muestra el progreso, para no distraer.",
         "Usa la placa que Nicolas ya tenía, sin soldar. No tiene parlante: todo el feedback es visual. La mayor parte del procesamiento y de las integraciones corre en local, en la Mac o en la placa."

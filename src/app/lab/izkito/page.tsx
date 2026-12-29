@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { IzkitoCase } from '@/components/lab/IzkitoCase';
-import { IZKITO_IMAGES } from '@/lib/izkito';
+import { IZKITO_IMAGES, izkitoSrc } from '@/lib/izkito';
 import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: '/lab/izkito',
     locale,
     image: {
-      url: IZKITO_IMAGES.cover.src,
+      url: izkitoSrc(IZKITO_IMAGES.cover, locale),
       width: IZKITO_IMAGES.cover.width,
       height: IZKITO_IMAGES.cover.height,
       alt: tCase('coverAlt'),

@@ -145,7 +145,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               ? 'col 1–6 · 4:3 · patient mobile view'
               : 'col 1–6 · aspect: 4/3 · bg: #232323'
           }
-          noteClassName="hidden lg:block"
+          noteMobile={
+            project.gallery ? 'col 1–4 · 4:3 · bg: #232323' : undefined
+          }
+          noteClassName={project.gallery ? undefined : 'hidden lg:block'}
           src={project.gallery?.patient.src}
           caption={
             project.gallery ? 'kinecta-patient-mobile.png' : undefined
@@ -168,7 +171,10 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               ? 'col 8–12 · 4:3 · +80 · plan builder UI'
               : 'col 8–12 · aspect: 4/3 · +80'
           }
-          noteClassName="hidden lg:block"
+          noteMobile={
+            project.gallery ? 'col 1–4 · 4:3 · bg: #232323' : undefined
+          }
+          noteClassName={project.gallery ? undefined : 'hidden lg:block'}
           src={project.gallery?.plan.src}
           alt={
             tCase.has('galleryPlanAlt')

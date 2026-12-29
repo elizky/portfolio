@@ -278,9 +278,12 @@
       "outcome": "Used by the group. No public URL."
     },
     "izkito": {
-      "subtitle": "Izkito is a personal desktop companion built on a Waveshare ESP32-S3 touchscreen board and permanently connected to a MacBook Pro over USB-C. It automatically rotates between an animated face and glanceable widgets — next meeting, notifications, reminders, weather and the MEP dollar rate — and adapts to context with a focus timer, meeting alerts and a now-playing screen. A local web panel on the Mac includes a visual face editor, so changes don't require reflashing the firmware. Nicolas Gonzalez started it in August 2026 as a personal voice assistant and refined it into a simpler, screen-first tool for everyday work.",
+      "subtitle": "A USB-C desktop companion that shows Fantasmita’s visual states and glanceable data.",
       "role": "Product, design & iteration",
-      "context": "Nicolas wanted an assistant of his own because Alexa was not enough: he needed to capture reminders, look things up, and keep notes and reminders inside the Apple ecosystem — iPhone, iPad and Mac. That is why he bought the ESP32 and built Izkito.",
+      "context": [
+        "Izkito is a personal desktop companion built on a Waveshare ESP32-S3-Touch-LCD-1.83 and permanently connected to a MacBook Pro over USB-C. It automatically rotates between an animated face and glanceable widgets — next meeting, notifications, reminders, weather and the MEP dollar rate — and adapts to context with a focus timer, meeting alerts and a now-playing screen. A local web panel on the Mac includes a visual face editor, so changes don't require reflashing the firmware. Nicolas Gonzalez started it in August 2026 as a personal voice assistant and refined it into a simpler, screen-first tool for everyday work.",
+        "Nicolas wanted an assistant of his own because Alexa was not enough: he needed to capture reminders, look things up, and keep notes and reminders inside the Apple ecosystem — iPhone, iPad and Mac. That is why he bought the ESP32 and built Izkito."
+      ],
       "problem": [
         "While working on the Mac, checking the calendar, messages, reminders or other data means leaving the current window. Izkito puts that information on a separate, silent screen that can be read at a glance — no swipe, no unlock. During a Pomodoro the board reduces to a face and a rim that shows elapsed time, so it does not distract.",
         "The product stays on the board he already had, with no soldering. There is no speaker, so all feedback is visual. Most processing and integrations run locally on the Mac or on the board."

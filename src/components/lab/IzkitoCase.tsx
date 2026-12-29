@@ -1,17 +1,24 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   IZKITO_ACCENT,
   IZKITO_HARDWARE,
   IZKITO_IMAGES,
   IZKITO_STACK,
   IZKITO_YEAR,
+  izkitoSrc,
   type IzkitoImage,
 } from '@/lib/izkito';
 import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+
+const SIZES_FULL = '(min-width: 1280px) 1080px, 100vw';
+const SIZES_LEFT = '(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw';
+const SIZES_RIGHT =
+  '(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw';
+const NOTE_MOBILE = 'col 1–4 · contain · bg: #232323';
 
 const CHAPTER = {
   context: '01 · CONTEXT',
@@ -63,9 +70,12 @@ function Chapter({
 }
 
 export function IzkitoCase() {
+  const locale = useLocale();
   const tLab = useTranslations('lab');
   const tWork = useTranslations('work');
   const tCase = useTranslations('cases.izkito');
+  const context = tCase.raw('context');
+  const contextParas = Array.isArray(context) ? context : [context];
   const built = tCase.raw('built') as string[];
   const timeline = tCase.raw('timeline') as { when: string; body: string }[];
   const challenges = tCase.raw('challenges') as {
@@ -136,26 +146,31 @@ export function IzkitoCase() {
           label={tCase('coverAlt')}
           className="col-span-4 lg:col-span-12"
           ratio={ratio(IZKITO_IMAGES.cover)}
-          src={IZKITO_IMAGES.cover.src}
+          src={izkitoSrc(IZKITO_IMAGES.cover, locale)}
           alt={tCase('coverAlt')}
           legend={tCase('coverCaption')}
           fit="contain"
-          sizes="100vw"
+          sizes={SIZES_FULL}
           priority
         />
         <Bp
           from="lg"
-          m="col 1–4 · contain · bg: #0B0B0B"
-          d="col 1–12 · contain · bg: #0B0B0B"
+          m="col 1–4 · contain · bg: #232323"
+          d="col 1–12 · contain · bg: #232323"
           className="col-span-4 mt-2"
         />
       </div>
 
       <div className="mt-14 space-y-12 md:mt-20 md:space-y-16">
         <Chapter cota={CHAPTER.context} title={tWork('context')}>
-          <p className="text-[16px] leading-[1.6] text-fg-muted">
-            {tCase('context')}
-          </p>
+          {contextParas.map((paragraph: string) => (
+            <p
+              key={paragraph.slice(0, 32)}
+              className="mt-4 text-[16px] leading-[1.6] text-fg-muted first:mt-0"
+            >
+              {paragraph}
+            </p>
+          ))}
         </Chapter>
         <Chapter cota={CHAPTER.problem} title={tWork('problem')}>
           {(tCase.raw('problem') as string[]).map((paragraph) => (
@@ -194,11 +209,11 @@ export function IzkitoCase() {
           label={tCase('architectureAlt')}
           className="col-span-4 lg:col-span-12"
           ratio={ratio(IZKITO_IMAGES.architecture)}
-          src={IZKITO_IMAGES.architecture.src}
+          src={izkitoSrc(IZKITO_IMAGES.architecture, locale)}
           alt={tCase('architectureAlt')}
           legend={tCase('architectureCaption')}
           fit="contain"
-          sizes="100vw"
+          sizes={SIZES_FULL}
         />
         <Bp
           from="lg"
@@ -229,8 +244,9 @@ export function IzkitoCase() {
           className="col-span-4 lg:col-span-6"
           ratio={ratio(IZKITO_IMAGES.processV1)}
           note="col 1–6 · V1 mockup · contain"
-          noteClassName="hidden lg:block"
-          src={IZKITO_IMAGES.processV1.src}
+          noteMobile={NOTE_MOBILE}
+          src={izkitoSrc(IZKITO_IMAGES.processV1, locale)}
+          sizes={SIZES_LEFT}
           alt={tCase('processV1Alt')}
           legend={tCase('processV1Caption')}
           fit="contain"
@@ -243,8 +259,9 @@ export function IzkitoCase() {
           className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
           ratio={ratio(IZKITO_IMAGES.processV2)}
           note="col 8–12 · V2 mockup · +80"
-          noteClassName="hidden lg:block"
-          src={IZKITO_IMAGES.processV2.src}
+          noteMobile={NOTE_MOBILE}
+          src={izkitoSrc(IZKITO_IMAGES.processV2, locale)}
+          sizes={SIZES_RIGHT}
           alt={tCase('processV2Alt')}
           legend={tCase('processV2Caption')}
           fit="contain"
@@ -274,8 +291,9 @@ export function IzkitoCase() {
           className="col-span-4 lg:col-span-6"
           ratio={ratio(IZKITO_IMAGES.editor)}
           note="col 1–6 · editor render · contain"
-          noteClassName="hidden lg:block"
-          src={IZKITO_IMAGES.editor.src}
+          noteMobile={NOTE_MOBILE}
+          src={izkitoSrc(IZKITO_IMAGES.editor, locale)}
+          sizes={SIZES_LEFT}
           alt={tCase('galleryEditorAlt')}
           legend={tCase('galleryEditorCaption')}
           fit="contain"
@@ -288,8 +306,9 @@ export function IzkitoCase() {
           className="col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-20"
           ratio={ratio(IZKITO_IMAGES.shapes)}
           note="col 8–12 · shapes render · +80"
-          noteClassName="hidden lg:block"
-          src={IZKITO_IMAGES.shapes.src}
+          noteMobile={NOTE_MOBILE}
+          src={izkitoSrc(IZKITO_IMAGES.shapes, locale)}
+          sizes={SIZES_RIGHT}
           alt={tCase('galleryShapesAlt')}
           legend={tCase('galleryShapesCaption')}
           fit="contain"
@@ -299,12 +318,12 @@ export function IzkitoCase() {
           className="col-span-4 lg:col-span-12"
           ratio={ratio(IZKITO_IMAGES.panel)}
           note="col 1–12 · panel render · contain"
-          noteClassName="hidden lg:block"
-          src={IZKITO_IMAGES.panel.src}
+          noteMobile={NOTE_MOBILE}
+          src={izkitoSrc(IZKITO_IMAGES.panel, locale)}
           alt={tCase('galleryPanelAlt')}
           legend={tCase('galleryPanelCaption')}
           fit="contain"
-          sizes="100vw"
+          sizes={SIZES_FULL}
         />
       </div>
 

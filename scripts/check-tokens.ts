@@ -175,6 +175,8 @@ const en = JSON.parse(
     kinecta: { subtitle: string };
     izkito: {
       role: string;
+      subtitle: string;
+      context: string | string[];
       coverCaption: string;
       processV1Caption: string;
       processV2Caption: string;
@@ -210,6 +212,8 @@ const es = JSON.parse(
     kinecta: { subtitle: string };
     izkito: {
       role: string;
+      subtitle: string;
+      context: string | string[];
       coverCaption: string;
       processV1Caption: string;
       processV2Caption: string;
@@ -382,8 +386,14 @@ assert.equal(labExplorer.includes('data-view="gallery"'), true);
 assert.equal(labExplorer.includes('data-view="list"'), true);
 assert.equal(labExplorer.includes("ready && 'is-ready'"), true);
 assert.equal(labExplorer.includes('setReady(true)'), true);
-assert.equal(labExplorer.includes("aria-pressed={view === 'gallery'}"), true);
-assert.equal(labExplorer.includes("aria-pressed={view === 'list'}"), true);
+assert.equal(
+  labExplorer.includes("aria-pressed={ready ? view === 'gallery' : undefined}"),
+  true,
+);
+assert.equal(
+  labExplorer.includes("aria-pressed={ready ? view === 'list' : undefined}"),
+  true,
+);
 assert.match(
   css,
   /html:not\(\[data-lab-view='list'\]\) \.lab-toggle\[data-view='gallery'\]/,
@@ -410,7 +420,12 @@ assert.equal(header.includes('pendingHash'), true);
 assert.equal(labExplorer.includes('display: flex · gap: 8px 20px'), true);
 assert.equal(css.includes('a.cta-dash:active'), true);
 assert.equal(css.includes('border: 1px solid var(--line)'), true);
-assert.equal(css.includes('.lab-thumb:hover'), true);
+assert.equal(css.includes('.lab-thumb:hover'), false);
+assert.equal(css.includes('a.lab-card:hover .lab-thumb'), true);
+assert.equal(css.includes('a.lab-row:hover .lab-thumb'), true);
+assert.match(css, /\.media-slot--matte \{[\s\S]*background: #232323/);
+assert.equal(css.includes('width: calc(100% - 24px)'), true);
+assert.equal(css.includes('height: calc(100% - 24px)'), true);
 assert.equal(/\.lab-thumb \{[^}]*box-shadow/.test(css), false);
 assert.equal(existsSync(new URL('../public/images/work/kinecta.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/kinecta-hero.png', import.meta.url)), true);
@@ -458,7 +473,8 @@ const pkg = JSON.parse(
 assert.equal(pkg.version, '0.6.0');
 
 assert.equal(IZKITO_YEAR, '2026');
-assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83 touch LCD');
+assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83');
+assert.equal(IZKITO_HARDWARE.endsWith('touch LCD'), false);
 assert.equal(IZKITO_HARDWARE.toLowerCase().includes('oled'), false);
 assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-pantallas.webp', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-editor-caras.webp', import.meta.url)), true);
@@ -468,6 +484,14 @@ assert.equal(existsSync(new URL('../public/images/lab/izkito/diagrama-arquitectu
 assert.equal(existsSync(new URL('../public/images/lab/izkito/diseno-v1-16-estados.webp', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/lab/izkito/diseno-v2-pantallas.webp', import.meta.url)), true);
 assert.equal(IZKITO_IMAGES.cover.src, '/images/lab/izkito/render-v2-pantallas.webp');
+assert.equal(IZKITO_IMAGES.cover.srcEn, '/images/lab/izkito/render-v2-pantallas-en.webp');
+assert.equal(IZKITO_IMAGES.cover.width, 2240);
+assert.equal(IZKITO_IMAGES.architecture.width, 3000);
+assert.equal(IZKITO_IMAGES.architecture.height, 1572);
+assert.equal(IZKITO_IMAGES.panel.width, 2800);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-pantallas-en.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/diagrama-arquitectura-en.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-panel-web-en.webp', import.meta.url)), true);
 
 const izkitoCase = readFileSync(
   new URL('../src/components/lab/IzkitoCase.tsx', import.meta.url),
@@ -501,5 +525,15 @@ assert.equal(es.cases.izkito.built.some((p: string) => p.includes('Concentració
 assert.equal('progress' in en.cases.izkito, false);
 assert.equal('progress' in es.cases.izkito, false);
 assert.equal(mediaSlot.includes('legend'), true);
+assert.equal(mediaSlot.includes('noteMobile'), true);
+assert.equal(izkitoCase.includes('NOTE_MOBILE'), true);
+assert.equal(izkitoCase.includes('izkitoSrc'), true);
+assert.equal(izkitoCase.includes('bg: #232323'), true);
+assert.equal(izkitoCase.includes('#0B0B0B'), false);
+assert.equal(Array.isArray(en.cases.izkito.context), true);
+assert.equal(Array.isArray(es.cases.izkito.context), true);
+assert.equal(en.cases.izkito.subtitle.includes('USB-C'), true);
+assert.ok(en.cases.izkito.subtitle.length < 140);
+assert.ok(es.cases.izkito.subtitle.length < 160);
 
 console.log('design-tokens check ok');

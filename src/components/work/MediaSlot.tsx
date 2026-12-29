@@ -7,6 +7,7 @@ export function MediaSlot({
   className,
   ratio = '16 / 10',
   note,
+  noteMobile,
   noteClassName,
   caption,
   legend,
@@ -21,6 +22,7 @@ export function MediaSlot({
   className?: string;
   ratio?: string;
   note?: string;
+  noteMobile?: string;
   noteClassName?: string;
   caption?: string;
   legend?: string;
@@ -79,8 +81,16 @@ export function MediaSlot({
 
   return (
     <div className={cn('min-w-0', className)}>
+      {noteMobile ? (
+        <BlueprintNote className="mb-2 block lg:hidden">{noteMobile}</BlueprintNote>
+      ) : null}
       {note ? (
-        <BlueprintNote className={cn('mb-2 block', noteClassName)}>
+        <BlueprintNote
+          className={cn(
+            'mb-2 block',
+            noteMobile ? 'hidden lg:block' : noteClassName,
+          )}
+        >
           {note}
         </BlueprintNote>
       ) : null}

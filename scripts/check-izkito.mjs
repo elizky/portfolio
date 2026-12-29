@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readdirSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
@@ -13,6 +15,44 @@ const VIEWPORTS = [
 const LOCALES = ['en', 'es'];
 
 const browser = await chromium.launch({ headless: true });
+
+{
+  const context = await browser.newContext();
+  await context.addInitScript(() => {
+    localStorage.setItem('izky-lab-view', 'list');
+  });
+  const page = await context.newPage();
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (route.request().resourceType() === 'script' && url.includes('/_next/')) {
+      return route.abort();
+    }
+    return route.continue();
+  });
+  await page.goto(`${BASE}/lab`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.lab-toggle[data-view="list"]', { state: 'attached' });
+  const first = await page.evaluate(() => {
+    const g = document.querySelector('.lab-toggle[data-view="gallery"]');
+    const l = document.querySelector('.lab-toggle[data-view="list"]');
+    const gs = getComputedStyle(g);
+    const ls = getComputedStyle(l);
+    return {
+      html: document.documentElement.getAttribute('data-lab-view'),
+      galleryPressed: g.getAttribute('aria-pressed'),
+      listPressed: l.getAttribute('aria-pressed'),
+      listBg: ls.backgroundColor,
+      galleryColor: gs.color,
+      ready: document.querySelector('.lab-view-switch')?.classList.contains('is-ready') ?? false,
+    };
+  });
+  assert.equal(first.html, 'list', `first-frame data-lab-view ${JSON.stringify(first)}`);
+  assert.equal(first.galleryPressed, null, `first-frame gallery aria-pressed ${JSON.stringify(first)}`);
+  assert.equal(first.listPressed, null, `first-frame list aria-pressed ${JSON.stringify(first)}`);
+  assert.equal(first.ready, false);
+  assert.equal(first.listBg, 'rgb(35, 35, 35)');
+  assert.equal(first.galleryColor, 'rgb(155, 155, 155)');
+  await context.close();
+}
 
 function cookie(locale) {
   return {
@@ -102,6 +142,76 @@ async function assertNotes(page, label) {
   );
 }
 
+const OCR_DIR = '/tmp/izkito-ocr-published';
+mkdirSync(OCR_DIR, { recursive: true });
+const published = readdirSync('public/images/lab/izkito').filter((f) =>
+  f.endsWith('.webp'),
+);
+assert.ok(published.length >= 14, `expected ES+EN webps, got ${published.length}`);
+for (const file of published) {
+  const png = `${OCR_DIR}/${file}.png`;
+  execFileSync('python3', [
+    '-c',
+    `from PIL import Image; Image.open('public/images/lab/izkito/${file}').save('${png}')`,
+  ]);
+  const text = execFileSync(
+    'tesseract',
+    [png, 'stdout', '-l', 'eng+spa', '--psm', '6'],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+  );
+  assert.equal(
+    text.includes('17420'),
+    false,
+    `${file} OCR still has 17420:\n${text}`,
+  );
+  assert.equal(
+    text.includes('127.0.0.1'),
+    false,
+    `${file} OCR still has 127.0.0.1:\n${text}`,
+  );
+  assert.equal(
+    /en desarrollo/i.test(text),
+    false,
+    `${file} OCR still has En desarrollo:\n${text}`,
+  );
+}
+
+async function assertPaddedNotCropped(page, label) {
+  const hits = await page.evaluate(() => {
+    const bad = [];
+    for (const media of document.querySelectorAll('.media-slot-media--padded')) {
+      const slot = media.closest('.media-slot');
+      if (!slot) continue;
+      const m = media.getBoundingClientRect();
+      const s = slot.getBoundingClientRect();
+      if (m.right > s.right + 0.5 || m.bottom > s.bottom + 0.5) {
+        bad.push({ right: m.right, slotRight: s.right, bottom: m.bottom, slotBottom: s.bottom });
+      }
+      const pad = m.left - s.left;
+      if (pad < 11 || pad > 13) {
+        bad.push({ pad });
+      }
+    }
+    return bad;
+  });
+  assert.equal(hits.length, 0, `${label}: padded crop ${JSON.stringify(hits)}`);
+}
+
+async function assertMobileNotes(page, label) {
+  const visible = await page.evaluate(() =>
+    [...document.querySelectorAll('.bp-note')]
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      })
+      .map((el) => el.textContent ?? ''),
+  );
+  assert.ok(
+    visible.some((t) => t.includes('col 1–4') && t.includes('bg: #232323')),
+    `${label}: missing mobile media cota ${JSON.stringify(visible)}`,
+  );
+}
+
 const IGNORE = /speed-insights|umami\.is|cloud\.umami/;
 
 async function consoleErrors(page) {
@@ -131,6 +241,13 @@ for (const locale of LOCALES) {
     await assertImages(page, `${label} /lab/izkito`);
     await assertNoOverflow(page, `${label} /lab/izkito`);
     await assertNotes(page, `${label} /lab/izkito`);
+    await assertPaddedNotCropped(page, `${label} /lab/izkito`);
+    if (viewport.width < 1024) {
+      await assertMobileNotes(page, `${label} /lab/izkito`);
+      await page.goto(`${BASE}/work/kinecta`, { waitUntil: 'networkidle' });
+      await assertMobileNotes(page, `${label} /work/kinecta`);
+      await assertNoOverflow(page, `${label} /work/kinecta`);
+    }
     assert.equal(errors.length, 0, `${label} /lab/izkito console: ${errors}`);
 
     const body = (await page.locator('body').innerText()).toLowerCase();
@@ -150,6 +267,16 @@ for (const locale of LOCALES) {
     const listName = locale === 'es' ? 'Lista' : 'List';
 
     await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
+    const hoverTargets = await page.evaluate(() => {
+      const card = document.querySelector('a.lab-card[href="/lab/izkito"] .lab-thumb');
+      const dead = document.querySelector('article.lab-card .lab-thumb');
+      return {
+        linked: Boolean(card),
+        dead: Boolean(dead),
+      };
+    });
+    assert.equal(hoverTargets.linked, true, `${label}: linked lab thumb missing`);
+    assert.equal(hoverTargets.dead, true, `${label}: unlinked lab thumb missing`);
     await page.getByRole('tab', { name: locale === 'es' ? 'Todos' : 'All' }).click();
     await page.getByRole('button', { name: galleryName }).click();
     const galleryCard = page.locator('a.lab-card[href="/lab/izkito"]');
