@@ -1,0 +1,244 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
+const SPOTIFY = 'https://open.spotify.com/artist/1TLNdNsxQmjBxwRsIZECVG';
+const YT_MUSIC = 'https://www.youtube.com/@izkymusica';
+const YT_VLOGS = 'https://www.youtube.com/@soyelizky';
+const VIEWPORTS = [
+  { width: 360, height: 780 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1280, height: 800 },
+  { width: 1440, height: 900 },
+];
+const LOCALES = ['en', 'es'];
+const IGNORE = /speed-insights|umami\.is|cloud\.umami/;
+
+function cookie(locale) {
+  return { name: 'NEXT_LOCALE', value: locale, url: BASE };
+}
+
+async function assertNoOverflow(page, label) {
+  const { inner, scroll } = await page.evaluate(() => ({
+    inner: window.innerWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  assert.ok(
+    scroll <= inner + 1,
+    `${label}: scrollWidth ${scroll} > innerWidth ${inner}`,
+  );
+}
+
+async function consoleErrors(page) {
+  const errors = [];
+  page.on('response', (res) => {
+    if (res.status() >= 400 && !IGNORE.test(res.url())) {
+      errors.push(`${res.status()} ${res.url()}`);
+    }
+  });
+  page.on('pageerror', (err) => {
+    if (!IGNORE.test(String(err))) errors.push(String(err));
+  });
+  return errors;
+}
+
+function hrefOf(el, attr = 'href') {
+  return el.evaluate((node, key) => node.getAttribute(key), attr);
+}
+
+const browser = await chromium.launch({ headless: true });
+
+for (const locale of LOCALES) {
+  for (const viewport of VIEWPORTS) {
+    const context = await browser.newContext({
+      viewport,
+      hasTouch: viewport.width < 768,
+    });
+    await context.route(/youtube\.com|spotify\.com/, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'text/html',
+        body: '<html>ok</html>',
+      }),
+    );
+    await context.addCookies([cookie(locale)]);
+    const page = await context.newPage();
+    const errors = await consoleErrors(page);
+    const label = `${locale} ${viewport.width}`;
+    const galleryName = locale === 'es' ? 'Galería' : 'Gallery';
+    const listName = locale === 'es' ? 'Lista' : 'List';
+
+    await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
+    await page.getByRole('tab', { name: locale === 'es' ? 'Todos' : 'All' }).click();
+    await page.getByRole('button', { name: galleryName }).click();
+
+    const nested = await page.evaluate(() => document.querySelectorAll('a a').length);
+    assert.equal(nested, 0, `${label} gallery nested <a>`);
+
+    const vlogsCard = page.locator(`a.lab-card[href="${YT_VLOGS}"]`);
+    const drawingsCard = page.locator('a.lab-card[href="/lab/drawings"]');
+    const dsCard = page.locator('a.lab-card[href="/lab/design-system"]');
+    const musicCard = page.locator('.lab-card--ext .lab-stretched');
+    const musicYt = page.locator(`.lab-card--ext .dest-secondary[href="${YT_MUSIC}"]`);
+    assert.equal(await vlogsCard.count(), 1, `${label} gallery vlogs`);
+    assert.equal(await drawingsCard.count(), 1, `${label} gallery drawings`);
+    assert.equal(await dsCard.count(), 1, `${label} gallery design system`);
+    assert.equal(await musicCard.count(), 1, `${label} gallery music`);
+    assert.equal(await hrefOf(musicCard), SPOTIFY, `${label} gallery music href`);
+    assert.equal(await musicCard.getAttribute('target'), '_blank');
+    assert.match(await musicCard.getAttribute('rel') ?? '', /noopener/);
+    assert.equal(await vlogsCard.getAttribute('target'), '_blank');
+    assert.match(await vlogsCard.getAttribute('rel') ?? '', /noopener/);
+    assert.equal(await musicYt.count(), 1, `${label} gallery music youtube`);
+    assert.equal(await musicYt.getAttribute('target'), '_blank');
+    assert.match(await musicYt.getAttribute('rel') ?? '', /noopener/);
+
+    await drawingsCard.first().click();
+    await page.waitForURL('**/lab/drawings');
+    assert.match(page.url(), /\/lab\/drawings$/);
+
+    await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
+    await page.getByRole('button', { name: listName }).click();
+    assert.equal(
+      await page.evaluate(() => document.querySelectorAll('a a').length),
+      0,
+      `${label} list nested <a>`,
+    );
+
+    const vlogsRow = page.locator(`a.lab-row[href="${YT_VLOGS}"]`);
+    const drawingsRow = page.locator('a.lab-row[href="/lab/drawings"]');
+    const dsRow = page.locator('a.lab-row[href="/lab/design-system"]');
+    const musicRow = page.locator('.lab-row--ext .lab-stretched');
+    const musicRowYt = page.locator(`.lab-row--ext .dest-secondary[href="${YT_MUSIC}"]`);
+    assert.equal(await vlogsRow.count(), 1, `${label} list vlogs`);
+    assert.equal(await drawingsRow.count(), 1, `${label} list drawings`);
+    assert.equal(await dsRow.count(), 1, `${label} list design system`);
+    assert.equal(await musicRow.count(), 1, `${label} list music`);
+    assert.equal(await hrefOf(musicRow), SPOTIFY);
+    assert.equal(await musicRow.getAttribute('target'), '_blank');
+    assert.match(await musicRow.getAttribute('rel') ?? '', /noopener/);
+    assert.equal(await musicRowYt.count(), 1, `${label} list music youtube`);
+    assert.equal(await hrefOf(musicRowYt), YT_MUSIC);
+    const cursor = await drawingsRow.first().evaluate((el) => getComputedStyle(el).cursor);
+    assert.equal(cursor, 'pointer', `${label} drawings row cursor`);
+
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      musicRowYt.click(),
+    ]);
+    assert.match(popup.url(), /izkymusica/, `${label} secondary youtube`);
+    assert.equal(popup.url().includes('spotify'), false, `${label} secondary not spotify`);
+    await popup.close();
+
+    await drawingsRow.first().click();
+    await page.waitForURL('**/lab/drawings');
+
+    await page.goto(`${BASE}/lab/drawings`, { waitUntil: 'networkidle' });
+    const empty = page.locator('.dr-empty-frame');
+    assert.equal(await empty.count(), 1, `${label} empty state`);
+    assert.equal(await page.locator('.drawing-btn').count(), 0, `${label} no production drawings`);
+    const emptyTitle = locale === 'es' ? 'Todavía no hay dibujos' : 'No drawings yet';
+    assert.equal(await page.locator('.dr-empty-title').innerText(), emptyTitle);
+    await assertNoOverflow(page, `${label} /lab/drawings empty`);
+    assert.equal(errors.length, 0, `${label} console: ${errors}`);
+
+    await context.close();
+  }
+}
+
+{
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addCookies([cookie('en')]);
+  const page = await context.newPage();
+  const errors = await consoleErrors(page);
+  await page.goto(`${BASE}/lab/drawings?fixture=1`, { waitUntil: 'networkidle' });
+  const figures = page.locator('.drawing');
+  assert.equal(await figures.count(), 11, 'fixture count');
+  const spans = await figures.evaluateAll((nodes) =>
+    nodes.map((el) => Number(el.getAttribute('data-span-lg'))),
+  );
+  assert.deepEqual(spans, [3, 6, 3, 6, 3, 3, 6, 3, 6, 3, 3]);
+  const widths = await page.locator('.drawing-frame').evaluateAll((nodes) =>
+    nodes.map((el) => Math.round(el.getBoundingClientRect().width)),
+  );
+  assert.ok(Math.abs(widths[0] - 252) <= 2, `span3 width ${widths[0]}`);
+  assert.ok(Math.abs(widths[1] - 528) <= 2, `span6 width ${widths[1]}`);
+
+  await page.locator('.drawing-btn').nth(1).click();
+  const dialog = page.locator('[role="dialog"]');
+  await dialog.waitFor({ state: 'visible' });
+  assert.equal(await dialog.getAttribute('data-lb-index'), '1');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  const focused = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
+  assert.match(focused ?? '', /Ejemplo 02/);
+
+  await page.locator('.drawing-btn').first().click();
+  await dialog.waitFor({ state: 'visible' });
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await dialog.getAttribute('data-lb-index'), '1');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await dialog.getAttribute('data-lb-index'), '0');
+
+  await page.locator('[data-lb-close]').focus();
+  for (let i = 0; i < 6; i += 1) await page.keyboard.press('Tab');
+  const trapped = await page.evaluate(() => {
+    const root = document.querySelector('[role="dialog"]');
+    return Boolean(root && root.contains(document.activeElement));
+  });
+  assert.equal(trapped, true, 'focus trapped');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  assert.equal(errors.length, 0, `fixture 1440 console: ${errors}`);
+  await context.close();
+}
+
+{
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  });
+  await context.addCookies([cookie('en')]);
+  const page = await context.newPage();
+  await page.goto(`${BASE}/lab/drawings?fixture=1`, { waitUntil: 'networkidle' });
+  const sm = await page.locator('.drawing').evaluateAll((nodes) =>
+    nodes.map((el) => Number(el.getAttribute('data-span-sm'))),
+  );
+  assert.deepEqual(sm, [2, 4, 2, 4, 2, 2, 4, 2, 4, 2, 2]);
+  await page.locator('.drawing-btn').first().click();
+  const dialog = page.locator('[role="dialog"]');
+  await dialog.waitFor({ state: 'visible' });
+  const box = await page.locator('.lb-img').boundingBox();
+  assert.ok(box, 'lightbox image box');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 80, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(80);
+  assert.equal(await dialog.getAttribute('data-lb-index'), '1');
+  await page.keyboard.press('Escape');
+  await context.close();
+}
+
+{
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+  });
+  await context.addCookies([cookie('en')]);
+  const page = await context.newPage();
+  await page.goto(`${BASE}/lab/drawings?fixture=1`, { waitUntil: 'networkidle' });
+  await page.locator('.drawing-btn').first().click();
+  const dialog = page.locator('[role="dialog"]');
+  await dialog.waitFor({ state: 'visible' });
+  const transform = await page.locator('.lb-img').evaluate((el) => getComputedStyle(el).transform);
+  assert.ok(transform === 'none' || transform === 'matrix(1, 0, 0, 1, 0, 0)', transform);
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  await context.close();
+}
+
+await browser.close();
+console.log('por-008 check ok');

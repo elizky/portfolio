@@ -3,7 +3,19 @@ import { existsSync, readFileSync } from 'node:fs';
 import { designTokens } from '../src/lib/design-tokens.ts';
 import { CV_PDF_HREF, NAV_ITEMS } from '../src/lib/nav.ts';
 import { SITE_EMAIL, SITE_ORIGIN, SOCIAL_LINKS } from '../src/lib/site.ts';
-import { LAB_GALLERY, LAB_ITEMS } from '../src/lib/lab.ts';
+import {
+  LAB_GALLERY,
+  LAB_ITEMS,
+  SPOTIFY_ISKI,
+  YOUTUBE_ISKI,
+  YOUTUBE_VLOGS,
+} from '../src/lib/lab.ts';
+import {
+  DRAWINGS,
+  drawingSpan,
+  ratioLabel,
+  validateDrawingList,
+} from '../src/lib/drawings.ts';
 import { getWork, WORK, WORK_SLUGS } from '../src/lib/work.ts';
 
 assert.equal(designTokens.colors.dark.bg, '#1C1C1C');
@@ -96,7 +108,22 @@ assert.deepEqual(
   ['izkito', 'vlogs', 'music', 'drawings', 'designSystem'],
 );
 assert.equal(LAB_ITEMS[0].id, 'izkito');
+assert.equal(LAB_ITEMS[1].href, YOUTUBE_VLOGS);
+assert.equal(LAB_ITEMS[2].href, SPOTIFY_ISKI);
+assert.equal(LAB_ITEMS[2].links[0]?.href, YOUTUBE_ISKI);
+assert.equal(LAB_ITEMS[3].href, '/lab/drawings');
 assert.equal(LAB_ITEMS[4].href, '/lab/design-system');
+assert.equal(SPOTIFY_ISKI.includes('?'), false);
+assert.equal(YOUTUBE_ISKI, 'https://www.youtube.com/@izkymusica');
+assert.equal(YOUTUBE_VLOGS, 'https://www.youtube.com/@soyelizky');
+assert.equal(DRAWINGS.length, 0);
+validateDrawingList(DRAWINGS);
+assert.deepEqual(drawingSpan(900, 1200), { lg: 3, sm: 2 });
+assert.deepEqual(drawingSpan(1000, 1000), { lg: 3, sm: 2 });
+assert.deepEqual(drawingSpan(1600, 900), { lg: 6, sm: 4 });
+assert.deepEqual(drawingSpan(1200, 900), { lg: 6, sm: 4 });
+assert.equal(ratioLabel(1600, 900), '16:9');
+assert.equal(ratioLabel(900, 1200), '3:4');
 assert.equal(LAB_GALLERY.izkito.className.includes('col-span-6'), true);
 assert.equal(LAB_GALLERY.vlogs.className.includes('col-start-8'), true);
 assert.equal(LAB_GALLERY.music.className.includes('col-span-4'), true);
@@ -147,7 +174,9 @@ const en = JSON.parse(
     vlogs: { name: string };
     music: { name: string };
     drawings: { name: string };
+    hit: { music: string; vlogs: string };
   };
+  drawings: { emptyTitle: string };
   contact: { lead: string; downloadCv: string };
   hero: {
     copyEmail: string;
@@ -172,7 +201,9 @@ const es = JSON.parse(
     vlogs: { name: string };
     music: { name: string };
     drawings: { name: string };
+    hit: { music: string; vlogs: string };
   };
+  drawings: { emptyTitle: string };
   contact: { lead: string; downloadCv: string };
   hero: {
     copyEmail: string;
@@ -387,7 +418,10 @@ assert.equal(header.includes('pendingHash'), true);
 assert.equal(labExplorer.includes('display: flex · gap: 8px 20px'), true);
 assert.equal(css.includes('a.cta-dash:active'), true);
 assert.equal(css.includes('border: 1px solid var(--line)'), true);
-assert.equal(css.includes('.lab-thumb:hover'), true);
+assert.equal(css.includes('.lab-thumb:hover'), false);
+assert.equal(css.includes('a.lab-card:hover .lab-thumb'), true);
+assert.equal(css.includes('a.lab-row:hover .lab-thumb'), true);
+assert.equal(css.includes('.lab-stretched::after'), true);
 assert.equal(/\.lab-thumb \{[^}]*box-shadow/.test(css), false);
 assert.equal(existsSync(new URL('../public/images/work/kinecta.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/kinecta-hero.png', import.meta.url)), true);
@@ -426,10 +460,15 @@ assert.equal(sitemap.includes("origin/work'"), false);
 assert.equal(sitemap.includes('${origin}/work`'), false);
 assert.equal(sitemap.includes('/work/${project.slug}'), true);
 assert.equal(sitemap.includes('/lab/design-system'), true);
+assert.equal(sitemap.includes('/lab/drawings'), true);
 
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.6');
+assert.equal(pkg.version, '0.7.0');
+assert.equal(en.drawings.emptyTitle, 'No drawings yet');
+assert.equal(es.drawings.emptyTitle, 'Todavía no hay dibujos');
+assert.equal(en.lab.hit.music, 'Music as Iski — Spotify');
+assert.equal(es.lab.hit.music, 'Música como Iski — Spotify');
 
 console.log('design-tokens check ok');
