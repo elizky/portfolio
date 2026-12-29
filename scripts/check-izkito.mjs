@@ -268,7 +268,7 @@ for (const locale of LOCALES) {
 
     await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
     const hoverTargets = await page.evaluate(() => {
-      const card = document.querySelector('a.lab-card[href="/lab/izkito"] .lab-thumb');
+      const card = document.querySelector('.lab-stretched[href="/lab/izkito"]');
       const dead = document.querySelector('article.lab-card .lab-thumb');
       return {
         linked: Boolean(card),
@@ -276,10 +276,10 @@ for (const locale of LOCALES) {
       };
     });
     assert.equal(hoverTargets.linked, true, `${label}: linked lab thumb missing`);
-    assert.equal(hoverTargets.dead, true, `${label}: unlinked lab thumb missing`);
+    assert.equal(hoverTargets.dead, false, `${label}: leftover unlinked lab card`);
     await page.getByRole('tab', { name: locale === 'es' ? 'Todos' : 'All' }).click();
     await page.getByRole('button', { name: galleryName }).click();
-    const galleryCard = page.locator('a.lab-card[href="/lab/izkito"]');
+    const galleryCard = page.locator('.lab-card .lab-stretched[href="/lab/izkito"]');
     assert.ok((await galleryCard.count()) >= 1, `${label}: gallery card missing`);
     await galleryCard.first().click();
     await page.waitForURL('**/lab/izkito');
@@ -287,7 +287,7 @@ for (const locale of LOCALES) {
 
     await page.goto(`${BASE}/lab`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: listName }).click();
-    const listRow = page.locator('a.lab-row[href="/lab/izkito"]');
+    const listRow = page.locator('.lab-row .lab-stretched[href="/lab/izkito"]');
     assert.ok((await listRow.count()) >= 1, `${label}: list row missing`);
     const cursor = await listRow.first().evaluate((el) => getComputedStyle(el).cursor);
     assert.equal(cursor, 'pointer', `${label}: list row cursor`);

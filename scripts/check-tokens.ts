@@ -12,6 +12,7 @@ import {
 } from '../src/lib/lab.ts';
 import {
   DRAWINGS,
+  allowDrawingsFixture,
   drawingSpan,
   ratioLabel,
   validateDrawingList,
@@ -520,6 +521,40 @@ assert.equal(en.drawings.emptyTitle, 'No drawings yet');
 assert.equal(es.drawings.emptyTitle, 'Todavía no hay dibujos');
 assert.equal(en.lab.hit.music, 'Music as Iski — Spotify');
 assert.equal(es.lab.hit.music, 'Música como Iski — Spotify');
+assert.equal(
+  allowDrawingsFixture({ VERCEL_ENV: 'production', ALLOW_DRAWINGS_FIXTURE: '1' }),
+  false,
+);
+assert.equal(allowDrawingsFixture({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), true);
+assert.equal(allowDrawingsFixture({ NODE_ENV: 'production' }), false);
+assert.equal(allowDrawingsFixture({ NODE_ENV: 'development' }), true);
+assert.equal(
+  allowDrawingsFixture({ NODE_ENV: 'production', ALLOW_DRAWINGS_FIXTURE: '1' }),
+  true,
+);
+assert.equal(
+  labExplorer.includes('primary: <a> on title + ::after · { position: absolute'),
+  true,
+);
+const drawingsUi = readFileSync(
+  new URL('../src/components/lab/Drawings.tsx', import.meta.url),
+  'utf8',
+);
+const loadingUi = readFileSync(
+  new URL('../src/app/lab/drawings/loading.tsx', import.meta.url),
+  'utf8',
+);
+const galleryUi = readFileSync(
+  new URL('../src/components/lab/DrawingsGallery.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(drawingsUi.includes('block md:hidden'), true);
+assert.equal(drawingsUi.includes('hidden md:block lg:hidden'), true);
+assert.equal(drawingsUi.includes('hidden lg:block'), true);
+assert.equal(drawingsUi.includes('lg:flex-row lg:flex-wrap'), true);
+assert.equal(loadingUi.includes('DrawingsHeader'), true);
+assert.equal(galleryUi.includes('onImg'), true);
+assert.equal(galleryUi.includes('SWIPE_DEAD'), true);
 
 assert.equal(IZKITO_YEAR, '2026');
 assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83');

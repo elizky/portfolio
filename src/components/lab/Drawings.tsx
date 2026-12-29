@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+import { BlueprintNote } from '@/components/BlueprintNote';
 import { DrawingsGallery } from '@/components/lab/DrawingsGallery';
 import type { Drawing } from '@/lib/drawings';
 
@@ -8,13 +8,11 @@ function padCount(n: number) {
   return String(n).padStart(2, '0');
 }
 
-export async function Drawings({ drawings }: { drawings: Drawing[] }) {
+export async function DrawingsHeader() {
   const t = await getTranslations('drawings');
   const tLab = await getTranslations('lab');
-  const count = padCount(drawings.length);
-
   return (
-    <div className="lab-page">
+    <>
       <p>
         <Link href="/lab" className="nav-link">
           ← {t('back')}
@@ -43,6 +41,17 @@ export async function Drawings({ drawings }: { drawings: Drawing[] }) {
           </p>
         </div>
       </header>
+    </>
+  );
+}
+
+export async function Drawings({ drawings }: { drawings: Drawing[] }) {
+  const t = await getTranslations('drawings');
+  const count = padCount(drawings.length);
+
+  return (
+    <div className="lab-page">
+      <DrawingsHeader />
 
       <div className="dr-meta">
         <span>{t('count', { n: count })}</span>
@@ -68,20 +77,23 @@ export async function Drawings({ drawings }: { drawings: Drawing[] }) {
       ) : (
         <>
           <div className="mt-8">
-            <Bp
-              from="lg"
-              m="display: grid · grid-template-columns: repeat(4, minmax(0, 1fr)) · column-gap: 14px · row-gap: 40px · align-items: start"
-              d="display: grid · grid-template-columns: repeat(12, minmax(0, 1fr)) · column-gap: 24px · row-gap: 72px · grid-auto-flow: row · align-items: start"
-            />
-            <BlueprintNote className="hidden md:block lg:hidden">
+            <BlueprintNote className="mb-3 block md:hidden">
+              display: grid · grid-template-columns: repeat(4, minmax(0, 1fr)) · column-gap: 14px · row-gap: 40px · align-items: start
+            </BlueprintNote>
+            <BlueprintNote className="mb-3 hidden md:block lg:hidden">
               display: grid · grid-template-columns: repeat(4, minmax(0, 1fr)) · column-gap: 24px · row-gap: 56px · align-items: start
             </BlueprintNote>
-            <BlueprintNote>
-              span by ratio w/h: · ≤ 1.1 → 3 / 2 (portrait, square) · &gt; 1.1 → 6 / 4 (landscape, wide)
+            <BlueprintNote className="mb-3 hidden lg:block">
+              display: grid · grid-template-columns: repeat(12, minmax(0, 1fr)) · column-gap: 24px · row-gap: 72px · grid-auto-flow: row · align-items: start
             </BlueprintNote>
-            <BlueprintNote>
-              button: onClick → open lightbox · :hover → border-color #525252 · :active → scale(0.97)
-            </BlueprintNote>
+            <div className="flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:gap-x-4">
+              <BlueprintNote>
+                span by ratio w/h: · ≤ 1.1 → 3 / 2 (portrait, square) · &gt; 1.1 → 6 / 4 (landscape, wide)
+              </BlueprintNote>
+              <BlueprintNote>
+                button: onClick → open lightbox · :hover → border-color #525252 · :active → scale(0.97)
+              </BlueprintNote>
+            </div>
           </div>
           <DrawingsGallery drawings={drawings} />
           <div className="mt-4">

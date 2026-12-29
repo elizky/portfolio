@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:3000';
@@ -77,12 +78,12 @@ for (const locale of LOCALES) {
     const nested = await page.evaluate(() => document.querySelectorAll('a a').length);
     assert.equal(nested, 0, `${label} gallery nested <a>`);
 
-    const izkitoCard = page.locator('a.lab-card[href="/lab/izkito"]');
-    const vlogsCard = page.locator(`a.lab-card[href="${YT_VLOGS}"]`);
-    const drawingsCard = page.locator('a.lab-card[href="/lab/drawings"]');
-    const dsCard = page.locator('a.lab-card[href="/lab/design-system"]');
-    const musicCard = page.locator('.lab-card--ext .lab-stretched');
-    const musicYt = page.locator(`.lab-card--ext .dest-secondary[href="${YT_MUSIC}"]`);
+    const izkitoCard = page.locator('.lab-card .lab-stretched[href="/lab/izkito"]');
+    const vlogsCard = page.locator(`.lab-card .lab-stretched[href="${YT_VLOGS}"]`);
+    const drawingsCard = page.locator('.lab-card .lab-stretched[href="/lab/drawings"]');
+    const dsCard = page.locator('.lab-card .lab-stretched[href="/lab/design-system"]');
+    const musicCard = page.locator(`.lab-card .lab-stretched[href="${SPOTIFY}"]`);
+    const musicYt = page.locator(`.lab-card .dest-secondary[href="${YT_MUSIC}"]`);
     assert.equal(await izkitoCard.count(), 1, `${label} gallery izkito`);
     assert.equal(await vlogsCard.count(), 1, `${label} gallery vlogs`);
     assert.equal(await drawingsCard.count(), 1, `${label} gallery drawings`);
@@ -109,12 +110,12 @@ for (const locale of LOCALES) {
       `${label} list nested <a>`,
     );
 
-    const izkitoRow = page.locator('a.lab-row[href="/lab/izkito"]');
-    const vlogsRow = page.locator(`a.lab-row[href="${YT_VLOGS}"]`);
-    const drawingsRow = page.locator('a.lab-row[href="/lab/drawings"]');
-    const dsRow = page.locator('a.lab-row[href="/lab/design-system"]');
-    const musicRow = page.locator('.lab-row--ext .lab-stretched');
-    const musicRowYt = page.locator(`.lab-row--ext .dest-secondary[href="${YT_MUSIC}"]`);
+    const izkitoRow = page.locator('.lab-row .lab-stretched[href="/lab/izkito"]');
+    const vlogsRow = page.locator(`.lab-row .lab-stretched[href="${YT_VLOGS}"]`);
+    const drawingsRow = page.locator('.lab-row .lab-stretched[href="/lab/drawings"]');
+    const dsRow = page.locator('.lab-row .lab-stretched[href="/lab/design-system"]');
+    const musicRow = page.locator(`.lab-row .lab-stretched[href="${SPOTIFY}"]`);
+    const musicRowYt = page.locator(`.lab-row .dest-secondary[href="${YT_MUSIC}"]`);
     assert.equal(await izkitoRow.count(), 1, `${label} list izkito`);
     assert.equal(await vlogsRow.count(), 1, `${label} list vlogs`);
     assert.equal(await drawingsRow.count(), 1, `${label} list drawings`);
@@ -125,8 +126,26 @@ for (const locale of LOCALES) {
     assert.match(await musicRow.getAttribute('rel') ?? '', /noopener/);
     assert.equal(await musicRowYt.count(), 1, `${label} list music youtube`);
     assert.equal(await hrefOf(musicRowYt), YT_MUSIC);
-    const cursor = await drawingsRow.first().evaluate((el) => getComputedStyle(el).cursor);
+    const cursor = await page
+      .locator('.lab-row:has(.lab-stretched[href="/lab/drawings"])')
+      .evaluate((el) => getComputedStyle(el).cursor);
     assert.equal(cursor, 'pointer', `${label} drawings row cursor`);
+
+    if (viewport.width === 390) {
+      const overflow = await page.evaluate(() => {
+        const notes = [...document.querySelectorAll('.lab-view-list .bp-note')];
+        return notes.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { right: r.right, text: el.textContent ?? '' };
+        });
+      });
+      for (const note of overflow) {
+        assert.ok(
+          note.right <= viewport.width + 1,
+          `${label} note overflow x=${note.right} ${note.text.slice(0, 40)}`,
+        );
+      }
+    }
 
     const [popup] = await Promise.all([
       page.waitForEvent('popup'),
@@ -239,6 +258,55 @@ for (const locale of LOCALES) {
   await dialog.waitFor({ state: 'visible' });
   const transform = await page.locator('.lb-img').evaluate((el) => getComputedStyle(el).transform);
   assert.ok(transform === 'none' || transform === 'matrix(1, 0, 0, 1, 0, 0)', transform);
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  await context.close();
+}
+
+{
+  const src = readFileSync(new URL('../src/lib/drawings.ts', import.meta.url), 'utf8');
+  assert.match(src, /if \(env\.VERCEL_ENV === 'production'\) return false;/);
+  assert.match(src, /if \(env\.VERCEL_ENV === 'preview'\) return true;/);
+  function allow(env) {
+    if (env.VERCEL_ENV === 'production') return false;
+    if (env.VERCEL_ENV === 'preview') return true;
+    return env.NODE_ENV !== 'production' || env.ALLOW_DRAWINGS_FIXTURE === '1';
+  }
+  assert.equal(allow({ VERCEL_ENV: 'production', ALLOW_DRAWINGS_FIXTURE: '1' }), false);
+  assert.equal(allow({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), true);
+  assert.equal(allow({ NODE_ENV: 'production' }), false);
+  assert.equal(allow({ NODE_ENV: 'development' }), true);
+}
+
+{
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+  });
+  await context.addCookies([cookie('en')]);
+  const page = await context.newPage();
+  await page.goto(`${BASE}/lab/drawings?fixture=1`, { waitUntil: 'networkidle' });
+  await page.locator('.drawing-btn').first().click();
+  const dialog = page.locator('[role="dialog"]');
+  await dialog.waitFor({ state: 'visible' });
+  await page.waitForTimeout(320);
+  const box = await page.locator('.lb-img').boundingBox();
+  assert.ok(box, 'lightbox image for tap/deadzone');
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.waitForTimeout(80);
+  assert.equal(await dialog.count(), 1, 'tap on image keeps lightbox open');
+  assert.equal(await dialog.getAttribute('data-lb-index'), '0');
+
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx + 3, cy, { steps: 2 });
+  await page.mouse.up();
+  await page.waitForTimeout(80);
+  assert.equal(await dialog.getAttribute('data-lb-index'), '0', '8px deadzone ignores 3px swipe');
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'detached' });
   await context.close();

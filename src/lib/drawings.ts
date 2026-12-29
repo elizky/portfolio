@@ -12,11 +12,16 @@ export type DrawingSpan = { lg: 3 | 6; sm: 2 | 4 };
 
 export const DRAWINGS: readonly Drawing[] = [];
 
-export function allowDrawingsFixture() {
-  return (
-    process.env.NODE_ENV !== 'production' ||
-    process.env.ALLOW_DRAWINGS_FIXTURE === '1'
-  );
+export function allowDrawingsFixture(
+  env: {
+    VERCEL_ENV?: string;
+    NODE_ENV?: string;
+    ALLOW_DRAWINGS_FIXTURE?: string;
+  } = process.env,
+) {
+  if (env.VERCEL_ENV === 'production') return false;
+  if (env.VERCEL_ENV === 'preview') return true;
+  return env.NODE_ENV !== 'production' || env.ALLOW_DRAWINGS_FIXTURE === '1';
 }
 
 export function shouldLoadFixture(fixture: string | string[] | undefined) {

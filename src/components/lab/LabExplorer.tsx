@@ -42,17 +42,26 @@ function HitTitle({
   if (!stretch || !item.href) {
     return <h2 className={className}>{name}</h2>;
   }
+  if (item.external) {
+    return (
+      <h2 className={className}>
+        <a
+          className="lab-stretched"
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t(`hit.${item.id}`)}
+        >
+          {name}
+        </a>
+      </h2>
+    );
+  }
   return (
     <h2 className={className}>
-      <a
-        className="lab-stretched"
-        href={item.href}
-        target={item.external ? '_blank' : undefined}
-        rel={item.external ? 'noopener noreferrer' : undefined}
-        aria-label={t(`hit.${item.id}`)}
-      >
+      <Link className="lab-stretched" href={item.href}>
         {name}
-      </a>
+      </Link>
     </h2>
   );
 }
@@ -347,7 +356,9 @@ export function LabExplorer() {
                 className="mb-3"
               />
               <BlueprintNote className="mb-3 block">
-                {'primary: <a> on title + ::after { position: absolute; inset: 0 } · secondary: <a> sibling, z-index: 2 · no nested <a>'}
+                {
+                  'primary: <a> on title + ::after · { position: absolute; inset: 0 } · secondary: <a> sibling, z-index: 2 · no nested <a>'
+                }
               </BlueprintNote>
               <BlueprintNote className="mb-3 block">
                 :hover → bg #232323 · :active → scale(0.97) · :focus-visible → outline on row (::after)

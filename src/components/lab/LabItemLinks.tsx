@@ -31,5 +31,5 @@ export function LabItemLinks({ item }: { item: LabItem }) {
 }
 
 export function needsStretch(item: LabItem) {
-  return Boolean(item.href && item.links.some((link) => link.href));
+  return Boolean(item.href);
 }

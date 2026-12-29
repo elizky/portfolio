@@ -726,6 +726,7 @@ html[data-lab-view='list'] .lab-view-list {
 .lab-row--ext,
 .lab-card--ext {
   position: relative;
+  cursor: pointer;
 }
 
 .lab-stretched {

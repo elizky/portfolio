@@ -26,6 +26,7 @@ const FADE_MS = 150;
 const SWIPE_PX = 48;
 const SWIPE_DOWN = 80;
 const SWIPE_V = 0.11;
+const SWIPE_DEAD = 8;
 
 function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,7 +87,9 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     t: number;
     dx: number;
     dy: number;
+    onImg: boolean;
   } | null>(null);
+  const openAnims = useRef<Animation[]>([]);
 
   const open = index !== null;
   const drawing = open ? drawings[index] : null;
@@ -216,38 +219,66 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     const box = imgBoxRef.current;
     const origin = originRef.current;
     if (!overlay || !box) return;
-    if (!origin) {
-      overlay.style.opacity = '1';
-      return;
-    }
+
+    const settle = (anim: Animation, el: HTMLElement, styles: Record<string, string>) => {
+      openAnims.current.push(anim);
+      anim.finished
+        .then(() => {
+          Object.assign(el.style, styles);
+          anim.cancel();
+        })
+        .catch(() => {
+          Object.assign(el.style, styles);
+        });
+    };
+
+    overlay.style.opacity = '1';
+    if (!origin) return;
     originRef.current = null;
     const reduced = reducedMotion();
-    overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: reduced ? FADE_MS : 200,
-      easing: 'ease',
-      fill: 'forwards',
-    });
-    if (reduced) {
-      box.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: FADE_MS,
+    overlay.style.opacity = '0';
+    settle(
+      overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: reduced ? FADE_MS : 200,
         easing: 'ease',
         fill: 'forwards',
-      });
-      return;
-    }
-    const dest = box.getBoundingClientRect();
-    const dx = origin.left - dest.left;
-    const dy = origin.top - dest.top;
-    const sx = origin.width / Math.max(dest.width, 1);
-    const sy = origin.height / Math.max(dest.height, 1);
-    box.style.transformOrigin = 'top left';
-    box.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
-        { transform: 'translate(0, 0) scale(1)' },
-      ],
-      { duration: OPEN_MS, easing: EASE, fill: 'forwards' },
+      }),
+      overlay,
+      { opacity: '1' },
     );
+    if (reduced) {
+      settle(
+        box.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: FADE_MS,
+          easing: 'ease',
+          fill: 'forwards',
+        }),
+        box,
+        { opacity: '1' },
+      );
+    } else {
+      const dest = box.getBoundingClientRect();
+      const dx = origin.left - dest.left;
+      const dy = origin.top - dest.top;
+      const sx = origin.width / Math.max(dest.width, 1);
+      const sy = origin.height / Math.max(dest.height, 1);
+      box.style.transformOrigin = 'top left';
+      settle(
+        box.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+            { transform: 'translate(0, 0) scale(1)' },
+          ],
+          { duration: OPEN_MS, easing: EASE, fill: 'forwards' },
+        ),
+        box,
+        { transform: 'none' },
+      );
+    }
+    return () => {
+      for (const anim of openAnims.current) anim.cancel();
+      openAnims.current = [];
+    };
   }, [index, preload]);
 
   useEffect(() => {
@@ -302,6 +333,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
       t: event.timeStamp,
       dx: 0,
       dy: 0,
+      onImg: Boolean((event.target as HTMLElement).closest('.lb-img')),
     };
   }
 
@@ -331,7 +363,13 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     const box = imgBoxRef.current;
     const overlay = overlayRef.current;
     if (box) box.style.transform = '';
-    if (overlay) overlay.style.opacity = '';
+    if (overlay) overlay.style.opacity = '1';
+
+    const dist = Math.hypot(start.dx, start.dy);
+    if (dist <= SWIPE_DEAD) {
+      if (!start.onImg) close();
+      return;
+    }
 
     const horizontal =
       Math.abs(start.dx) >= Math.abs(start.dy) &&
@@ -347,12 +385,6 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     }
     if (horizontal) {
       go(start.dx < 0 ? 1 : -1, reducedMotion());
-      return;
-    }
-
-    const moved = Math.hypot(start.dx, start.dy) > 8;
-    if (!moved && !(event.target as HTMLElement).closest('.lb-img, button')) {
-      close();
     }
   }
 
