@@ -20,6 +20,8 @@
     "labDescription": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
     "designSystemTitle": "Design System",
     "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas, dark #1C1C1C.",
+    "izkitoTitle": "Izkito",
+    "izkitoDescription": "Un compañero de escritorio en un Waveshare ESP32-S3 touch LCD: reuniones, avisos, pendientes, clima y dólar MEP de un vistazo, más los momentos de concentración.",
     "workTitle": "{name}",
     "workIndexTitle": "Trabajo",
     "workIndexDescription": "Kinecta, Calculizky, Bitacorizky, Dividizky, Fondo Agencia y Fulbito."
@@ -153,7 +155,12 @@
       "detail": "Blueprint Editorial",
       "description": "El sistema Blueprint Editorial detrás de izky.dev (Schibsted Grotesk + JetBrains Mono, grilla de 12 columnas, dark #1C1C1C).",
       "href": "/lab/design-system"
-    }
+    },
+    "caseBack": "Lab",
+    "hardware": "Hardware",
+    "architecture": "Arquitectura",
+    "process": "Proceso",
+    "challenges": "Notas técnicas"
   },
   "designSystem": {
     "title": "Design System",
@@ -269,6 +276,88 @@
       "problem": "Armar el semanal en un chat no deja equipos justos ni anota quién metió.",
       "built": "Una herramienta de grupo privado para equipos balanceados, fechas y goles.",
       "outcome": "La usa el grupo. Sin URL pública."
+    },
+    "izkito": {
+      "subtitle": "Izkito es un compañero de escritorio siempre conectado por USB-C a una MacBook Pro. Su pantalla táctil de 1,83\" rota sola entre una cara animada y varios widgets, y cambia según el contexto: avisa antes de una reunión, se queda en una cara fija durante la llamada y muestra qué música está sonando. Se configura desde un panel web local en la Mac, con un editor visual de caras, sin volver a flashear la placa. Empezó en agosto de 2026 como un asistente de voz personal y, después de varias iteraciones, Nicolas lo simplificó para que sirviera todos los días con el mínimo de interacción.",
+      "role": "Producto, diseño e iteración",
+      "context": "Nicolas quería un asistente propio porque Alexa no le alcanzaba: necesitaba anotar recordatorios, consultar cosas y manejar sus notas y recordatorios dentro del ecosistema Apple (iPhone, iPad y Mac). Por eso compró la ESP32 y armó Izkito.",
+      "problem": [
+        "Mientras trabaja en la Mac, revisar el calendario, los mensajes, los pendientes u otros datos obliga a cambiar de ventana. Izkito pone esa información en una pantalla aparte, silenciosa, que se lee de reojo, sin tener que deslizar ni desbloquear nada. Durante un Pomodoro reduce la pantalla a una cara y un borde que muestra el progreso, para no distraer.",
+        "Usa la placa que Nicolas ya tenía, sin soldar. No tiene parlante: todo el feedback es visual. La mayor parte del procesamiento y de las integraciones corre en local, en la Mac o en la placa."
+      ],
+      "built": [
+        "Cuatro vistas por defecto — Cara, Métricas, Clima y Dólar MEP — rotan cada 12 s. Un swipe cambia de vista y pausa la rotación 30 s; también se puede usar modo manual. La cara animada tiene seis estados base: reposo con parpadeo, dormido, trabajando, escuchando, OK/festejo y error, más extras opcionales (corazón al tocar, mareo al sacudir, animaciones de reposo). Pantalla y touch girados 180° porque el USB-C queda a la izquierda, con selector 0°/180°.",
+        "Métricas pone arriba, a todo el ancho, la próxima reunión del calendario laboral de Outlook, leída a través de Calendario de macOS; abajo, Avisos y Pendientes (recordatorios incompletos de Apple Reminders). Avisos cuenta los avisos del día de WhatsApp, Teams y Grok Bot, hasta 99. Cuando llega uno, la cara aparece 5 s con el color y el nombre de la app; un toque la cierra. Los contadores vuelven a cero a las 00:00 o desde el panel. Cuenta los avisos que llegaron durante el día, no los que quedan sin leer. Tocar Pendientes abre Recordatorios; Próxima reunión abre Calendario; Avisos abre la app del último aviso. El clima viene de Open-Meteo. El dólar muestra solo compra y venta del MEP, desde dolarapi.com, con una flecha contra la cotización anterior guardada en la placa.",
+        "El Pomodoro se inicia desde la placa o desde el panel (25 min por defecto): frena la rotación, deja la cara de concentración y el borde se llena en sentido horario según el tiempo transcurrido. Al terminar festeja 5 s en verde. Al iniciar un Pomodoro, la Mac activa Concentración mediante Atajos; al terminar, Izkito muestra cuántos avisos llegaron y de qué app.",
+        "Reglas de contexto, en este orden: Pomodoro, aviso 5 min antes de una reunión (configurable de 1 a 15, una vez, 10 s), cara de reunión en curso con el texto “En reunión”, música en Spotify o Apple Music, y la rotación normal. Notas de voz: decir “Jarvis” o mantener apretada la cara graba hasta 60 s. La Mac transcribe en local con whisper.cpp y guarda el texto en Apple Notes, carpeta Izkito. Si la Mac no está disponible, el audio queda en la microSD y se envía al reconectar.",
+        "Un panel web local en la Mac ordena y activa vistas, elige rotación, color, brillo, modo noche y orientación, crea hasta 4 vistas personalizadas y controla el editor visual de caras — un canvas de 240×284 con 10 formas de ojos, 7 de cejas y 9 de boca — sin volver a flashear la placa. La configuración se guarda en la Mac y en la NVS de la placa."
+      ],
+      "architecture": [
+        "El bridge en Python junta datos de macOS y decide qué regla de contexto corresponde. Manda configuración, métricas y estados a la placa por USB. La placa dibuja la interfaz, controla la rotación y el Pomodoro, y devuelve por USB el audio grabado y los toques que abren apps. El panel web le habla al bridge por HTTP local; la configuración queda guardada en la Mac y en la memoria NVS de la placa.",
+        "La placa es un Waveshare ESP32-S3-Touch-LCD-1.83: ST7789 de 240×284, touch capacitivo, USB-C para alimentación y datos serie. El firmware es C sobre ESP-IDF v6.0.2 y FreeRTOS, con LVGL 9. Las integraciones de macOS usan EventKit vía JavaScript for Automation para Calendario, JXA para Recordatorios, log stream para notificaciones, y AppleScript para Spotify, Apple Music y Apple Notes. La voz es PCM de 16 kHz transcrito en local con whisper.cpp. APIs externas: Open-Meteo y dolarapi.com."
+      ],
+      "timeline": [
+        {
+          "when": "Agosto 2026",
+          "body": "Asistente de voz original. La placa detectaba “Jarvis” y mandaba el audio a Cerebrizky. Esa etapa ya tenía cara, reloj, clima, dólar, Pomodoro y un menú de herramientas."
+        },
+        {
+          "when": "Noviembre – mediados de diciembre 2026",
+          "body": "Pausa y exploración de un asistente de bolsillo. Nicolas decidió quedarse con la Waveshare y respuestas visuales, sin comprar otra placa solo para tener parlante."
+        },
+        {
+          "when": "25/12/2026 — primer pivote",
+          "body": "Aparato fijo de escritorio, siempre enchufado por USB-C a la MacBook Pro. Se descartaron el modo bolsillo, la batería y el panel de Home Assistant en esta placa. Cerebrizky se retiró a favor de las apps de Apple. La V1 y la V1.1 sumaron el puente por USB, una lámina de 16 estados de cara, notas de voz locales hacia Apple Notes y “Jarvis” a manos libres sobre el flujo nuevo."
+        },
+        {
+          "when": "25/12/2026 — segundo pivote",
+          "body": "Izkito V2: un mostrador rotativo de widgets, menos estados de cara, el Pomodoro como borde alrededor de la cara y un panel local en la Mac para personalizarlo. La voz se simplificó a una sola bandeja en Apple Notes. Tiempos fijos: 12 s de rotación, 30 s de pausa después de un swipe y 5 s de festejo."
+        },
+        {
+          "when": "26/12/2026",
+          "body": "El calendario laboral de Outlook, leído a través de Calendario de macOS, reemplazó el consumo de Cursor en la vista de métricas para que el título de la reunión ocupe toda la fila superior. Después se sumaron las reglas de contexto: aviso de reunión, cara en reunión y música en reproducción."
+        },
+        {
+          "when": "28/12/2026",
+          "body": "El contador de avisos quedó como acumulado diario, con el cero enviado a medianoche. Tocar una celda de métricas abre la app correspondiente en la Mac. El Pomodoro también activa Concentración de macOS."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "Conectar por USB sin reiniciar la placa",
+          "body": "Abrir o cerrar el puerto serie podía cambiar las líneas DTR/RTS y reiniciar el ESP32-S3. El bridge mantiene el puerto abierto en modo raw y desactiva HUPCL, así conectar o cerrar la conexión no reinicia la placa. Se siguió el contador de reinicios durante las pruebas."
+        },
+        {
+          "title": "Rotar 180° imagen y touch",
+          "body": "Girar la pantalla no alcanzaba: había que invertir también las coordenadas del touch (x′ = 239 − x, y′ = 283 − y), y solo al presionar, porque al soltar LVGL conserva el último punto. La memoria del controlador ST7789 es de 240×320 aunque la pantalla tiene 284 filas; al espejar hay que desplazar la escritura 36 filas. La orientación quedó fija en 180° y se desactivó la rotación automática del IMU."
+        },
+        {
+          "title": "Que el editor web y la placa dibujen lo mismo",
+          "body": "El canvas del navegador y LVGL renderizaban distintas algunas formas: trazos diferentes, arcos atados al lado más chico, figuras que ignoraban ancho y alto por separado, y una boca llena en el panel y vacía en la placa. Se unificó la geometría en píxeles de 240×284, usando polilíneas en LVGL. El buffer de dibujo de LVGL quedó en RAM interna con DMA: un buffer en PSRAM podía colgar la pantalla."
+        },
+        {
+          "title": "Contar notificaciones con los logs unificados de macOS",
+          "body": "WhatsApp, Teams y Grok Bot no ofrecen una integración común. El bridge escucha log stream, identifica la app por su identificador y aplica un antirrebote de 2 s para no contar dos veces la misma entrega. Sabe cuándo llega un aviso, pero no cuándo se lee. El cambio de día reseteaba el valor interno y la pantalla podía seguir mostrando el número viejo; ahora un hilo manda el cero a la placa a las 00:00."
+        },
+        {
+          "title": "No perder notas si la Mac se duerme",
+          "body": "El audio viaja por serie en bloques Base64 con verificación CRC32. Si la Mac no responde, la grabación se guarda en la microSD (hasta 20 notas o 40 MB) con un índice que se escribe en un archivo temporal y después se renombra. Al volver la conexión, la cola se vacía sola."
+        }
+      ],
+      "coverAlt": "Render de las pantallas actuales de Izkito V2 desde el preview del panel web: cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
+      "coverCaption": "Render del preview del panel web actual. Pantallas actuales de Izkito V2: cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
+      "architectureAlt": "Diagrama de arquitectura de Izkito: placa ESP32, USB serie, bridge en Python y fuentes de macOS.",
+      "architectureCaption": "Diagrama: ESP32, USB serie, bridge en Python y fuentes de macOS.",
+      "processV1Alt": "Diseño inicial. Mockup de diseño de los 16 estados de la mascota de la V1, antes de simplificar a seis estados base. Datos de ejemplo.",
+      "processV1Caption": "Diseño inicial. Mockup de diseño de los 16 estados de la mascota de la V1, punto de partida antes de simplificar a seis estados base. Datos de ejemplo.",
+      "processV2Alt": "Diseño inicial. Mockup de diseño de la propuesta de pantallas de la V2, con decisiones que después cambiaron. Datos de ejemplo.",
+      "processV2Caption": "Diseño inicial. Mockup de diseño de la propuesta inicial de V2. Muestra decisiones que después cambiaron: borde con tiempo restante, tarjetas de Cursor y Agentes, dólar oficial y festejo de 3 s. Datos de ejemplo.",
+      "galleryEditorAlt": "Render del panel web del editor visual de caras, con una cara de ejemplo.",
+      "galleryEditorCaption": "Render del panel web actual. Editor visual de caras, con una cara de ejemplo.",
+      "galleryShapesAlt": "Render de las formas del editor: 10 formas de ojos, 7 opciones de cejas y 9 de boca.",
+      "galleryShapesCaption": "Render con el código del editor. Las 10 formas de ojos, 7 opciones de cejas y 9 de boca.",
+      "galleryPanelAlt": "Render del panel web local: orden de vistas, galería de caras y vista previa. Datos de ejemplo.",
+      "galleryPanelCaption": "Render del panel web actual: orden de vistas, galería de caras y vista previa. Datos de ejemplo."
     }
   }
 }

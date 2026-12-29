@@ -11,15 +11,17 @@ export function pageMetadata({
   description,
   path,
   locale,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   locale: string;
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const url = absoluteUrl(path);
   const ogLocale = locale === 'es' ? 'es_AR' : 'en_US';
-  const ogImage = {
+  const ogImage = image ?? {
     url: '/opengraph-image',
     width: 1200,
     height: 630,

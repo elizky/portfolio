@@ -20,6 +20,8 @@
     "labDescription": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
     "designSystemTitle": "Design System",
     "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, 12-column grid, dark #1C1C1C.",
+    "izkitoTitle": "Izkito",
+    "izkitoDescription": "A desktop companion on a Waveshare ESP32-S3 touch LCD: meetings, alerts, reminders, weather and the MEP dollar at a glance, plus focus sessions.",
     "workTitle": "{name}",
     "workIndexTitle": "Work",
     "workIndexDescription": "Kinecta, Calculizky, Bitacorizky, Dividizky, Fondo Agencia, and Fulbito."
@@ -153,7 +155,12 @@
       "detail": "Blueprint Editorial",
       "description": "The Blueprint Editorial system behind izky.dev (Schibsted Grotesk + JetBrains Mono, 12-col grid, dark #1C1C1C).",
       "href": "/lab/design-system"
-    }
+    },
+    "caseBack": "Lab",
+    "hardware": "Hardware",
+    "architecture": "Architecture",
+    "process": "Process",
+    "challenges": "Technical notes"
   },
   "designSystem": {
     "title": "Design System",
@@ -269,6 +276,88 @@
       "problem": "Organizing weekly 7-a-side in a chat does not keep teams fair or record who scored.",
       "built": "A private group tool for balanced teams, matchdays and goals.",
       "outcome": "Used by the group. No public URL."
+    },
+    "izkito": {
+      "subtitle": "Izkito is a personal desktop companion built on a Waveshare ESP32-S3 touchscreen board and permanently connected to a MacBook Pro over USB-C. It automatically rotates between an animated face and glanceable widgets — next meeting, notifications, reminders, weather and the MEP dollar rate — and adapts to context with a focus timer, meeting alerts and a now-playing screen. A local web panel on the Mac includes a visual face editor, so changes don't require reflashing the firmware. Nicolas Gonzalez started it in August 2026 as a personal voice assistant and refined it into a simpler, screen-first tool for everyday work.",
+      "role": "Product, design & iteration",
+      "context": "Nicolas wanted an assistant of his own because Alexa was not enough: he needed to capture reminders, look things up, and keep notes and reminders inside the Apple ecosystem — iPhone, iPad and Mac. That is why he bought the ESP32 and built Izkito.",
+      "problem": [
+        "While working on the Mac, checking the calendar, messages, reminders or other data means leaving the current window. Izkito puts that information on a separate, silent screen that can be read at a glance — no swipe, no unlock. During a Pomodoro the board reduces to a face and a rim that shows elapsed time, so it does not distract.",
+        "The product stays on the board he already had, with no soldering. There is no speaker, so all feedback is visual. Most processing and integrations run locally on the Mac or on the board."
+      ],
+      "built": [
+        "Four default views — Face, Metrics, Weather and MEP dollar — rotate every 12 s. A swipe changes the view and pauses rotation for 30 s; the board can also stay in manual mode. The animated face has six base states: idle with blink, asleep, working, listening, OK/celebration and error, plus optional extras (a heart on tap, dizziness on shake, idle animations). Screen and touch sit at 180° because the USB-C port is on the left, with a 0°/180° selector.",
+        "Metrics put the next Outlook work meeting — read through macOS Calendar — on the full top row, with Alerts and incomplete Apple Reminders underneath. Alerts tally today's WhatsApp, Teams and Grok Bot notifications (up to 99). A new one shows the face in that app's color for 5 s; a tap dismisses it. Counts reset at midnight or from the panel. They are arrivals during the day, not unread leftovers. Tapping Reminders, Next meeting or Alerts opens the matching Mac app. Weather comes from Open-Meteo. The dollar view is MEP buy and sell from dolarapi.com, with an arrow against the last rate stored on the board.",
+        "Pomodoro starts from the board or the panel (25 min by default): rotation stops, the concentration face stays on, and the rim fills clockwise with elapsed time. When it ends, the face celebrates for 5 s in green. Starting a Pomodoro also turns on macOS Focus via Shortcuts; when the timer ends, Izkito shows how many alerts arrived and from which app.",
+        "Context rules, in priority order: Pomodoro, then a one-shot meeting warning (1–15 min before, 10 s), an in-meeting face with the label “In meeting”, then now-playing from Spotify or Apple Music, then the normal rotation. Voice notes: say “Jarvis” or hold the face to record up to 60 s. The Mac transcribes locally with whisper.cpp and files the text in Apple Notes, folder Izkito. If the Mac is away, audio waits on the microSD and sends when the board reconnects.",
+        "A local web panel on the Mac reorders and enables views, sets rotation, color, brightness, night mode and orientation, stores up to four custom views, and drives the visual face editor — a 240×284 canvas with 10 eye shapes, 7 brows and 9 mouths — without reflashing the firmware. Configuration is saved on the Mac and in the board's NVS."
+      ],
+      "architecture": [
+        "A Python bridge on the Mac gathers data from macOS and decides which context rule applies. It sends configuration, metrics and states to the board over USB. The board draws the interface, runs rotation and Pomodoro, and sends recorded audio and tap-to-open events back over USB. The local web panel talks to the bridge over local HTTP; configuration is stored on the Mac and in the board's NVS.",
+        "The board is a Waveshare ESP32-S3-Touch-LCD-1.83: ST7789 240×284, capacitive touch, USB-C for power and serial data. Firmware is C on ESP-IDF v6.0.2 and FreeRTOS, with LVGL 9. macOS integrations use EventKit via JavaScript for Automation for Calendar, JXA for Reminders, log stream for notifications, and AppleScript for Spotify, Apple Music and Apple Notes. Voice is 16 kHz PCM transcribed locally with whisper.cpp. External APIs: Open-Meteo and dolarapi.com."
+      ],
+      "timeline": [
+        {
+          "when": "August 2026",
+          "body": "Original voice assistant. The board detected “Jarvis” on-device and sent the audio to Cerebrizky. That build already had a face, clock, weather, dollar, Pomodoro and a tools menu."
+        },
+        {
+          "when": "November – mid-December 2026",
+          "body": "A pause, then a pocket-assistant exploration. Nicolas kept the Waveshare and visual-only feedback instead of buying another board just for a speaker."
+        },
+        {
+          "when": "25 Dec 2026 — first pivot",
+          "body": "A fixed desktop device, always plugged into the MacBook Pro over USB-C. Pocket mode, battery and a Home Assistant panel on this board were dropped. Cerebrizky was retired in favor of Apple apps. V1 and V1.1 added a USB bridge, a 16-state face sheet, local voice notes into Apple Notes, and hands-free “Jarvis” on the new flow."
+        },
+        {
+          "when": "25 Dec 2026 — second pivot",
+          "body": "Izkito V2: a rotating widget display, fewer face states, Pomodoro as a rim around the face, and a local Mac panel to customize it. Voice simplified to a single Apple Notes inbox. Times locked in: 12 s rotation, 30 s pause after a swipe, 5 s celebration."
+        },
+        {
+          "when": "26 Dec 2026",
+          "body": "The Outlook work calendar, read through macOS Calendar, replaced Cursor usage on the metrics view so the meeting title could use the full top row. Context rules followed: meeting warning, in-meeting face, and now-playing."
+        },
+        {
+          "when": "28 Dec 2026",
+          "body": "Alert counts were defined as a daily total, with an immediate zero sent at midnight. Tapping a metrics cell opens the matching app on the Mac. Pomodoro now also drives macOS Focus."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "USB without resetting the board",
+          "body": "Opening or closing the serial port could toggle DTR/RTS and reboot the ESP32-S3. The bridge keeps the port open in raw mode and disables HUPCL, so connecting or closing the session does not reset the board. Restart counts were watched during tests."
+        },
+        {
+          "title": "Rotate image and touch 180°",
+          "body": "Rotating the panel was not enough: touch coordinates also had to invert (x′ = 239 − x, y′ = 283 − y), and only on press, because LVGL keeps the last point on release. The ST7789 controller memory is 240×320 even though the panel has 284 rows, so a mirrored write needs a 36-row offset. Orientation is fixed at 180°; IMU auto-rotation is off."
+        },
+        {
+          "title": "Make the web editor and the board draw the same face",
+          "body": "The browser canvas and LVGL disagreed on strokes, arcs tied to the shorter side, shapes that ignored width and height separately, and a mouth that was filled in the panel and hollow on the board. Geometry was unified in 240×284 pixels, using polylines in LVGL. The LVGL draw buffer stays in internal RAM with DMA — a PSRAM buffer could freeze the screen."
+        },
+        {
+          "title": "Count notifications from macOS unified logs",
+          "body": "WhatsApp, Teams and Grok Bot have no shared API. The bridge listens to log stream, maps the app by its identifier, and applies a 2 s debounce so the same delivery is not counted twice. It knows when an alert arrives, not when it is read. Day change used to reset the internal value while the screen kept the old number; a thread now sends zero to the board at 00:00."
+        },
+        {
+          "title": "Don't lose notes if the Mac sleeps",
+          "body": "Audio travels over serial in Base64 blocks with CRC32. If the Mac does not answer, the recording is stored on the microSD (up to 20 notes or 40 MB) with an index written to a temp file and then renamed. When the connection returns, the queue drains on its own."
+        }
+      ],
+      "coverAlt": "Render of current Izkito V2 screens from the web panel preview: face, metrics, Pomodoro, weather, MEP dollar and celebration. Sample data.",
+      "coverCaption": "Web panel preview render of current Izkito V2 screens: face, metrics, Pomodoro, weather, MEP dollar and celebration. Sample data.",
+      "architectureAlt": "Architecture diagram of Izkito: ESP32 board, USB serial, Python bridge and macOS sources.",
+      "architectureCaption": "Diagram: ESP32, USB serial, Python bridge and macOS sources.",
+      "processV1Alt": "Initial design. Design mockup of the V1 mascot's 16 states, before simplifying to six base states. Sample data.",
+      "processV1Caption": "Initial design. Design mockup of the V1 mascot's 16 states — the starting point before simplifying to six base states. Sample data.",
+      "processV2Alt": "Initial design. Design mockup of the V2 screen proposal, with decisions that later changed. Sample data.",
+      "processV2Caption": "Initial design. Design mockup of the V2 screen proposal. Later decisions changed: remaining-time rim, Cursor and Agents cards, official dollar and a 3 s celebration. Sample data.",
+      "galleryEditorAlt": "Web panel render of the visual face editor, with a sample face.",
+      "galleryEditorCaption": "Web panel render of the visual face editor, with a sample face.",
+      "galleryShapesAlt": "Render of the face editor shapes: 10 eye shapes, 7 brow options and 9 mouths.",
+      "galleryShapesCaption": "Render of the editor's 10 eye shapes, 7 brow options and 9 mouths.",
+      "galleryPanelAlt": "Render of the local web panel: view order, face gallery and preview. Sample data.",
+      "galleryPanelCaption": "Local web panel render: view order, face gallery and preview. Sample data."
     }
   }
 }

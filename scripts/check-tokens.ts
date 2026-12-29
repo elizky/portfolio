@@ -4,6 +4,12 @@ import { designTokens } from '../src/lib/design-tokens.ts';
 import { CV_PDF_HREF, NAV_ITEMS } from '../src/lib/nav.ts';
 import { SITE_EMAIL, SITE_ORIGIN, SOCIAL_LINKS } from '../src/lib/site.ts';
 import { LAB_GALLERY, LAB_ITEMS } from '../src/lib/lab.ts';
+import {
+  IZKITO_HARDWARE,
+  IZKITO_HREF,
+  IZKITO_IMAGES,
+  IZKITO_YEAR,
+} from '../src/lib/izkito.ts';
 import { getWork, WORK, WORK_SLUGS } from '../src/lib/work.ts';
 
 assert.equal(designTokens.colors.dark.bg, '#1C1C1C');
@@ -89,6 +95,8 @@ assert.deepEqual(
   ['izkito', 'vlogs', 'music', 'drawings', 'designSystem'],
 );
 assert.equal(LAB_ITEMS[0].id, 'izkito');
+assert.equal(LAB_ITEMS[0].href, IZKITO_HREF);
+assert.equal(LAB_ITEMS[0].href, '/lab/izkito');
 assert.equal(LAB_ITEMS[4].href, '/lab/design-system');
 assert.equal(LAB_GALLERY.izkito.className.includes('col-span-6'), true);
 assert.equal(LAB_GALLERY.vlogs.className.includes('col-start-8'), true);
@@ -116,6 +124,9 @@ const srcFiles = [
   '../src/components/home/ContactBlock.tsx',
   '../src/components/home/Hero.tsx',
   '../src/components/work/CaseStudy.tsx',
+  '../src/components/lab/IzkitoCase.tsx',
+  '../src/app/lab/izkito/page.tsx',
+  '../src/lib/izkito.ts',
   '../src/lib/nav.ts',
 ];
 const srcBlob = srcFiles
@@ -153,7 +164,17 @@ const en = JSON.parse(
   notFound: { link: string };
   selectedWork: { allWork: string };
   work: { viewCase: string };
-  cases: { kinecta: { subtitle: string } };
+  cases: {
+    kinecta: { subtitle: string };
+    izkito: {
+      role: string;
+      coverCaption: string;
+      processV1Caption: string;
+      processV2Caption: string;
+      built: string[];
+    };
+  };
+  meta: { izkitoTitle: string };
 };
 const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
@@ -178,7 +199,17 @@ const es = JSON.parse(
   notFound: { link: string };
   selectedWork: { allWork: string };
   work: { viewCase: string };
-  cases: { kinecta: { subtitle: string } };
+  cases: {
+    kinecta: { subtitle: string };
+    izkito: {
+      role: string;
+      coverCaption: string;
+      processV1Caption: string;
+      processV2Caption: string;
+      built: string[];
+    };
+  };
+  meta: { izkitoTitle: string };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
@@ -228,6 +259,10 @@ const messagesBlob = `${JSON.stringify(en)}\n${JSON.stringify(es)}`;
 assert.equal(messagesBlob.toLowerCase().includes('oled'), false);
 assert.equal(messagesBlob.toLowerCase().includes('supabase'), false);
 assert.equal(srcBlob.toLowerCase().includes('oled'), false);
+assert.equal(srcBlob.includes('17420'), false);
+assert.equal(srcBlob.includes('127.0.0.1'), false);
+assert.equal(messagesBlob.includes('17420'), false);
+assert.equal(messagesBlob.includes('127.0.0.1'), false);
 assert.equal(JSON.stringify(LAB_ITEMS).toLowerCase().includes('oled'), false);
 assert.equal(JSON.stringify(WORK).toLowerCase().includes('firebase'), false);
 assert.equal(srcBlob.toLowerCase().includes('firebase'), false);
@@ -369,10 +404,56 @@ assert.equal(sitemap.includes("origin/work'"), false);
 assert.equal(sitemap.includes('${origin}/work`'), false);
 assert.equal(sitemap.includes('/work/${project.slug}'), true);
 assert.equal(sitemap.includes('/lab/design-system'), true);
+assert.equal(sitemap.includes('/lab/izkito'), true);
+assert.equal(sitemap.includes('${SITE_ORIGIN}/lab/izkito'), true);
 
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.2');
+assert.equal(pkg.version, '0.6.0');
+
+assert.equal(IZKITO_YEAR, '2026');
+assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83 touch LCD');
+assert.equal(IZKITO_HARDWARE.toLowerCase().includes('oled'), false);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-pantallas.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-editor-caras.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-formas-caras.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/render-v2-panel-web.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/diagrama-arquitectura.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/diseno-v1-16-estados.webp', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/lab/izkito/diseno-v2-pantallas.webp', import.meta.url)), true);
+assert.equal(IZKITO_IMAGES.cover.src, '/images/lab/izkito/render-v2-pantallas.webp');
+
+const izkitoCase = readFileSync(
+  new URL('../src/components/lab/IzkitoCase.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(izkitoCase.includes('01 · CONTEXT'), true);
+assert.equal(izkitoCase.includes('04 · ARCHITECTURE'), true);
+assert.equal(izkitoCase.includes('06 · NOTES'), true);
+assert.equal(izkitoCase.includes('IN PROGRESS'), false);
+assert.equal(izkitoCase.includes('media-slot--empty'), false);
+assert.equal(izkitoCase.toLowerCase().includes('oled'), false);
+assert.equal(izkitoCase.includes('17420'), false);
+assert.equal(izkitoCase.includes('127.0.0.1'), false);
+
+assert.equal(en.meta.izkitoTitle, 'Izkito');
+assert.equal(es.meta.izkitoTitle, 'Izkito');
+assert.equal(en.cases.izkito.role.includes('Product'), true);
+assert.equal(es.cases.izkito.role.includes('Producto'), true);
+assert.equal(en.cases.izkito.processV1Caption.startsWith('Initial design'), true);
+assert.equal(es.cases.izkito.processV1Caption.startsWith('Diseño inicial'), true);
+assert.equal(en.cases.izkito.processV2Caption.startsWith('Initial design'), true);
+assert.equal(es.cases.izkito.processV2Caption.startsWith('Diseño inicial'), true);
+assert.equal(en.cases.izkito.coverCaption.toLowerCase().includes('render'), true);
+assert.equal(es.cases.izkito.coverCaption.toLowerCase().includes('render'), true);
+assert.equal(JSON.stringify(en.cases.izkito).toLowerCase().includes('oled'), false);
+assert.equal(JSON.stringify(es.cases.izkito).toLowerCase().includes('oled'), false);
+assert.equal(JSON.stringify(en.cases.izkito).includes('17420'), false);
+assert.equal(JSON.stringify(es.cases.izkito).includes('127.0.0.1'), false);
+assert.equal(en.cases.izkito.built.some((p: string) => p.includes('macOS Focus')), true);
+assert.equal(es.cases.izkito.built.some((p: string) => p.includes('Concentración')), true);
+assert.equal('progress' in en.cases.izkito, false);
+assert.equal('progress' in es.cases.izkito, false);
 
 console.log('design-tokens check ok');
