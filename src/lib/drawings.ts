@@ -12,6 +12,8 @@ export type DrawingSpan = { lg: 3 | 6; sm: 2 | 4 };
 
 export const DRAWINGS: readonly Drawing[] = [];
 
+export const FIXTURE_COUNT = 11;
+
 export function allowDrawingsFixture(
   env: {
     VERCEL_ENV?: string;

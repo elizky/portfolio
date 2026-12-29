@@ -1,6 +1,7 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { Drawings } from '@/components/lab/Drawings';
+import { Drawings, DrawingsFallback } from '@/components/lab/Drawings';
 import {
   DRAWINGS,
   shouldLoadFixture,
@@ -20,15 +21,24 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+async function DrawingsBody({ useFixture }: { useFixture: boolean }) {
+  const drawings = useFixture
+    ? sortDrawings((await import('@/lib/drawings.fixture')).FIXTURE_DRAWINGS)
+    : sortDrawings(DRAWINGS);
+  validateDrawingList(drawings);
+  return <Drawings drawings={drawings} />;
+}
+
 export default async function DrawingsPage({
   searchParams,
 }: {
   searchParams: Promise<{ fixture?: string }>;
 }) {
   const { fixture } = await searchParams;
-  const drawings = shouldLoadFixture(fixture)
-    ? sortDrawings((await import('@/lib/drawings.fixture')).FIXTURE_DRAWINGS)
-    : sortDrawings(DRAWINGS);
-  validateDrawingList(drawings);
-  return <Drawings drawings={drawings} />;
+  const useFixture = shouldLoadFixture(fixture);
+  return (
+    <Suspense fallback={<DrawingsFallback empty={!useFixture} />}>
+      <DrawingsBody useFixture={useFixture} />
+    </Suspense>
+  );
 }

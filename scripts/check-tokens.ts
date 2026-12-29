@@ -12,6 +12,7 @@ import {
 } from '../src/lib/lab.ts';
 import {
   DRAWINGS,
+  FIXTURE_COUNT,
   allowDrawingsFixture,
   drawingSpan,
   ratioLabel,
@@ -126,6 +127,7 @@ assert.equal(SPOTIFY_ISKI.includes('?'), false);
 assert.equal(YOUTUBE_ISKI, 'https://www.youtube.com/@izkymusica');
 assert.equal(YOUTUBE_VLOGS, 'https://www.youtube.com/@soyelizky');
 assert.equal(DRAWINGS.length, 0);
+assert.equal(FIXTURE_COUNT, 11);
 validateDrawingList(DRAWINGS);
 assert.deepEqual(drawingSpan(900, 1200), { lg: 3, sm: 2 });
 assert.deepEqual(drawingSpan(1000, 1000), { lg: 3, sm: 2 });
@@ -552,9 +554,16 @@ assert.equal(drawingsUi.includes('block md:hidden'), true);
 assert.equal(drawingsUi.includes('hidden md:block lg:hidden'), true);
 assert.equal(drawingsUi.includes('hidden lg:block'), true);
 assert.equal(drawingsUi.includes('lg:flex-row lg:flex-wrap'), true);
-assert.equal(loadingUi.includes('DrawingsHeader'), true);
+assert.equal(drawingsUi.includes('hidden lg:inline-block'), true);
+assert.equal(drawingsUi.includes('lg:hidden'), true);
+assert.equal(drawingsUi.includes('≤ 1.1 → 3 / 2 · &gt; 1.1 → 6 / 4'), true);
+assert.equal(loadingUi.includes('DrawingsFallback'), true);
+assert.equal(loadingUi.includes('DrawingsLoadingBody'), true);
+assert.equal(loadingUi.includes('mt-16'), false);
 assert.equal(galleryUi.includes('onImg'), true);
 assert.equal(galleryUi.includes('SWIPE_DEAD'), true);
+assert.equal(galleryUi.includes('tabIndex={-1}'), true);
+assert.equal(galleryUi.includes('overlayRef.current?.focus()'), true);
 
 assert.equal(IZKITO_YEAR, '2026');
 assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83');

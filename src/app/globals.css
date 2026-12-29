@@ -1354,6 +1354,11 @@ html[data-lab-view='list'] .lab-view-list {
   touch-action: none;
 }
 
+.lb:focus,
+.lb:focus-visible {
+  outline: none;
+}
+
 .lb-top {
   display: flex;
   justify-content: space-between;

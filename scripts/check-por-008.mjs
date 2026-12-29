@@ -193,6 +193,8 @@ for (const locale of LOCALES) {
   const dialog = page.locator('[role="dialog"]');
   await dialog.waitFor({ state: 'visible' });
   assert.equal(await dialog.getAttribute('data-lb-index'), '1');
+  const openedOn = await page.evaluate(() => document.activeElement?.getAttribute('role'));
+  assert.equal(openedOn, 'dialog', 'focus dialog after image click');
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'detached' });
   const focused = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
@@ -300,6 +302,8 @@ for (const locale of LOCALES) {
   await page.waitForTimeout(80);
   assert.equal(await dialog.count(), 1, 'tap on image keeps lightbox open');
   assert.equal(await dialog.getAttribute('data-lb-index'), '0');
+  const afterTap = await page.evaluate(() => document.activeElement?.getAttribute('role'));
+  assert.equal(afterTap, 'dialog', 'focus stays on dialog after image tap');
 
   await page.mouse.move(cx, cy);
   await page.mouse.down();
@@ -310,6 +314,102 @@ for (const locale of LOCALES) {
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'detached' });
   await context.close();
+}
+
+{
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addCookies([cookie('en')]);
+  const page = await context.newPage();
+  await page.goto(`${BASE}/lab/drawings?fixture=1`, { waitUntil: 'networkidle' });
+
+  async function visibleSpanNotes() {
+    return page.locator('.dr-span-notes > .bp-note').evaluateAll((els) =>
+      els
+        .filter((el) => getComputedStyle(el).display !== 'none')
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            top: Math.round(r.top),
+            height: r.height,
+            width: r.width,
+            text: el.textContent ?? '',
+          };
+        }),
+    );
+  }
+
+  for (const width of [1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const vis = await visibleSpanNotes();
+    assert.equal(vis.length, 2, `span notes at ${width}: ${vis.length}`);
+    assert.equal(
+      vis.some((n) => n.text.includes('portrait')),
+      false,
+      `short span at ${width}`,
+    );
+    assert.equal(vis[0].top, vis[1].top, `one line at ${width}`);
+    assert.ok(vis[0].height <= 22, `span height ${vis[0].height} at ${width}`);
+    assert.ok(vis[1].height <= 22, `button height ${vis[1].height} at ${width}`);
+    const combined = vis[0].width + vis[1].width + 16;
+    assert.ok(combined <= 1080, `notes ${combined}px at ${width}`);
+  }
+  await context.close();
+}
+
+async function measureCls(url) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.addCookies([cookie('en')]);
+  await context.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__cls += entry.value;
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  const page = await context.newPage();
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  const metaLoading = await page.locator('.dr-meta').evaluate((el) => el.getBoundingClientRect().top);
+  const anchorLoading = await page
+    .locator('.dr-empty-frame, .drawings-grid')
+    .first()
+    .evaluate((el) => el.getBoundingClientRect().top);
+  await page.waitForLoadState('networkidle');
+  const metaLoaded = await page.locator('.dr-meta').evaluate((el) => el.getBoundingClientRect().top);
+  const anchorLoaded = await page
+    .locator('.dr-empty-frame, .drawings-grid')
+    .first()
+    .evaluate((el) => el.getBoundingClientRect().top);
+  const cls = await page.evaluate(() => window.__cls);
+  await context.close();
+  return { cls, metaLoading, metaLoaded, anchorLoading, anchorLoaded };
+}
+
+{
+  const empty = await measureCls(`${BASE}/lab/drawings`);
+  assert.ok(Math.abs(empty.metaLoading - empty.metaLoaded) <= 1, `empty meta jump ${empty.metaLoading} → ${empty.metaLoaded}`);
+  assert.ok(
+    Math.abs(empty.anchorLoading - empty.anchorLoaded) <= 1,
+    `empty frame jump ${empty.anchorLoading} → ${empty.anchorLoaded}`,
+  );
+  assert.ok(empty.cls < 0.1, `empty CLS ${empty.cls}`);
+
+  const fixture = await measureCls(`${BASE}/lab/drawings?fixture=1`);
+  assert.ok(
+    Math.abs(fixture.metaLoading - fixture.metaLoaded) <= 1,
+    `fixture meta jump ${fixture.metaLoading} → ${fixture.metaLoaded}`,
+  );
+  assert.ok(
+    Math.abs(fixture.anchorLoading - fixture.anchorLoaded) <= 1,
+    `fixture grid jump ${fixture.anchorLoading} → ${fixture.anchorLoaded}`,
+  );
+  assert.ok(fixture.cls < 0.1, `fixture CLS ${fixture.cls}`);
+}
+
+{
+  const loadingSrc = readFileSync(new URL('../src/app/lab/drawings/loading.tsx', import.meta.url), 'utf8');
+  assert.equal(loadingSrc.includes('drawing-skel'), false);
+  assert.equal(loadingSrc.includes('mt-16'), false);
 }
 
 await browser.close();

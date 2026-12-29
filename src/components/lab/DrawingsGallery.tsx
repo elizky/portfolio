@@ -204,7 +204,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     html.style.overflow = 'hidden';
     body.style.overflow = 'hidden';
     shell?.setAttribute('inert', '');
-    overlayRef.current?.querySelector<HTMLElement>('[data-lb-close]')?.focus();
+    overlayRef.current?.focus();
     return () => {
       html.style.overflow = prevHtml;
       body.style.overflow = prevBody;
@@ -307,7 +307,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
       const first = list[0];
       const last = list[list.length - 1];
       const active = document.activeElement;
-      if (event.shiftKey && active === first) {
+      if (event.shiftKey && (active === first || active === overlayRef.current)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && active === last) {
@@ -368,6 +368,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     const dist = Math.hypot(start.dx, start.dy);
     if (dist <= SWIPE_DEAD) {
       if (!start.onImg) close();
+      else overlay?.focus();
       return;
     }
 
@@ -457,6 +458,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
               role="dialog"
               aria-modal="true"
               aria-label={copy(drawing, locale).title}
+              tabIndex={-1}
               data-lb-index={index}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
