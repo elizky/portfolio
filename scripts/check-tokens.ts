@@ -317,7 +317,7 @@ assert.equal(selectedWork.includes('bitacorizky-screenshot.png'), true);
 assert.equal(selectedWork.includes('mobileSrc'), true);
 assert.equal(
   selectedWork.includes(
-    '(min-width: 1280px) 712px, (min-width: 1024px) 66vw, 100vw',
+    '(min-width: 1440px) 712px, (min-width: 1024px) 66vw, 100vw',
   ),
   true,
 );
@@ -336,7 +336,7 @@ assert.equal(caseStudy.includes('hidden lg:block'), true);
 assert.equal(caseStudy.includes('kinecta.izky'), false);
 assert.equal(caseStudy.includes('project.hero?.src'), true);
 assert.equal(
-  caseStudy.includes('(min-width: 1280px) 1080px, 100vw'),
+  caseStudy.includes('(min-width: 1440px) 1080px, 100vw'),
   true,
 );
 assert.equal(caseStudy.includes('kinecta-patient-mobile.png'), true);
@@ -430,6 +430,6 @@ assert.equal(sitemap.includes('/lab/design-system'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.6');
+assert.equal(pkg.version, '0.5.7');
 
 console.log('design-tokens check ok');
