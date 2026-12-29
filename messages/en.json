@@ -330,37 +330,33 @@
         "Four default views — Face, Metrics, Weather and MEP dollar — rotate every 12 s. A swipe changes the view and pauses rotation for 30 s; the board can also stay in manual mode. The animated face has six base states: idle with blink, asleep, working, listening, OK/celebration and error, plus optional extras (a heart on tap, dizziness on shake, idle animations). Screen and touch sit at 180° because the USB-C port is on the left, with a 0°/180° selector.",
         "Metrics put the next Outlook work meeting — read through macOS Calendar — on the full top row, with Alerts and incomplete Apple Reminders underneath. Alerts tally today's WhatsApp, Teams and Grok Bot notifications (up to 99). A new one shows the face in that app's color for 5 s; a tap dismisses it. Counts reset at midnight or from the panel. They are arrivals during the day, not unread leftovers. Tapping Reminders, Next meeting or Alerts opens the matching Mac app. Weather comes from Open-Meteo. The dollar view is MEP buy and sell from dolarapi.com, with an arrow against the last rate stored on the board.",
         "Pomodoro starts from the board or the panel (25 min by default): rotation stops, the concentration face stays on, and the rim fills clockwise with elapsed time. When it ends, the face celebrates for 5 s in green. Starting a Pomodoro also turns on macOS Focus via Shortcuts; when the timer ends, Izkito shows how many alerts arrived and from which app.",
-        "Context rules, in priority order: Pomodoro, then a one-shot meeting warning (1–15 min before, 10 s), an in-meeting face with the label “In meeting”, then now-playing from Spotify or Apple Music, then the normal rotation. Voice notes: say “Jarvis” or hold the face to record up to 60 s. The Mac transcribes locally with whisper.cpp and files the text in Apple Notes, folder Izkito. If the Mac is away, audio waits on the microSD and sends when the board reconnects.",
+        "Context rules, in priority order: Pomodoro, then a one-shot meeting warning (1–15 min before, 10 s), an in-meeting face with the label “In meeting”, then now-playing from Spotify or Apple Music, then the normal rotation.",
         "A local web panel on the Mac reorders and enables views, sets rotation, color, brightness, night mode and orientation, stores up to four custom views, and drives the visual face editor — a 240×284 canvas with 10 eye shapes, 7 brows and 9 mouths — without reflashing the firmware. Configuration is saved on the Mac and in the board's NVS."
       ],
       "architecture": [
-        "A Python bridge on the Mac gathers data from macOS and decides which context rule applies. It sends configuration, metrics and states to the board over USB. The board draws the interface, runs rotation and Pomodoro, and sends recorded audio and tap-to-open events back over USB. The local web panel talks to the bridge over local HTTP; configuration is stored on the Mac and in the board's NVS.",
-        "The board is a Waveshare ESP32-S3-Touch-LCD-1.83: ST7789 240×284, capacitive touch, USB-C for power and serial data. Firmware is C on ESP-IDF v6.0.2 and FreeRTOS, with LVGL 9. macOS integrations use EventKit via JavaScript for Automation for Calendar, JXA for Reminders, log stream for notifications, and AppleScript for Spotify, Apple Music and Apple Notes. Voice is 16 kHz PCM transcribed locally with whisper.cpp. External APIs: Open-Meteo and dolarapi.com."
+        "A Python bridge on the Mac gathers data from macOS and decides which context rule applies. It sends configuration, metrics and states to the board over USB. The board draws the interface, runs rotation and Pomodoro, and sends tap-to-open events back over USB. The local web panel talks to the bridge over local HTTP; configuration is stored on the Mac and in the board's NVS.",
+        "The board is a Waveshare ESP32-S3-Touch-LCD-1.83: ST7789 240×284, capacitive touch, USB-C for power and serial data. Firmware is C on ESP-IDF v6.0.2 and FreeRTOS, with LVGL 9. macOS integrations use EventKit via JavaScript for Automation for Calendar, JXA for Reminders, log stream for notifications, and AppleScript for Spotify and Apple Music. External APIs: Open-Meteo and dolarapi.com."
       ],
       "timeline": [
         {
           "when": "August 2026",
-          "body": "Original voice assistant. The board detected “Jarvis” on-device and sent the audio to Cerebrizky. That build already had a face, clock, weather, dollar, Pomodoro and a tools menu."
+          "body": "It started as a voice assistant. The board listened for a wake word and sent the audio to an app I built. It already had a face, clock, weather, dollar rate and Pomodoro."
         },
         {
           "when": "November – mid-December 2026",
-          "body": "A pause, then a pocket-assistant exploration. Nicolas kept the Waveshare and visual-only feedback instead of buying another board just for a speaker."
+          "body": "After a break, I explored a portable format. I ended up making the screen the center of the experience."
         },
         {
-          "when": "25 Dec 2026 — first pivot",
-          "body": "A fixed desktop device, always plugged into the MacBook Pro over USB-C. Pocket mode, battery and a Home Assistant panel on this board were dropped. Cerebrizky was retired in favor of Apple apps. V1 and V1.1 added a USB bridge, a 16-state face sheet, local voice notes into Apple Notes, and hands-free “Jarvis” on the new flow."
+          "when": "Dec 25, 2026",
+          "body": "I turned it into a fixed desk companion connected to the Mac. V2 simplified it: a screen that rotates through widgets, a simpler face with the Pomodoro built in, and a local web panel to customize it."
         },
         {
-          "when": "25 Dec 2026 — second pivot",
-          "body": "Izkito V2: a rotating widget display, fewer face states, Pomodoro as a rim around the face, and a local Mac panel to customize it. Voice simplified to a single Apple Notes inbox. Times locked in: 12 s rotation, 30 s pause after a swipe, 5 s celebration."
+          "when": "Dec 26, 2026",
+          "body": "I added my work calendar. Now it warns me before a meeting, changes its face during the call and shows the music that's playing."
         },
         {
-          "when": "26 Dec 2026",
-          "body": "The Outlook work calendar, read through macOS Calendar, replaced Cursor usage on the metrics view so the meeting title could use the full top row. Context rules followed: meeting warning, in-meeting face, and now-playing."
-        },
-        {
-          "when": "28 Dec 2026",
-          "body": "Alert counts were defined as a daily total, with an immediate zero sent at midnight. Tapping a metrics cell opens the matching app on the Mac. Pomodoro now also drives macOS Focus."
+          "when": "Dec 28, 2026",
+          "body": "I improved the daily alerts, added shortcuts to Mac apps from the screen and linked the Pomodoro to macOS Focus mode."
         }
       ],
       "challenges": [
@@ -379,10 +375,6 @@
         {
           "title": "Count notifications from macOS unified logs",
           "body": "WhatsApp, Teams and Grok Bot have no shared API. The bridge listens to log stream, maps the app by its identifier, and applies a 2 s debounce so the same delivery is not counted twice. It knows when an alert arrives, not when it is read. Day change used to reset the internal value while the screen kept the old number; a thread now sends zero to the board at 00:00."
-        },
-        {
-          "title": "Don't lose notes if the Mac sleeps",
-          "body": "Audio travels over serial in Base64 blocks with CRC32. If the Mac does not answer, the recording is stored on the microSD (up to 20 notes or 40 MB) with an index written to a temp file and then renamed. When the connection returns, the queue drains on its own."
         }
       ],
       "coverAlt": "Render of current Izkito V2 screens from the web panel preview: face, metrics, Pomodoro, weather, MEP dollar and celebration. Sample data.",

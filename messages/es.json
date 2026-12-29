@@ -330,37 +330,33 @@
         "Por defecto tiene cuatro vistas: Cara, Métricas, Clima y Dólar MEP. Cambian solas cada 12 segundos. Si deslizás el dedo, pasa a otra vista y deja de alternar durante 30 segundos. También tiene modo manual. La cara animada tiene seis estados básicos: en reposo y parpadeando, dormida, trabajando, escuchando, OK/festejo y error. Opcionalmente se pueden activar otros: un corazón cuando la tocás, mareo cuando la sacudís y animaciones de reposo. La imagen y el área táctil están giradas 180° porque el USB-C queda a la izquierda, y se puede elegir entre 0° y 180°.",
         "En Métricas, toda la parte de arriba muestra la próxima reunión de mi calendario laboral de Outlook, que Izkito lee desde Calendario de macOS. Abajo están Avisos y Pendientes; este último muestra los recordatorios sin completar de Apple Reminders. Avisos cuenta los del día que llegaron de WhatsApp, Teams y Grok Bot, hasta 99. Cuenta todo lo que llegó, aunque ya se haya leído. Cuando llega un aviso, aparece la cara durante 5 segundos con el color y el nombre de la app, y se cierra al tocarla. Los contadores vuelven a cero a las 00:00 o desde el panel. Si tocás Pendientes, se abre Recordatorios; si tocás Próxima reunión, Calendario; y si tocás Avisos, la app del último aviso. El clima sale de Open-Meteo. En la vista del dólar aparecen solo la compra y la venta del MEP, tomadas de dolarapi.com, con una flecha que compara el valor con la cotización anterior guardada en la placa.",
         "El Pomodoro se puede iniciar desde la placa o desde el panel; por defecto dura 25 minutos. Mientras corre, las vistas dejan de alternar y queda la cara de concentración. El borde de la pantalla se va llenando en el sentido de las agujas del reloj a medida que pasa el tiempo. Al terminar, Izkito festeja en verde durante 5 segundos. Cuando empieza un Pomodoro, la Mac activa Concentración mediante Atajos. Al terminar, Izkito muestra cuántos avisos llegaron y de qué app.",
-        "Según lo que esté pasando, Izkito muestra esto, en orden de prioridad: el Pomodoro; un aviso único de 10 segundos antes de una reunión (5 minutos antes, configurable entre 1 y 15); una cara con el texto “En reunión”; la música que suena en Spotify o Apple Music; y, si no pasa nada de eso, las vistas de siempre. Para grabar una nota de voz de hasta 60 segundos, decís “Jarvis” o mantenés apretada la cara. La Mac la pasa a texto sin mandarla afuera, con whisper.cpp, y la guarda en la carpeta Izkito de Apple Notes. Si la Mac no está disponible, el audio queda en la microSD y se envía cuando se vuelve a conectar.",
+        "Según lo que esté pasando, Izkito muestra esto, en orden de prioridad: el Pomodoro; un aviso único de 10 segundos antes de una reunión (5 minutos antes, configurable entre 1 y 15); una cara con el texto “En reunión”; la música que suena en Spotify o Apple Music; y, si no pasa nada de eso, las vistas de siempre.",
         "Desde el panel web local de la Mac se pueden ordenar y activar las vistas, elegir la rotación, el color, el brillo, el modo noche y la orientación, y crear hasta 4 vistas personalizadas. Ahí también está el editor visual de caras, un área de dibujo de 240×284 con 10 formas de ojos, 7 de cejas y 9 de boca. Nada de esto requiere volver a cargar el firmware. La configuración se guarda en la Mac y en la memoria NVS de la placa."
       ],
       "architecture": [
-        "El bridge, escrito en Python, junta datos de macOS y decide qué tiene que mostrar Izkito. Por USB le manda a la placa la configuración, las métricas y los estados. La placa dibuja la interfaz y se encarga de alternar las vistas y del Pomodoro. Por el mismo USB devuelve el audio grabado y los toques que abren apps. El panel web se comunica con el bridge por HTTP local. La configuración queda guardada en la Mac y en la memoria NVS de la placa.",
-        "La placa es una Waveshare ESP32-S3-Touch-LCD-1.83: pantalla LCD ST7789 de 240×284, táctil capacitiva, con un USB-C para alimentarla y para transmitir datos por serie. El firmware está escrito en C sobre ESP-IDF v6.0.2 y FreeRTOS, con LVGL 9. Para conectarse con macOS usa EventKit a través de JavaScript for Automation en Calendario, JXA en Recordatorios, log stream para las notificaciones y AppleScript para Spotify, Apple Music y Apple Notes. La voz es audio PCM de 16 kHz y se transcribe localmente con whisper.cpp. Las APIs externas son Open-Meteo y dolarapi.com."
+        "El bridge, escrito en Python, junta datos de macOS y decide qué tiene que mostrar Izkito. Por USB le manda a la placa la configuración, las métricas y los estados. La placa dibuja la interfaz y se encarga de alternar las vistas y del Pomodoro. Por el mismo USB devuelve los toques que abren apps. El panel web se comunica con el bridge por HTTP local. La configuración queda guardada en la Mac y en la memoria NVS de la placa.",
+        "La placa es una Waveshare ESP32-S3-Touch-LCD-1.83: pantalla LCD ST7789 de 240×284, táctil capacitiva, con un USB-C para alimentarla y para transmitir datos por serie. El firmware está escrito en C sobre ESP-IDF v6.0.2 y FreeRTOS, con LVGL 9. Para conectarse con macOS usa EventKit a través de JavaScript for Automation en Calendario, JXA en Recordatorios, log stream para las notificaciones y AppleScript para Spotify y Apple Music. Las APIs externas son Open-Meteo y dolarapi.com."
       ],
       "timeline": [
         {
           "when": "Agosto 2026",
-          "body": "El primer asistente de voz. La placa detectaba “Jarvis” y le mandaba el audio a Cerebrizky. Ya tenía cara, reloj, clima, dólar, Pomodoro y un menú de herramientas."
+          "body": "Empezó como un asistente de voz. La placa escuchaba una palabra de activación y mandaba el audio a una app propia. Ya tenía cara, reloj, clima, dólar y Pomodoro."
         },
         {
           "when": "Noviembre – mediados de diciembre de 2026",
-          "body": "Hice una pausa y probé la idea de un asistente de bolsillo. Decidí quedarme con la Waveshare y mostrar todo en pantalla, sin comprar otra placa solo para tener parlante."
+          "body": "Después de una pausa, exploré llevarlo a un formato portátil. Terminé apostando por la pantalla como centro de la experiencia."
         },
         {
-          "when": "25/12/2026 — primer cambio",
-          "body": "Pasó a ser un aparato fijo para el escritorio, siempre enchufado por USB-C a la MacBook Pro. Descarté el modo bolsillo, la batería y un panel de Home Assistant en esta placa. Dejé Cerebrizky y pasé a las apps de Apple. En la V1 y la V1.1 se sumaron la conexión con la Mac por USB, una lámina con 16 estados de la cara, notas de voz que se transcriben localmente y van a Apple Notes, y la activación con “Jarvis” en esta versión nueva."
-        },
-        {
-          "when": "25/12/2026 — segundo cambio",
-          "body": "Izkito V2: una pantalla que va mostrando distintos widgets, menos estados de la cara, el Pomodoro como un borde alrededor de la cara y un panel local en la Mac para personalizarlo. La voz quedó reducida a una sola bandeja en Apple Notes. Los tiempos quedaron fijos: 12 segundos entre vistas, 30 segundos de pausa después de deslizar y 5 segundos de festejo."
+          "when": "25/12/2026",
+          "body": "Lo convertí en un compañero fijo de escritorio, conectado a la Mac. En la V2 lo simplifiqué: una pantalla que alterna entre widgets, una cara más simple con el Pomodoro integrado y un panel web local para personalizarlo."
         },
         {
           "when": "26/12/2026",
-          "body": "En la vista de métricas saqué el consumo de Cursor y puse mi calendario laboral de Outlook, leído desde Calendario de macOS. Así, el título de la reunión ocupa toda la fila de arriba. Después se agregaron las reglas para mostrar el aviso de reunión, la cara de reunión en curso y la música que está sonando."
+          "body": "Sumé mi calendario de trabajo. Ahora avisa antes de una reunión, cambia de cara durante la llamada y muestra la música que está sonando."
         },
         {
           "when": "28/12/2026",
-          "body": "El contador de avisos pasó a sumar los de todo el día, y a medianoche se manda el cero a la placa. Al tocar una celda de métricas se abre la app correspondiente en la Mac. El Pomodoro también activa Concentración de macOS."
+          "body": "Mejoré los avisos del día, agregué accesos directos a apps de la Mac desde la pantalla y conecté el Pomodoro con el modo Concentración de macOS."
         }
       ],
       "challenges": [
@@ -379,10 +375,6 @@
         {
           "title": "Contar notificaciones con los registros de macOS",
           "body": "WhatsApp, Teams y Grok Bot no tienen una forma común de conectarse. El bridge escucha log stream, reconoce la app por su identificador y usa un antirrebote de 2 segundos para no contar dos veces el mismo aviso. Sabe cuándo llega un aviso, pero no cuándo se lee. Al cambiar el día, el valor interno volvía a cero, pero la pantalla podía seguir mostrando el número anterior. Ahora un hilo le manda el cero a la placa a las 00:00."
-        },
-        {
-          "title": "No perder notas si la Mac se duerme",
-          "body": "El audio viaja por serie en bloques Base64 con verificación CRC32. Si la Mac no responde, la grabación se guarda en la microSD, donde entran hasta 20 notas o 40 MB. El índice de las notas se escribe primero en un archivo temporal y después se renombra. Cuando vuelve la conexión, las notas pendientes se envían solas."
         }
       ],
       "coverAlt": "Render hecho con la vista previa del panel web: pantallas actuales de Izkito V2, con la cara, métricas, Pomodoro, clima, dólar MEP y festejo. Datos de ejemplo.",
