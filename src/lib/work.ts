@@ -14,6 +14,7 @@ export type WorkImage = {
   src: string;
   width: number;
   height: number;
+  mobileSrc?: string;
 };
 
 export type WorkProject = {
@@ -25,6 +26,7 @@ export type WorkProject = {
   liveLabel?: string;
   accent?: string;
   image?: WorkImage;
+  hero?: WorkImage;
   gallery?: {
     patient: WorkImage;
     plan: WorkImage;
@@ -41,19 +43,24 @@ export const WORK: WorkProject[] = [
       'Next.js 16 · React 19 · TypeScript · Tailwind CSS · Radix UI · Prisma · PostgreSQL (Neon) · NextAuth',
     image: {
       src: '/images/work/kinecta.png',
-      width: 1200,
-      height: 675,
+      width: 1424,
+      height: 890,
+    },
+    hero: {
+      src: '/images/work/kinecta-hero.png',
+      width: 2160,
+      height: 1216,
     },
     gallery: {
       patient: {
         src: '/images/work/kinecta-patient-mobile.png',
-        width: 780,
-        height: 1688,
+        width: 1056,
+        height: 792,
       },
       plan: {
         src: '/images/work/kinecta-plan-builder.png',
-        width: 2880,
-        height: 4182,
+        width: 872,
+        height: 654,
       },
     },
   },
@@ -68,8 +75,9 @@ export const WORK: WorkProject[] = [
     liveLabel: 'calculizky.com',
     image: {
       src: '/images/work/calculizky.png',
-      width: 1056,
-      height: 1320,
+      width: 872,
+      height: 1090,
+      mobileSrc: '/images/work/mobile/calculizky.png',
     },
   },
   {
@@ -83,8 +91,8 @@ export const WORK: WorkProject[] = [
     liveLabel: 'bitacorizky.com',
     image: {
       src: '/images/work/bitacorizky.png',
-      width: 1200,
-      height: 750,
+      width: 1056,
+      height: 660,
     },
   },
   {
@@ -108,6 +116,11 @@ export const WORK: WorkProject[] = [
     tier: 'other',
     accent: '#56A964',
     stack: 'Next.js · React · TypeScript · Tailwind CSS',
+    image: {
+      src: '/images/work/fulbito.png',
+      width: 1240,
+      height: 776,
+    },
   },
 ];
 

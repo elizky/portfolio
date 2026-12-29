@@ -8,7 +8,9 @@ export function MediaSlot({
   ratio = '16 / 10',
   note,
   noteClassName,
+  caption,
   src,
+  mobileSrc,
   alt = '',
   fit = 'cover',
 }: {
@@ -17,10 +19,17 @@ export function MediaSlot({
   ratio?: string;
   note?: string;
   noteClassName?: string;
+  caption?: string;
   src?: string;
+  mobileSrc?: string;
   alt?: string;
   fit?: 'cover' | 'contain';
 }) {
+  const imgClass =
+    fit === 'contain'
+      ? 'h-full w-full object-contain object-center'
+      : 'h-full w-full object-cover object-top';
+
   return (
     <div className={cn('min-w-0', className)}>
       {note ? (
@@ -34,28 +43,46 @@ export function MediaSlot({
         aria-hidden={src ? undefined : true}
       >
         {src ? (
-          <span
-            className={cn(
-              'media-slot-media',
-              fit === 'contain' && 'media-slot-media--padded',
-            )}
-          >
-            <Image
-              src={src}
-              alt={alt || label}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className={
-                fit === 'contain'
-                  ? 'object-contain object-center'
-                  : 'object-cover object-top'
-              }
-            />
-          </span>
+          mobileSrc ? (
+            <picture
+              className={cn(
+                'media-slot-media',
+                fit === 'contain' && 'media-slot-media--padded',
+              )}
+            >
+              <source media="(max-width: 639px)" srcSet={mobileSrc} />
+              {/* native img so <picture> currentSrc switches at 639px */}
+              <img src={src} alt={alt || label} className={imgClass} />
+            </picture>
+          ) : (
+            <span
+              className={cn(
+                'media-slot-media',
+                fit === 'contain' && 'media-slot-media--padded',
+              )}
+            >
+              <Image
+                src={src}
+                alt={alt || label}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className={imgClass}
+              />
+            </span>
+          )
         ) : (
           <span className="ed-meta px-4 text-center">{label}</span>
         )}
       </div>
+      {caption ? (
+        <span
+          className="bp-note"
+          aria-hidden="true"
+          style={{ display: 'block', marginTop: '8px' }}
+        >
+          {caption}
+        </span>
+      ) : null}
     </div>
   );
 }

@@ -215,6 +215,7 @@ export function SelectedWork({
             note="col 1–8 · aspect: 16/10 · bg: #232323"
             noteClassName="hidden lg:block"
             src={featured.image?.src}
+            mobileSrc={featured.image?.mobileSrc}
             alt={t(`${featured.i18nKey}.name`)}
           />
           <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
@@ -244,6 +245,12 @@ export function SelectedWork({
                 note={layout.note}
                 noteClassName="hidden lg:block"
                 src={project.image?.src}
+                mobileSrc={project.image?.mobileSrc}
+                caption={
+                  project.slug === 'bitacorizky'
+                    ? 'bitacorizky-screenshot.png'
+                    : undefined
+                }
                 alt={t(`${project.i18nKey}.name`)}
               />
               <CopyBlock project={project} />
@@ -268,6 +275,7 @@ export function SelectedWork({
                   note={layout.note}
                   noteClassName="hidden lg:block"
                   src={project.image?.src}
+                  mobileSrc={project.image?.mobileSrc}
                   alt={t(`${project.i18nKey}.name`)}
                 />
                 <CopyBlock project={project} />

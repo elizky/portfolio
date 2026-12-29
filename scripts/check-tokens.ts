@@ -80,6 +80,13 @@ const fulbito = getWork('fulbito');
 assert.ok(fulbito);
 assert.equal(fulbito.liveUrl, undefined);
 assert.equal(fulbito.accent, designTokens.brand.fulbito);
+assert.equal(fulbito.image?.src, '/images/work/fulbito.png');
+assert.equal(kinecta.hero?.src, '/images/work/kinecta-hero.png');
+assert.equal(kinecta.image?.src, '/images/work/kinecta.png');
+assert.equal(
+  getWork('calculizky')?.image?.mobileSrc,
+  '/images/work/mobile/calculizky.png',
+);
 const fondo = getWork('fondo-agencia');
 assert.ok(fondo);
 assert.equal(fondo.accent, undefined);
@@ -287,6 +294,15 @@ assert.equal(bpNote.includes("aria-hidden=\"true\""), true);
 assert.equal(bpNote.includes('bp-note'), true);
 assert.equal(bpNote.includes("split(' · ')"), true);
 
+const mediaSlot = readFileSync(
+  new URL('../src/components/work/MediaSlot.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(mediaSlot.includes('<picture'), true);
+assert.equal(mediaSlot.includes('(max-width: 639px)'), true);
+assert.equal(mediaSlot.includes("display: 'block'"), true);
+assert.equal(mediaSlot.includes("marginTop: '8px'"), true);
+
 const selectedWork = readFileSync(
   new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
   'utf8',
@@ -295,6 +311,8 @@ assert.equal(selectedWork.includes('empty · 9'), true);
 assert.equal(selectedWork.includes('::first-letter { color:'), true);
 assert.equal(selectedWork.includes('#EDEDED'), true);
 assert.equal(selectedWork.includes("variant === 'index'"), true);
+assert.equal(selectedWork.includes('bitacorizky-screenshot.png'), true);
+assert.equal(selectedWork.includes('mobileSrc'), true);
 
 const caseStudy = readFileSync(
   new URL('../src/components/work/CaseStudy.tsx', import.meta.url),
@@ -308,6 +326,8 @@ assert.equal(caseStudy.includes('justify-end · text-align: right'), true);
 assert.equal(caseStudy.includes('col 1–4 · aspect: 16/9'), true);
 assert.equal(caseStudy.includes('hidden lg:block'), true);
 assert.equal(caseStudy.includes('kinecta.izky'), false);
+assert.equal(caseStudy.includes('project.hero?.src'), true);
+assert.equal(caseStudy.includes('kinecta-patient-mobile.png'), true);
 
 const labExplorer = readFileSync(
   new URL('../src/components/lab/LabExplorer.tsx', import.meta.url),
@@ -342,10 +362,13 @@ assert.equal(css.includes('border: 1px solid var(--line)'), true);
 assert.equal(css.includes('.lab-thumb:hover'), true);
 assert.equal(/\.lab-thumb \{[^}]*box-shadow/.test(css), false);
 assert.equal(existsSync(new URL('../public/images/work/kinecta.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/kinecta-hero.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/kinecta-patient-mobile.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/kinecta-plan-builder.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/calculizky.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/mobile/calculizky.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/work/bitacorizky.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/images/work/fulbito.png', import.meta.url)), true);
 assert.equal(existsSync(new URL('../public/images/lab/izkito.png', import.meta.url)), true);
 assert.equal(en.work.viewCase, 'View case study');
 assert.equal(es.work.viewCase, 'Ver caso de estudio');
@@ -379,6 +402,6 @@ assert.equal(sitemap.includes('/lab/design-system'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.3');
+assert.equal(pkg.version, '0.5.4');
 
 console.log('design-tokens check ok');

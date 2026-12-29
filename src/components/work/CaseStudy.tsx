@@ -96,7 +96,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           label={tWork('screenshot')}
           className="col-span-4 lg:col-span-12"
           ratio="16 / 9"
-          src={project.image?.src}
+          src={project.hero?.src ?? project.image?.src}
           alt={t(`${project.i18nKey}.name`)}
         />
         <Bp
@@ -147,12 +147,14 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           }
           noteClassName="hidden lg:block"
           src={project.gallery?.patient.src}
+          caption={
+            project.gallery ? 'kinecta-patient-mobile.png' : undefined
+          }
           alt={
             tCase.has('galleryPatientAlt')
               ? tCase('galleryPatientAlt')
               : tWork('screenshot')
           }
-          fit="contain"
         />
         <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
           empty · 7
