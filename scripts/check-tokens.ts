@@ -518,7 +518,7 @@ assert.equal(sitemap.includes('${SITE_ORIGIN}/lab/izkito'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.7.0');
+assert.equal(pkg.version, '0.7.1');
 assert.equal(en.drawings.emptyTitle, 'No drawings yet');
 assert.equal(es.drawings.emptyTitle, 'Todavía no hay dibujos');
 assert.equal(en.lab.hit.music, 'Music as Iski — Spotify');

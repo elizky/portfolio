@@ -174,6 +174,35 @@ for (const file of published) {
     false,
     `${file} OCR still has En desarrollo:\n${text}`,
   );
+  if (file.endsWith('-en.webp')) {
+    const editorial = [
+      'pantallas actuales',
+      'Bridge en Python',
+      'Servicios por Internet',
+      'Calendario y Recordatorios',
+      'Acciones en macOS',
+      'Logs unificados',
+      'Ojos · 10',
+      'Cejas · 7',
+      'Bocas · 9',
+      'estadíos de la mascota',
+      'Parpadeo cada',
+      'Propuesta de diseño',
+      'Fila 1',
+      'mostrador rotativo',
+      'El borde muestra',
+      'Fin del Pomodoro',
+      'Mismo preview del panel',
+    ];
+    const hit = editorial.filter((s) =>
+      text.toLowerCase().includes(s.toLowerCase()),
+    );
+    assert.equal(
+      hit.length,
+      0,
+      `${file} OCR still has Spanish editorial labels: ${hit}\n${text}`,
+    );
+  }
 }
 
 async function assertPaddedNotCropped(page, label) {
