@@ -10,6 +10,7 @@ import {
 import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
+import { BlueprintDimension } from '@/components/BlueprintDimension';
 import { cn } from '@/lib/utils';
 
 function ProjectLinks({
@@ -83,7 +84,7 @@ const SECONDARY_LAYOUT: Record<
   bitacorizky: {
     className: 'col-span-4 lg:col-span-6 lg:col-start-7 lg:mt-24',
     ratio: '16 / 10',
-    note: 'empty col 6 · col 7–12 · aspect: 16/10 · margin-top: 96px',
+    note: 'col 7–12 · aspect: 16/10 · margin-top: 96px',
     sizes: SIZES_COLS_6,
   },
 };
@@ -101,7 +102,7 @@ const INDEX_OTHER_LAYOUT: Record<
   'fondo-agencia': {
     className: 'col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-[88px]',
     ratio: '4 / 3',
-    note: 'empty col 7 · col 8–12 · aspect: 4/3 · margin-top: 88px',
+    note: 'col 8–12 · aspect: 4/3 · margin-top: 88px',
     sizes: SIZES_COLS_5,
   },
   fulbito: {
@@ -224,21 +225,19 @@ export function SelectedWork({
       )}
 
       {featured ? (
-        <article className="work-card site-grid mt-10 items-start gap-y-6 md:mt-14">
+        <article className="work-card site-grid bp-dimension-grid mt-10 items-start gap-y-6 md:mt-14">
           <MediaSlot
             label={shot}
-            className="col-span-4 lg:col-span-8"
+            className="col-span-4 lg:col-start-1 lg:col-span-8 lg:row-start-1"
             note="col 1–8 · aspect: 16/10 · bg: #232323"
             noteClassName="hidden lg:block"
             src={featured.image?.src}
             mobileSrc={featured.image?.mobileSrc}
             sizes={SIZES_FEATURED}
             alt={t(`${featured.i18nKey}.name`)}
+            dimensionId="work-kinecta"
           />
-          <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
-            empty · 9
-          </BlueprintNote>
-          <div className="col-span-4 lg:col-span-3">
+          <div className="col-span-4 lg:col-start-10 lg:col-span-3 lg:row-start-1">
             <BlueprintNote className="mb-2 hidden lg:block">
               :hover → border #525252
             </BlueprintNote>
@@ -248,10 +247,13 @@ export function SelectedWork({
               titleTag={isIndex ? 'h2' : 'h3'}
             />
           </div>
+          {featured.slug === 'kinecta' ? (
+            <BlueprintDimension target="work-kinecta" column={9} />
+          ) : null}
         </article>
       ) : null}
 
-      <div className="site-grid mt-16 items-start gap-y-12 md:mt-20">
+      <div className="site-grid bp-dimension-grid mt-16 items-start gap-y-12 md:mt-20">
         {secondaryWork.map((project) => {
           const layout = SECONDARY_LAYOUT[project.slug] ?? {
             className: 'col-span-4 lg:col-span-6',
@@ -275,6 +277,9 @@ export function SelectedWork({
                     : undefined
                 }
                 alt={t(`${project.i18nKey}.name`)}
+                dimensionId={
+                  project.slug === 'bitacorizky' ? 'work-bitacorizky' : undefined
+                }
               />
               <CopyBlock
                 project={project}
@@ -283,10 +288,13 @@ export function SelectedWork({
             </article>
           );
         })}
+        {secondaryWork.some((project) => project.slug === 'bitacorizky') ? (
+          <BlueprintDimension target="work-bitacorizky" column={6} />
+        ) : null}
       </div>
 
       {isIndex ? (
-        <div className="site-grid mt-16 items-start gap-y-12 md:mt-20">
+        <div className="site-grid bp-dimension-grid mt-16 items-start gap-y-12 md:mt-20">
           {otherWork.map((project) => {
             const layout = INDEX_OTHER_LAYOUT[project.slug] ?? {
               className: 'col-span-4 lg:col-span-6',
@@ -305,6 +313,13 @@ export function SelectedWork({
                   mobileSrc={project.image?.mobileSrc}
                   sizes={layout.sizes}
                   alt={t(`${project.i18nKey}.name`)}
+                  dimensionId={
+                    project.slug === 'fondo-agencia'
+                      ? 'work-fondo-agencia'
+                      : project.slug === 'fulbito'
+                        ? 'work-fulbito'
+                        : undefined
+                  }
                 />
                 <CopyBlock
                 project={project}
@@ -313,6 +328,12 @@ export function SelectedWork({
               </article>
             );
           })}
+          {otherWork.some((project) => project.slug === 'fondo-agencia') ? (
+            <BlueprintDimension target="work-fondo-agencia" column={7} />
+          ) : null}
+          {otherWork.some((project) => project.slug === 'fulbito') ? (
+            <BlueprintDimension target="work-fulbito" column={1} />
+          ) : null}
         </div>
       ) : null}
 

@@ -1,10 +1,19 @@
 import { useTranslations } from 'next-intl';
 import type { LabItem } from '@/lib/lab';
 
-export function LabItemLinks({ item }: { item: LabItem }) {
+export function LabItemLinks({
+  item,
+  newTabSuffix,
+}: {
+  item: LabItem;
+  newTabSuffix?: boolean;
+}) {
   const t = useTranslations('lab');
   const secondary = item.links.find((link) => link.href);
   if (!item.primaryDest && !secondary) return null;
+  const secondaryLabel = newTabSuffix
+    ? `${t('iskiYoutube')} (${t('opensInNewTab')})`
+    : t('iskiYoutube');
 
   return (
     <p className="lab-row-dest">
@@ -20,7 +29,7 @@ export function LabItemLinks({ item }: { item: LabItem }) {
           href={secondary.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t('iskiYoutube')}
+          aria-label={secondaryLabel}
         >
           {t(`links.${secondary.id}`)}
           <span aria-hidden="true">↗</span>

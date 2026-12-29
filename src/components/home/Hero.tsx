@@ -5,14 +5,15 @@ import { HERO_EMAIL_ID, SITE_EMAIL } from '@/lib/site';
 import { BookCall } from '@/components/home/BookCall';
 import { CopyEmail } from '@/components/home/CopyEmail';
 import { BlueprintNote } from '@/components/BlueprintNote';
+import { BlueprintDimension } from '@/components/BlueprintDimension';
 
 export function Hero() {
   const t = useTranslations('hero');
 
   return (
     <section className="section-pad">
-      <div className="site-grid items-start gap-y-10">
-        <div className="col-span-4 lg:col-span-6">
+      <div className="site-grid bp-dimension-grid items-start gap-y-10">
+        <div className="col-span-4 lg:col-start-1 lg:col-span-6 lg:row-start-1">
           <BlueprintNote className="mb-3 block md:hidden">
             col 1–4 · font-size: 44px / font-weight: 500
           </BlueprintNote>
@@ -65,15 +66,11 @@ export function Hero() {
           </span>
         </div>
 
-        <BlueprintNote className="col-span-2 hidden lg:block">
-          empty col 7–8
-        </BlueprintNote>
-
-        <div className="col-span-4 lg:col-span-4">
+        <div className="col-span-4 lg:col-start-9 lg:col-span-4 lg:row-start-1">
           <BlueprintNote className="mb-3 hidden lg:block">
             col 9–12 · +56
           </BlueprintNote>
-          <div className="now-card lg:mt-14">
+          <div className="now-card lg:mt-14" data-dimension-id="hero-now">
             <p className="ed-meta text-fg-muted">{t('nowLabel')}</p>
             <p className="mt-2 text-[16px] leading-[1.45] text-fg lg:whitespace-nowrap">
               {t.rich('nowRole', {
@@ -106,6 +103,7 @@ export function Hero() {
             </div>
           </div>
         </div>
+        <BlueprintDimension target="hero-now" column={8} />
       </div>
     </section>
   );

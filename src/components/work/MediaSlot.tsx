@@ -18,6 +18,7 @@ export function MediaSlot({
   sizes = '(min-width: 1024px) 50vw, 100vw',
   priority = false,
   unoptimized = false,
+  dimensionId,
 }: {
   label: string;
   className?: string;
@@ -34,6 +35,7 @@ export function MediaSlot({
   sizes?: string;
   priority?: boolean;
   unoptimized?: boolean;
+  dimensionId?: string;
 }) {
   const imgClass =
     fit === 'contain'
@@ -46,6 +48,7 @@ export function MediaSlot({
       style={{ aspectRatio: ratio }}
       aria-hidden={src ? undefined : true}
       inert={src ? undefined : true}
+      data-dimension-id={dimensionId}
     >
       {src ? (
         mobileSrc ? (
