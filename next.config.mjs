@@ -16,6 +16,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/opengraph-image',
+        destination: '/opengraph-image/en',
+        statusCode: 308,
+      },
+      {
         source: '/blog',
         destination: '/',
         statusCode: 308,

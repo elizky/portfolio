@@ -31,14 +31,15 @@
       "calculizky": "App de finanzas personales para cargar ingresos y gastos con categorías, cuotas Tarjetizky, ARS/USD/cripto, gráficos y exportación a CSV/XLSM.",
       "bitacorizky": "Diario digital privado para entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
       "dividizky": "Divide gastos compartidos entre amigos, calcula quién le paga a quién y mandá el resultado por WhatsApp, sin crear una cuenta.",
-      "fondoAgencia": "Estudio de marcas y landings que tenemos con un amigo, para negocios chicos que necesitan identidad sin el proceso inflado de una agencia.",
+      "fondoAgencia": "Estudio de marcas y landings que llevo con un amigo, para negocios chicos que necesitan identidad sin el proceso inflado de una agencia.",
       "fulbito": "Herramienta privada de fútbol 7 entre amigos: equipos parejos, fechas y goles, para no armar el partido semanal en un chat desordenado."
     }
   },
   "footer": {
     "createdBy": "Creado por ",
     "name": "Izky",
-    "copyright": "© 2026 Nicolás González"
+    "copyright": "© 2026 Nicolás González",
+    "navLabel": "Pie de página"
   },
   "nav": {
     "label": "Principal",
@@ -96,7 +97,7 @@
     },
     "fondoAgencia": {
       "name": "Fondo Agencia",
-      "description": "Agencia que tenemos con un amigo, enfocada en desarrollo de marcas y landings.",
+      "description": "Agencia que llevo con un amigo, enfocada en desarrollo de marcas y landings.",
       "badge": "Agencia"
     },
     "fulbito": {
@@ -275,7 +276,7 @@
     "fondo-agencia": {
       "role": "Cofundador",
       "year": "En curso",
-      "context": "Una agencia de marcas y landings que tenemos con un amigo.",
+      "context": "Una agencia de marcas y landings que llevo con un amigo.",
       "problem": "Amigos y negocios chicos necesitaban identidad y una landing sin el proceso inflado de una agencia grande.",
       "built": "Una práctica de agencia enfocada en desarrollo de marcas y páginas de aterrizaje.",
       "outcome": "Trabajo de estudio en curso. Solo caso de estudio — sin URL de producto público."

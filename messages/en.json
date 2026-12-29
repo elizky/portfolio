@@ -38,7 +38,8 @@
   "footer": {
     "createdBy": "Created by ",
     "name": "Izky",
-    "copyright": "© 2026 Nicolás González"
+    "copyright": "© 2026 Nicolás González",
+    "navLabel": "Footer"
   },
   "nav": {
     "label": "Primary",

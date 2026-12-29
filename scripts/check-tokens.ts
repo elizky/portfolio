@@ -193,6 +193,7 @@ const en = JSON.parse(
     cases: Record<string, string>;
   };
   nav: { skipToContent: string };
+  footer: { navLabel: string };
 };
 const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
@@ -239,6 +240,7 @@ const es = JSON.parse(
     cases: Record<string, string>;
   };
   nav: { skipToContent: string };
+  footer: { navLabel: string };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
@@ -318,6 +320,8 @@ assert.equal(nextConfig.includes("source: '/about'"), true);
 assert.equal(nextConfig.includes("destination: '/'"), true);
 assert.equal(nextConfig.includes("source: '/blog'"), true);
 assert.equal(nextConfig.includes("source: '/blog/me'"), true);
+assert.equal(nextConfig.includes("source: '/opengraph-image'"), true);
+assert.equal(nextConfig.includes("destination: '/opengraph-image/en'"), true);
 assert.equal(nextConfig.includes("source: '/work'"), false);
 assert.equal(nextConfig.includes("destination: '/work'"), true);
 assert.equal(nextConfig.includes("destination: '/#work'"), false);
@@ -349,6 +353,11 @@ assert.equal(header.includes('data-menu-close'), true);
 assert.equal(header.includes("text-[#8A8A8A]"), true);
 assert.equal(header.includes('position: sticky · top: 0'), true);
 assert.equal(header.includes('height: 100dvh'), true);
+const footer = readFileSync(
+  new URL('../src/components/Footer.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(footer.includes("tFooter('navLabel')"), true);
 
 const bpNote = readFileSync(
   new URL('../src/components/BlueprintNote.tsx', import.meta.url),
@@ -613,6 +622,10 @@ for (const key of Object.keys(en.meta.cases)) {
 }
 assert.equal(en.nav.skipToContent, 'Skip to content');
 assert.equal(es.nav.skipToContent, 'Saltar al contenido');
+assert.equal(en.footer.navLabel, 'Footer');
+assert.equal(es.footer.navLabel, 'Pie de página');
+assert.equal(JSON.stringify(es).includes('que tenemos con un amigo'), false);
+assert.equal(es.meta.cases.fondoAgencia.includes('que llevo con un amigo'), true);
 const layout = readFileSync(
   new URL('../src/app/layout.tsx', import.meta.url),
   'utf8',

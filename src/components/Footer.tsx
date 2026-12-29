@@ -17,7 +17,10 @@ export default function Footer() {
           <p className="order-2 text-[14px] font-normal text-fg-muted md:order-1">
             {tFooter('copyright')}
           </p>
-          <NavLinks className="order-1 flex flex-wrap gap-5 md:order-2 md:justify-end" />
+          <NavLinks
+            className="order-1 flex flex-wrap gap-5 md:order-2 md:justify-end"
+            ariaLabel={tFooter('navLabel')}
+          />
         </div>
       </div>
     </footer>
