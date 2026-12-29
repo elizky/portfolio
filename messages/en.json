@@ -20,6 +20,8 @@
     "labDescription": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
     "designSystemTitle": "Design System",
     "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, 12-column grid, dark #1C1C1C.",
+    "drawingsTitle": "Fantasmita drawings",
+    "drawingsDescription": "Original Sketchbook illustrations and character studies.",
     "izkitoTitle": "Izkito",
     "izkitoDescription": "A desktop companion on a Waveshare ESP32-S3 touch LCD: meetings, alerts, reminders, weather and the MEP dollar at a glance, plus focus sessions.",
     "workTitle": "{name}",
@@ -129,6 +131,11 @@
       "youtube": "YouTube",
       "spotify": "Spotify"
     },
+    "hit": {
+      "music": "Music as Iski — Spotify",
+      "vlogs": "Vlogs @soyelizky — YouTube"
+    },
+    "iskiYoutube": "Iski on YouTube (music channel)",
     "izkito": {
       "name": "Izkito",
       "detail": "Waveshare ESP32-S3 touch LCD",
@@ -161,6 +168,23 @@
     "architecture": "Architecture",
     "process": "Process",
     "challenges": "Technical notes"
+  },
+  "drawings": {
+    "back": "Back to the Lab",
+    "title": "Fantasmita drawings",
+    "lead": "Original Sketchbook illustrations and character studies.",
+    "count": "{n} drawings",
+    "medium": "Sketchbook",
+    "emptyTitle": "No drawings yet",
+    "emptyBody": "New Sketchbook pieces will show up here.",
+    "open": "Open drawing: {title}",
+    "unavailable": "image unavailable",
+    "close": "Close",
+    "prev": "Previous drawing",
+    "next": "Next drawing",
+    "live": "{n} of {total}: {title}",
+    "hintDesktop": "arrow keys: previous / next · Esc: close",
+    "hintMobile": "swipe left / right: previous / next · swipe down: close"
   },
   "designSystem": {
     "title": "Design System",
