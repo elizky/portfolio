@@ -10,7 +10,7 @@ export function BlueprintNote({
   const parts = children.split(' · ');
   const lock = className?.includes('whitespace-nowrap');
   return (
-    <span className={cn('bp-note', className)} aria-hidden="true">
+    <span className={cn('bp-note', className)} aria-hidden="true" inert>
       {parts.length === 1 ? (
         children
       ) : (

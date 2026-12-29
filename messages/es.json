@@ -15,23 +15,33 @@
   },
   "meta": {
     "homeTitle": "Nicolás González — Izky",
-    "homeDescription": "Ingeniero frontend. Diseño y desarrollo apps web, y experimentos chicos con hardware, video y dibujo.",
+    "homeDescription": "Ingeniero frontend en Córdoba, Argentina. Diseño y desarrollo apps web y experimentos chicos con hardware, video y dibujo.",
     "labTitle": "Lab",
-    "labDescription": "Fuera del trabajo: Izkito, vlogs, música, dibujos y garabatos, y el design system de este sitio.",
+    "labDescription": "Fuera del trabajo: Izkito en ESP32, vlogs, música como Iski, dibujos de Fantasmita y el design system Blueprint Editorial.",
     "designSystemTitle": "Design System",
-    "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas, dark #1C1C1C.",
+    "designSystemDescription": "Blueprint Editorial, el sistema vivo de izky.dev: Schibsted Grotesk, JetBrains Mono, grilla de 12 columnas y dark #1C1C1C.",
     "drawingsTitle": "Dibujos del Fantasmita",
     "drawingsDescription": "Ilustraciones originales en Sketchbook y estudios de personaje.",
     "izkitoTitle": "Izkito",
-    "izkitoDescription": "Un compañero de escritorio en un Waveshare ESP32-S3 touch LCD: reuniones, avisos, pendientes, clima y dólar MEP de un vistazo, más los momentos de concentración.",
+    "izkitoDescription": "Compañero de escritorio en un Waveshare ESP32-S3 touch LCD: reuniones, avisos, pendientes, clima y dólar MEP de un vistazo, más concentración.",
     "workTitle": "{name}",
     "workIndexTitle": "Trabajo",
-    "workIndexDescription": "Kinecta, Calculizky, Bitacorizky, Dividizky, Fondo Agencia y Fulbito."
+    "workIndexDescription": "Trabajo seleccionado: Kinecta para kinesiología, Calculizky, Bitacorizky, Dividizky, Fondo Agencia y Fulbito — productos que diseño y armo.",
+    "homeLabel": "Inicio",
+    "cases": {
+      "kinecta": "App web clínica para que fisioterapeutas gestionen pacientes, planes y sesiones con validaciones, en lugar del Excel compartido, y no se pierda el dato clínico.",
+      "calculizky": "App de finanzas personales para cargar ingresos y gastos con categorías, cuotas Tarjetizky, ARS/USD/cripto, gráficos y exportación a CSV/XLSM.",
+      "bitacorizky": "Diario digital privado para entradas diarias con fotos y ubicación, más estadísticas de rachas, lugares y hábitos de escritura.",
+      "dividizky": "Divide gastos compartidos entre amigos, calcula quién le paga a quién y mandá el resultado por WhatsApp, sin crear una cuenta.",
+      "fondoAgencia": "Estudio de marcas y landings que llevo con un amigo, para negocios chicos que necesitan identidad sin el proceso inflado de una agencia.",
+      "fulbito": "Herramienta privada de fútbol 7 entre amigos: equipos parejos, fechas y goles, para no armar el partido semanal en un chat desordenado."
+    }
   },
   "footer": {
     "createdBy": "Creado por ",
     "name": "Izky",
-    "copyright": "© 2026 Nicolás González"
+    "copyright": "© 2026 Nicolás González",
+    "navLabel": "Pie de página"
   },
   "nav": {
     "label": "Principal",
@@ -42,7 +52,9 @@
     "menu": "Menú",
     "close": "Cerrar",
     "openMenu": "Abrir menú",
-    "closeMenu": "Cerrar menú"
+    "closeMenu": "Cerrar menú",
+    "skipToContent": "Saltar al contenido",
+    "home": "Inicio"
   },
   "hero": {
     "name": "Nicolás González",
@@ -87,7 +99,7 @@
     },
     "fondoAgencia": {
       "name": "Fondo Agencia",
-      "description": "Agencia que tenemos con un amigo, enfocada en desarrollo de marcas y landings.",
+      "description": "Agencia que llevo con un amigo, enfocada en desarrollo de marcas y landings.",
       "badge": "Agencia"
     },
     "fulbito": {
@@ -288,7 +300,7 @@
     "fondo-agencia": {
       "role": "Cofundador",
       "year": "En curso",
-      "context": "Una agencia de marcas y landings que tenemos con un amigo.",
+      "context": "Una agencia de marcas y landings que llevo con un amigo.",
       "problem": "Amigos y negocios chicos necesitaban identidad y una landing sin el proceso inflado de una agencia grande.",
       "built": "Una práctica de agencia enfocada en desarrollo de marcas y páginas de aterrizaje.",
       "outcome": "Trabajo de estudio en curso. Solo caso de estudio — sin URL de producto público."

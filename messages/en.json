@@ -15,23 +15,33 @@
   },
   "meta": {
     "homeTitle": "Nicolás González — Izky",
-    "homeDescription": "Frontend engineer. I design and build web apps, small experiments with hardware, video and drawing.",
+    "homeDescription": "Frontend engineer based in Córdoba. I design and build web apps, plus small experiments with hardware, video and drawing.",
     "labTitle": "Lab",
-    "labDescription": "Outside client work: Izkito, vlogs, music, drawings and doodles, and the design system behind this site.",
+    "labDescription": "Outside client work: Izkito on ESP32, vlogs, music as Iski, Fantasmita drawings, and the Blueprint Editorial design system.",
     "designSystemTitle": "Design System",
-    "designSystemDescription": "Blueprint Editorial — Schibsted Grotesk, JetBrains Mono, 12-column grid, dark #1C1C1C.",
+    "designSystemDescription": "Blueprint Editorial, the live system behind izky.dev: Schibsted Grotesk, JetBrains Mono, a 12-column grid, dark #1C1C1C.",
     "drawingsTitle": "Fantasmita drawings",
     "drawingsDescription": "Original Sketchbook illustrations and character studies.",
     "izkitoTitle": "Izkito",
     "izkitoDescription": "A desktop companion on a Waveshare ESP32-S3 touch LCD: meetings, alerts, reminders, weather and the MEP dollar at a glance, plus focus sessions.",
     "workTitle": "{name}",
     "workIndexTitle": "Work",
-    "workIndexDescription": "Kinecta, Calculizky, Bitacorizky, Dividizky, Fondo Agencia, and Fulbito."
+    "workIndexDescription": "Selected work: Kinecta for physiotherapy, Calculizky, Bitacorizky, Dividizky, Fondo Agencia, and Fulbito — products I design and build.",
+    "homeLabel": "Home",
+    "cases": {
+      "kinecta": "Clinical web app for physiotherapists to manage patients, plans and sessions with validations — replacing shared Excel to protect clinical data.",
+      "calculizky": "Personal finance app for fast income and expense tracking with categories, Tarjetizky installments, ARS/USD/crypto, charts and CSV/XLSM export.",
+      "bitacorizky": "A private digital journal for daily entries with photos and location tagging, plus stats on streaks, places and writing habits.",
+      "dividizky": "Split shared expenses among friends and see who pays whom, then send the full settlement on WhatsApp — no account required.",
+      "fondoAgencia": "Brand development and landing-page studio I co-run with a friend, for small businesses that need identity without a bloated agency process.",
+      "fulbito": "Private football-7 tool for a group of friends: balanced teams, matchdays and goals, so the weekly game is not organized in a messy chat."
+    }
   },
   "footer": {
     "createdBy": "Created by ",
     "name": "Izky",
-    "copyright": "© 2026 Nicolás González"
+    "copyright": "© 2026 Nicolás González",
+    "navLabel": "Footer"
   },
   "nav": {
     "label": "Primary",
@@ -42,7 +52,9 @@
     "menu": "Menu",
     "close": "Close",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "home": "Home"
   },
   "hero": {
     "name": "Nicolás González",

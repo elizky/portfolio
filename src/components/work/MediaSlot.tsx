@@ -17,6 +17,7 @@ export function MediaSlot({
   fit = 'cover',
   sizes = '(min-width: 1024px) 50vw, 100vw',
   priority = false,
+  unoptimized = false,
 }: {
   label: string;
   className?: string;
@@ -32,6 +33,7 @@ export function MediaSlot({
   fit?: 'cover' | 'contain';
   sizes?: string;
   priority?: boolean;
+  unoptimized?: boolean;
 }) {
   const imgClass =
     fit === 'contain'
@@ -43,6 +45,7 @@ export function MediaSlot({
       className={cn('media-slot', fit === 'contain' && 'media-slot--matte')}
       style={{ aspectRatio: ratio }}
       aria-hidden={src ? undefined : true}
+      inert={src ? undefined : true}
     >
       {src ? (
         mobileSrc ? (
@@ -54,7 +57,12 @@ export function MediaSlot({
           >
             <source media="(max-width: 639px)" srcSet={mobileSrc} />
             {/* native img so <picture> currentSrc switches at 639px */}
-            <img src={src} alt={alt || label} className={imgClass} />
+            <img
+              src={src}
+              alt={alt || label}
+              className={imgClass}
+              fetchPriority={priority ? 'high' : undefined}
+            />
           </picture>
         ) : (
           <span
@@ -69,6 +77,8 @@ export function MediaSlot({
               fill
               sizes={sizes}
               priority={priority}
+              fetchPriority={priority ? 'high' : 'auto'}
+              unoptimized={unoptimized}
               className={imgClass}
             />
           </span>
@@ -101,6 +111,7 @@ export function MediaSlot({
             <span
               className="bp-note"
               aria-hidden="true"
+              inert
               style={{ display: 'block', marginTop: '8px' }}
             >
               {caption}
@@ -117,6 +128,7 @@ export function MediaSlot({
             <span
               className="bp-note"
               aria-hidden="true"
+              inert
               style={{ display: 'block', marginTop: '8px' }}
             >
               {caption}

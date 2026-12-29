@@ -13,6 +13,7 @@ import Footer from '@/components/Footer';
 import { GridGuides } from '@/components/GridGuides';
 import { ColumnRuler } from '@/components/ColumnRuler';
 import { JsonLd } from '@/components/JsonLd';
+import { SkipLink } from '@/components/SkipLink';
 import { Locale } from '@/lib/config';
 import { LAB_VIEW_KEY } from '@/lib/lab';
 import { SITE_ORIGIN } from '@/lib/site';
@@ -46,6 +47,12 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     icons: {
       shortcut: '/favicon.ico',
+      icon: [
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      ],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
   };
 }
@@ -56,6 +63,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = (await getLocale()) as Locale;
+  const tNav = await getTranslations({ locale, namespace: 'nav' });
   const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
@@ -82,12 +90,13 @@ export default async function RootLayout({
           nonce={nonce}
         />
         <NextIntlClientProvider>
-          <JsonLd nonce={nonce} />
+          <JsonLd />
+          <SkipLink label={tNav('skipToContent')} />
           <GridGuides />
           <div id="site-shell" className="relative z-10 flex min-h-screen flex-col">
             <SiteHeader locale={locale} />
             <ColumnRuler />
-            <main className="flex-1">
+            <main id="main-content" tabIndex={-1} className="flex-1">
               <div className="site-container">{children}</div>
             </main>
             <Footer />

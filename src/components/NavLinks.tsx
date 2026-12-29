@@ -48,17 +48,19 @@ export function NavLinks({
   onNavigate,
   className,
   linkClassName,
+  ariaLabel,
 }: {
   onNavigate?: (href: string) => void;
   className?: string;
   linkClassName?: string;
+  ariaLabel?: string;
 }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const hash = useHash();
 
   return (
-    <nav className={className} aria-label={t('label')}>
+    <nav className={className} aria-label={ariaLabel ?? t('label')}>
       {NAV_ITEMS.map((item) => {
         const label = t(item.key);
         const active = isActive(item.href, pathname, hash);

@@ -86,7 +86,7 @@ export function Hero() {
             </p>
           </div>
           <div className="mt-6 flex items-center gap-4">
-            <div className="fantasmita-thumb" aria-hidden="true">
+            <div className="fantasmita-thumb" aria-hidden="true" inert>
               PNG
             </div>
             <div className="min-w-0">
