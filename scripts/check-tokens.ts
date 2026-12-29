@@ -183,7 +183,16 @@ const en = JSON.parse(
       built: string[];
     };
   };
-  meta: { izkitoTitle: string };
+  meta: {
+    izkitoTitle: string;
+    homeDescription: string;
+    labDescription: string;
+    designSystemDescription: string;
+    izkitoDescription: string;
+    workIndexDescription: string;
+    cases: Record<string, string>;
+  };
+  nav: { skipToContent: string };
 };
 const es = JSON.parse(
   readFileSync(new URL('../messages/es.json', import.meta.url), 'utf8'),
@@ -220,7 +229,16 @@ const es = JSON.parse(
       built: string[];
     };
   };
-  meta: { izkitoTitle: string };
+  meta: {
+    izkitoTitle: string;
+    homeDescription: string;
+    labDescription: string;
+    designSystemDescription: string;
+    izkitoDescription: string;
+    workIndexDescription: string;
+    cases: Record<string, string>;
+  };
+  nav: { skipToContent: string };
 };
 assert.equal(en.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
 assert.equal(es.lab.izkito.detail, 'Waveshare ESP32-S3 touch LCD');
@@ -298,6 +316,8 @@ const nextConfig = readFileSync(
 );
 assert.equal(nextConfig.includes("source: '/about'"), true);
 assert.equal(nextConfig.includes("destination: '/'"), true);
+assert.equal(nextConfig.includes("source: '/blog'"), true);
+assert.equal(nextConfig.includes("source: '/blog/me'"), true);
 assert.equal(nextConfig.includes("source: '/work'"), false);
 assert.equal(nextConfig.includes("destination: '/work'"), true);
 assert.equal(nextConfig.includes("destination: '/#work'"), false);
@@ -315,6 +335,11 @@ assert.equal(notFound.includes("canonical: null"), true);
 const seo = readFileSync(new URL('../src/lib/seo.ts', import.meta.url), 'utf8');
 assert.equal(seo.includes('openGraph.images') || seo.includes('images: [ogImage]'), true);
 assert.equal(seo.includes("images: [ogImage.url]"), true);
+assert.equal(seo.includes('PERSON_ID'), true);
+assert.equal(seo.includes('PERSON_IMAGE'), true);
+assert.equal(seo.includes('SOCIAL_LINKS.linkedin'), true);
+assert.equal(seo.includes('BreadcrumbList'), true);
+assert.equal(seo.includes('SoftwareApplication'), true);
 
 const header = readFileSync(
   new URL('../src/components/SiteHeader.tsx', import.meta.url),
@@ -330,6 +355,7 @@ const bpNote = readFileSync(
   'utf8',
 );
 assert.equal(bpNote.includes("aria-hidden=\"true\""), true);
+assert.equal(bpNote.includes('inert'), true);
 assert.equal(bpNote.includes('bp-note'), true);
 assert.equal(bpNote.includes("split(' · ')"), true);
 
@@ -478,11 +504,12 @@ assert.equal(sitemap.includes('/work/${project.slug}'), true);
 assert.equal(sitemap.includes('/lab/design-system'), true);
 assert.equal(sitemap.includes('/lab/izkito'), true);
 assert.equal(sitemap.includes('${SITE_ORIGIN}/lab/izkito'), true);
+assert.equal(sitemap.includes('lastModified'), false);
 
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.6.0');
+assert.equal(pkg.version, '0.6.1');
 
 assert.equal(IZKITO_YEAR, '2026');
 assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83');
@@ -518,7 +545,9 @@ assert.equal(izkitoCase.toLowerCase().includes('oled'), false);
 assert.equal(izkitoCase.includes('17420'), false);
 assert.equal(izkitoCase.includes('127.0.0.1'), false);
 assert.equal(
-  izkitoCase.includes('(min-width: 1440px) 1080px, 100vw'),
+  izkitoCase.includes(
+    '(min-width: 1440px) 1080px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)',
+  ),
   true,
 );
 assert.equal(
@@ -563,5 +592,44 @@ assert.equal(Array.isArray(es.cases.izkito.context), true);
 assert.equal(en.cases.izkito.subtitle.includes('USB-C'), true);
 assert.ok(en.cases.izkito.subtitle.length < 140);
 assert.ok(es.cases.izkito.subtitle.length < 160);
+
+function assertMetaLength(label: string, value: string) {
+  const n = [...value].length;
+  assert.ok(n >= 120 && n <= 160, `${label} is ${n}`);
+}
+assertMetaLength('en.homeDescription', en.meta.homeDescription);
+assertMetaLength('es.homeDescription', es.meta.homeDescription);
+assertMetaLength('en.labDescription', en.meta.labDescription);
+assertMetaLength('es.labDescription', es.meta.labDescription);
+assertMetaLength('en.designSystemDescription', en.meta.designSystemDescription);
+assertMetaLength('es.designSystemDescription', es.meta.designSystemDescription);
+assertMetaLength('en.izkitoDescription', en.meta.izkitoDescription);
+assertMetaLength('es.izkitoDescription', es.meta.izkitoDescription);
+assertMetaLength('en.workIndexDescription', en.meta.workIndexDescription);
+assertMetaLength('es.workIndexDescription', es.meta.workIndexDescription);
+for (const key of Object.keys(en.meta.cases)) {
+  assertMetaLength(`en.cases.${key}`, en.meta.cases[key]);
+  assertMetaLength(`es.cases.${key}`, es.meta.cases[key]);
+}
+assert.equal(en.nav.skipToContent, 'Skip to content');
+assert.equal(es.nav.skipToContent, 'Saltar al contenido');
+const layout = readFileSync(
+  new URL('../src/app/layout.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(css.includes('.skip-link'), true);
+assert.equal(layout.includes('SkipLink'), true);
+assert.equal(layout.includes('id="main-content"'), true);
+assert.equal(layout.includes('/apple-touch-icon.png'), true);
+assert.equal(layout.includes('/icon-192.png'), true);
+assert.equal(layout.includes('/icon-512.png'), true);
+assert.equal(selectedWork.includes("titleTag={isIndex ? 'h2' : 'h3'}"), true);
+assert.equal(mediaSlot.includes('fetchPriority'), true);
+assert.equal(existsSync(new URL('../public/apple-touch-icon.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/icon-192.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../public/icon-512.png', import.meta.url)), true);
+assert.equal(existsSync(new URL('../src/app/llms.txt/route.ts', import.meta.url)), true);
+assert.equal(existsSync(new URL('../src/app/work/opengraph-image.tsx', import.meta.url)), true);
+assert.equal(existsSync(new URL('../src/app/lab/izkito/opengraph-image.tsx', import.meta.url)), true);
 
 console.log('design-tokens check ok');

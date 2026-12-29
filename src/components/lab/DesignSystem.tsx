@@ -29,7 +29,7 @@ function Spec({
   className?: string;
 }) {
   return (
-    <p className={['ds-spec', className].filter(Boolean).join(' ')} aria-hidden="true">
+    <p className={['ds-spec', className].filter(Boolean).join(' ')} aria-hidden="true" inert>
       {children}
     </p>
   );
@@ -110,7 +110,7 @@ function Annotated({
   return (
     <figure className="ds-annotated">
       <div>{children}</div>
-      <figcaption className="ds-spec mt-2" aria-hidden="true">
+      <figcaption className="ds-spec mt-2" aria-hidden="true" inert>
         {spec}
       </figcaption>
     </figure>
@@ -132,13 +132,13 @@ export async function DesignSystem() {
       </p>
 
       <header className="mt-8 max-w-[36em]">
-        <p className="ds-spec mb-2 block md:hidden" aria-hidden="true">
+        <p className="ds-spec mb-2 block md:hidden" aria-hidden="true" inert>
           col 1–4 · font-size: 32px / font-weight: 500
         </p>
-        <p className="ds-spec mb-2 hidden md:block lg:hidden" aria-hidden="true">
+        <p className="ds-spec mb-2 hidden md:block lg:hidden" aria-hidden="true" inert>
           col 1–4 · font-size: 40px / font-weight: 500
         </p>
-        <p className="ds-spec mb-2 hidden lg:block" aria-hidden="true">
+        <p className="ds-spec mb-2 hidden lg:block" aria-hidden="true" inert>
           col 1–7 · font-size: 40px / font-weight: 500
         </p>
         <p className="font-mono text-[11px] uppercase tracking-[0.04em] text-fg-muted">

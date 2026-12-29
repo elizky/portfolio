@@ -228,7 +228,7 @@ export function LabExplorer() {
               {t('viewList')}
             </button>
           </div>
-          <p className="lab-view-hint" aria-hidden="true">
+          <p className="lab-view-hint" aria-hidden="true" inert>
             {t('viewHint')}
           </p>
         </div>
@@ -250,7 +250,7 @@ export function LabExplorer() {
                     key={item.id}
                     className={cn('min-w-0', LAB_GALLERY[item.id].className)}
                   >
-                    <p className="lab-view-hint mb-2 hidden lg:block whitespace-nowrap" aria-hidden="true">
+                    <p className="lab-view-hint mb-2 hidden lg:block whitespace-nowrap" aria-hidden="true" inert>
                       {LAB_GALLERY[item.id].note}
                     </p>
                     <LabCard item={item} />

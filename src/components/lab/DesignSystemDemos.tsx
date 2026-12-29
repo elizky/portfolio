@@ -70,7 +70,7 @@ export function MobileMenuDemo() {
 
   return (
     <div>
-      <p className="ds-spec mb-3" aria-hidden="true">
+      <p className="ds-spec mb-3" aria-hidden="true" inert>
         position: relative · menu 100dvh · position: absolute · inset: 0
       </p>
       <div className="relative flex h-[28rem] flex-col overflow-hidden border border-line bg-bg">
@@ -108,7 +108,7 @@ export function MobileMenuDemo() {
             id={panelId}
             className="relative z-10 flex min-h-0 flex-1 flex-col px-5 pb-6 pt-4"
           >
-            <p className="ds-spec mb-4" aria-hidden="true">
+            <p className="ds-spec mb-4" aria-hidden="true" inert>
               display: flex · flex-direction: column · gap: 20px · height: 100dvh
             </p>
             <div className="flex flex-col gap-5">

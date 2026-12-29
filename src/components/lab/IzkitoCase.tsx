@@ -14,7 +14,8 @@ import { MediaSlot } from '@/components/work/MediaSlot';
 import { BrandName } from '@/components/work/BrandName';
 import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 
-const SIZES_FULL = '(min-width: 1440px) 1080px, 100vw';
+const SIZES_FULL =
+  '(min-width: 1440px) 1080px, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)';
 const SIZES_LEFT = '(min-width: 1440px) 528px, (min-width: 1024px) 50vw, 100vw';
 const SIZES_RIGHT =
   '(min-width: 1440px) 436px, (min-width: 1024px) 39vw, 100vw';
@@ -152,6 +153,7 @@ export function IzkitoCase() {
           fit="contain"
           sizes={SIZES_FULL}
           priority
+          unoptimized
         />
         <Bp
           from="lg"

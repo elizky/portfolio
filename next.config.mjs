@@ -16,6 +16,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/blog',
+        destination: '/',
+        statusCode: 308,
+      },
+      {
+        source: '/blog/me',
+        destination: '/',
+        statusCode: 308,
+      },
+      {
         source: '/about',
         destination: '/',
         statusCode: 308,

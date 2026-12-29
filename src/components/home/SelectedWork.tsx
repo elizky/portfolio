@@ -115,16 +115,18 @@ const INDEX_OTHER_LAYOUT: Record<
 function CopyBlock({
   project,
   featured,
+  titleTag: TitleTag = 'h3',
 }: {
   project: WorkProject;
   featured?: boolean;
+  titleTag?: 'h2' | 'h3';
 }) {
   const t = useTranslations('selectedWork');
   const tWork = useTranslations('work');
   return (
     <>
       {featured ? <p className="ed-meta">{tWork('featured')}</p> : null}
-      <h3
+      <TitleTag
         className={cn(
           'font-medium leading-[1.25] tracking-[-0.02em]',
           featured
@@ -133,7 +135,7 @@ function CopyBlock({
         )}
       >
         <TitleLink project={project} name={t(`${project.i18nKey}.name`)} />
-      </h3>
+      </TitleTag>
       <LetterNote project={project} />
       {t.has(`${project.i18nKey}.tagline`) ? (
         <p className="mt-2 text-[16px] text-fg-muted">
@@ -240,7 +242,11 @@ export function SelectedWork({
             <BlueprintNote className="mb-2 hidden lg:block">
               :hover → border #525252
             </BlueprintNote>
-            <CopyBlock project={featured} featured />
+            <CopyBlock
+              project={featured}
+              featured
+              titleTag={isIndex ? 'h2' : 'h3'}
+            />
           </div>
         </article>
       ) : null}
@@ -270,7 +276,10 @@ export function SelectedWork({
                 }
                 alt={t(`${project.i18nKey}.name`)}
               />
-              <CopyBlock project={project} />
+              <CopyBlock
+                project={project}
+                titleTag={isIndex ? 'h2' : 'h3'}
+              />
             </article>
           );
         })}
@@ -297,7 +306,10 @@ export function SelectedWork({
                   sizes={layout.sizes}
                   alt={t(`${project.i18nKey}.name`)}
                 />
-                <CopyBlock project={project} />
+                <CopyBlock
+                project={project}
+                titleTag={isIndex ? 'h2' : 'h3'}
+              />
               </article>
             );
           })}

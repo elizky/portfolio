@@ -79,7 +79,9 @@ export function LabThumb({
           <PencilIcon />
         </span>
       ) : (
-        <span className="lab-thumb-label">{label}</span>
+        <span className="lab-thumb-label" aria-hidden="true" inert>
+          {label}
+        </span>
       )}
     </div>
   );

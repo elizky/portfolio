@@ -16,7 +16,7 @@ const DESKTOP_MARKS = [
 
 export function ColumnRuler() {
   return (
-    <div className="column-ruler" aria-hidden="true">
+    <div className="column-ruler" aria-hidden="true" inert>
       <div className="column-ruler-inner column-ruler-inner--mobile">
         {MOBILE_MARKS.map((mark) => (
           <span key={mark}>{mark}</span>

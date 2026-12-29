@@ -161,6 +161,36 @@
     outline-offset: 2px;
   }
 
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    z-index: 100;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    width: 1px;
+    height: 1px;
+    padding: 8px 14px;
+    background: #1c1c1c;
+    color: #ededed;
+    border: 1px solid #2e2e2e;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.27;
+    text-decoration: none;
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
   button:not(:disabled),
   a[href],
   [role='button']:not([aria-disabled='true']),
