@@ -39,6 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_ORIGIN}/lab/izkito`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
       url: `${SITE_ORIGIN}/lab/drawings`,
       lastModified,
       changeFrequency: 'monthly' as const,

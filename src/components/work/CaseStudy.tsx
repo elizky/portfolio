@@ -97,7 +97,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           className="col-span-4 lg:col-span-12"
           ratio="16 / 9"
           src={project.hero?.src ?? project.image?.src}
-          sizes="(min-width: 1280px) 1080px, 100vw"
+          sizes="(min-width: 1440px) 1080px, 100vw"
           alt={t(`${project.i18nKey}.name`)}
         />
         <Bp
@@ -146,12 +146,15 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               ? 'col 1–6 · 4:3 · patient mobile view'
               : 'col 1–6 · aspect: 4/3 · bg: #232323'
           }
-          noteClassName="hidden lg:block"
+          noteMobile={
+            project.gallery ? 'col 1–4 · 4:3 · bg: #232323' : undefined
+          }
+          noteClassName={project.gallery ? undefined : 'hidden lg:block'}
           src={project.gallery?.patient.src}
           caption={
             project.gallery ? 'kinecta-patient-mobile.png' : undefined
           }
-          sizes="(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1440px) 528px, (min-width: 1024px) 50vw, 100vw"
           alt={
             tCase.has('galleryPatientAlt')
               ? tCase('galleryPatientAlt')
@@ -170,9 +173,12 @@ export function CaseStudy({ project }: { project: WorkProject }) {
               ? 'col 8–12 · 4:3 · +80 · plan builder UI'
               : 'col 8–12 · aspect: 4/3 · +80'
           }
-          noteClassName="hidden lg:block"
+          noteMobile={
+            project.gallery ? 'col 1–4 · 4:3 · bg: #232323' : undefined
+          }
+          noteClassName={project.gallery ? undefined : 'hidden lg:block'}
           src={project.gallery?.plan.src}
-          sizes="(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw"
+          sizes="(min-width: 1440px) 436px, (min-width: 1024px) 39vw, 100vw"
           alt={
             tCase.has('galleryPlanAlt')
               ? tCase('galleryPlanAlt')

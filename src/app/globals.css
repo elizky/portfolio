@@ -1064,7 +1064,7 @@ html[data-lab-view='list'] .lab-view-list {
 }
 
 .media-slot--matte {
-  background: #0b0b0b;
+  background: #232323;
 }
 
 .media-slot-media {
@@ -1082,6 +1082,8 @@ html[data-lab-view='list'] .lab-view-list {
 
 .media-slot-media--padded {
   inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
 }
 
 .meta-row {

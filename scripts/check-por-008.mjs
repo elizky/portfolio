@@ -77,11 +77,13 @@ for (const locale of LOCALES) {
     const nested = await page.evaluate(() => document.querySelectorAll('a a').length);
     assert.equal(nested, 0, `${label} gallery nested <a>`);
 
+    const izkitoCard = page.locator('a.lab-card[href="/lab/izkito"]');
     const vlogsCard = page.locator(`a.lab-card[href="${YT_VLOGS}"]`);
     const drawingsCard = page.locator('a.lab-card[href="/lab/drawings"]');
     const dsCard = page.locator('a.lab-card[href="/lab/design-system"]');
     const musicCard = page.locator('.lab-card--ext .lab-stretched');
     const musicYt = page.locator(`.lab-card--ext .dest-secondary[href="${YT_MUSIC}"]`);
+    assert.equal(await izkitoCard.count(), 1, `${label} gallery izkito`);
     assert.equal(await vlogsCard.count(), 1, `${label} gallery vlogs`);
     assert.equal(await drawingsCard.count(), 1, `${label} gallery drawings`);
     assert.equal(await dsCard.count(), 1, `${label} gallery design system`);
@@ -107,11 +109,13 @@ for (const locale of LOCALES) {
       `${label} list nested <a>`,
     );
 
+    const izkitoRow = page.locator('a.lab-row[href="/lab/izkito"]');
     const vlogsRow = page.locator(`a.lab-row[href="${YT_VLOGS}"]`);
     const drawingsRow = page.locator('a.lab-row[href="/lab/drawings"]');
     const dsRow = page.locator('a.lab-row[href="/lab/design-system"]');
     const musicRow = page.locator('.lab-row--ext .lab-stretched');
     const musicRowYt = page.locator(`.lab-row--ext .dest-secondary[href="${YT_MUSIC}"]`);
+    assert.equal(await izkitoRow.count(), 1, `${label} list izkito`);
     assert.equal(await vlogsRow.count(), 1, `${label} list vlogs`);
     assert.equal(await drawingsRow.count(), 1, `${label} list drawings`);
     assert.equal(await dsRow.count(), 1, `${label} list design system`);
