@@ -25,6 +25,14 @@ import {
   IZKITO_YEAR,
 } from '../src/lib/izkito.ts';
 import { getWork, WORK, WORK_SLUGS } from '../src/lib/work.ts';
+import {
+  buildCsp,
+  CANONICAL_HOST,
+  LOCALE_COOKIE_MAX_AGE,
+  PRODUCTION_ALIAS_HOSTS,
+  UMAMI_GATEWAY_ORIGIN,
+  UMAMI_SCRIPT_ORIGIN,
+} from '../src/lib/csp.ts';
 
 assert.equal(designTokens.colors.dark.bg, '#1C1C1C');
 assert.equal(designTokens.colors.dark.surface, '#232323');
@@ -517,8 +525,64 @@ assert.equal(sitemap.includes('${SITE_ORIGIN}/lab/izkito'), true);
 
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
-) as { version: string };
-assert.equal(pkg.version, '0.7.1');
+) as {
+  version: string;
+  engines?: { node?: string };
+  dependencies?: Record<string, string>;
+};
+assert.equal(pkg.version, '0.7.2');
+assert.equal(pkg.engines?.node, '22.x');
+assert.equal(pkg.dependencies?.['@calcom/embed-react'], undefined);
+
+const cspProd = buildCsp('testnonce', { isDev: false });
+assert.equal(cspProd.includes("'unsafe-eval'"), false);
+assert.equal(cspProd.includes("'nonce-testnonce'"), true);
+assert.equal(cspProd.includes("'strict-dynamic'"), true);
+assert.equal(cspProd.includes("object-src 'none'"), true);
+assert.equal(cspProd.includes("base-uri 'self'"), true);
+assert.equal(cspProd.includes("form-action 'self'"), true);
+assert.equal(cspProd.includes("frame-ancestors 'none'"), true);
+assert.equal(cspProd.includes("style-src-attr 'unsafe-inline'"), true);
+assert.equal(cspProd.includes(UMAMI_SCRIPT_ORIGIN), true);
+assert.equal(cspProd.includes(UMAMI_GATEWAY_ORIGIN), true);
+assert.equal(buildCsp('n', { isDev: true }).includes("'unsafe-eval'"), true);
+assert.equal(CANONICAL_HOST, 'www.izky.dev');
+assert.equal(PRODUCTION_ALIAS_HOSTS.has('portfolio-psi-six-78.vercel.app'), true);
+assert.equal(LOCALE_COOKIE_MAX_AGE, 60 * 60 * 24 * 365);
+
+assert.equal(nextConfig.includes('poweredByHeader: false'), true);
+assert.equal(nextConfig.includes('X-Content-Type-Options'), true);
+assert.equal(nextConfig.includes('X-Frame-Options'), true);
+
+const serviceSrc = readFileSync(new URL('../src/lib/service.ts', import.meta.url), 'utf8');
+assert.equal(serviceSrc.includes("sameSite: 'lax'"), true);
+assert.equal(serviceSrc.includes('secure:'), true);
+assert.equal(serviceSrc.includes('if (!isLocale(locale)) return;'), true);
+
+assert.equal(existsSync(new URL('../public/.well-known/security.txt', import.meta.url)), true);
+assert.equal(existsSync(new URL('../SECURITY.md', import.meta.url)), true);
+assert.equal(existsSync(new URL('../.github/workflows/ci.yml', import.meta.url)), true);
+assert.equal(existsSync(new URL('../.github/dependabot.yml', import.meta.url)), true);
+
+const gitignore = readFileSync(new URL('../.gitignore', import.meta.url), 'utf8');
+assert.equal(gitignore.includes('.env*'), true);
+assert.equal(gitignore.includes('!.env.example'), true);
+
+const securityTxt = readFileSync(
+  new URL('../public/.well-known/security.txt', import.meta.url),
+  'utf8',
+);
+assert.equal(securityTxt.includes('mailto:nigd22@gmail.com'), true);
+assert.equal(securityTxt.includes('Expires:'), true);
+
+const ciYml = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+assert.equal(ciYml.includes('permissions:'), true);
+assert.equal(ciYml.includes('contents: read'), true);
+assert.equal(ciYml.includes('persist-credentials: false'), true);
+assert.equal(ciYml.includes('npm audit --audit-level=high'), true);
+assert.equal(/uses: actions\/checkout@[0-9a-f]{40}/.test(ciYml), true);
+assert.equal(/uses: actions\/setup-node@[0-9a-f]{40}/.test(ciYml), true);
+
 assert.equal(en.drawings.emptyTitle, 'No drawings yet');
 assert.equal(es.drawings.emptyTitle, 'Todavía no hay dibujos');
 assert.equal(en.lab.hit.music, 'Music as Iski — Spotify');
