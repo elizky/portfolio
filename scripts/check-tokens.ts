@@ -3,7 +3,21 @@ import { existsSync, readFileSync } from 'node:fs';
 import { designTokens } from '../src/lib/design-tokens.ts';
 import { CV_PDF_HREF, NAV_ITEMS } from '../src/lib/nav.ts';
 import { SITE_EMAIL, SITE_ORIGIN, SOCIAL_LINKS } from '../src/lib/site.ts';
-import { LAB_GALLERY, LAB_ITEMS } from '../src/lib/lab.ts';
+import {
+  LAB_GALLERY,
+  LAB_ITEMS,
+  SPOTIFY_ISKI,
+  YOUTUBE_ISKI,
+  YOUTUBE_VLOGS,
+} from '../src/lib/lab.ts';
+import {
+  DRAWINGS,
+  FIXTURE_COUNT,
+  allowDrawingsFixture,
+  drawingSpan,
+  ratioLabel,
+  validateDrawingList,
+} from '../src/lib/drawings.ts';
 import {
   IZKITO_HARDWARE,
   IZKITO_HREF,
@@ -104,7 +118,23 @@ assert.deepEqual(
 assert.equal(LAB_ITEMS[0].id, 'izkito');
 assert.equal(LAB_ITEMS[0].href, IZKITO_HREF);
 assert.equal(LAB_ITEMS[0].href, '/lab/izkito');
+assert.equal(LAB_ITEMS[1].href, YOUTUBE_VLOGS);
+assert.equal(LAB_ITEMS[2].href, SPOTIFY_ISKI);
+assert.equal(LAB_ITEMS[2].links[0]?.href, YOUTUBE_ISKI);
+assert.equal(LAB_ITEMS[3].href, '/lab/drawings');
 assert.equal(LAB_ITEMS[4].href, '/lab/design-system');
+assert.equal(SPOTIFY_ISKI.includes('?'), false);
+assert.equal(YOUTUBE_ISKI, 'https://www.youtube.com/@izkymusica');
+assert.equal(YOUTUBE_VLOGS, 'https://www.youtube.com/@soyelizky');
+assert.equal(DRAWINGS.length, 0);
+assert.equal(FIXTURE_COUNT, 11);
+validateDrawingList(DRAWINGS);
+assert.deepEqual(drawingSpan(900, 1200), { lg: 3, sm: 2 });
+assert.deepEqual(drawingSpan(1000, 1000), { lg: 3, sm: 2 });
+assert.deepEqual(drawingSpan(1600, 900), { lg: 6, sm: 4 });
+assert.deepEqual(drawingSpan(1200, 900), { lg: 6, sm: 4 });
+assert.equal(ratioLabel(1600, 900), '16:9');
+assert.equal(ratioLabel(900, 1200), '3:4');
 assert.equal(LAB_GALLERY.izkito.className.includes('col-span-6'), true);
 assert.equal(LAB_GALLERY.vlogs.className.includes('col-start-8'), true);
 assert.equal(LAB_GALLERY.music.className.includes('col-span-4'), true);
@@ -158,7 +188,9 @@ const en = JSON.parse(
     vlogs: { name: string };
     music: { name: string };
     drawings: { name: string };
+    hit: { music: string; vlogs: string };
   };
+  drawings: { emptyTitle: string };
   contact: { lead: string; downloadCv: string };
   hero: {
     copyEmail: string;
@@ -195,7 +227,9 @@ const es = JSON.parse(
     vlogs: { name: string };
     music: { name: string };
     drawings: { name: string };
+    hit: { music: string; vlogs: string };
   };
+  drawings: { emptyTitle: string };
   contact: { lead: string; downloadCv: string };
   hero: {
     copyEmail: string;
@@ -435,6 +469,7 @@ assert.equal(css.includes('border: 1px solid var(--line)'), true);
 assert.equal(css.includes('.lab-thumb:hover'), false);
 assert.equal(css.includes('a.lab-card:hover .lab-thumb'), true);
 assert.equal(css.includes('a.lab-row:hover .lab-thumb'), true);
+assert.equal(css.includes('.lab-stretched::after'), true);
 assert.match(css, /\.media-slot--matte \{[\s\S]*background: #232323/);
 assert.equal(css.includes('width: calc(100% - 24px)'), true);
 assert.equal(css.includes('height: calc(100% - 24px)'), true);
@@ -476,13 +511,59 @@ assert.equal(sitemap.includes("origin/work'"), false);
 assert.equal(sitemap.includes('${origin}/work`'), false);
 assert.equal(sitemap.includes('/work/${project.slug}'), true);
 assert.equal(sitemap.includes('/lab/design-system'), true);
+assert.equal(sitemap.includes('/lab/drawings'), true);
 assert.equal(sitemap.includes('/lab/izkito'), true);
 assert.equal(sitemap.includes('${SITE_ORIGIN}/lab/izkito'), true);
 
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.6.1');
+assert.equal(pkg.version, '0.7.1');
+assert.equal(en.drawings.emptyTitle, 'No drawings yet');
+assert.equal(es.drawings.emptyTitle, 'Todavía no hay dibujos');
+assert.equal(en.lab.hit.music, 'Music as Iski — Spotify');
+assert.equal(es.lab.hit.music, 'Música como Iski — Spotify');
+assert.equal(
+  allowDrawingsFixture({ VERCEL_ENV: 'production', ALLOW_DRAWINGS_FIXTURE: '1' }),
+  false,
+);
+assert.equal(allowDrawingsFixture({ VERCEL_ENV: 'preview', NODE_ENV: 'production' }), true);
+assert.equal(allowDrawingsFixture({ NODE_ENV: 'production' }), false);
+assert.equal(allowDrawingsFixture({ NODE_ENV: 'development' }), true);
+assert.equal(
+  allowDrawingsFixture({ NODE_ENV: 'production', ALLOW_DRAWINGS_FIXTURE: '1' }),
+  true,
+);
+assert.equal(
+  labExplorer.includes('primary: <a> on title + ::after · { position: absolute'),
+  true,
+);
+const drawingsUi = readFileSync(
+  new URL('../src/components/lab/Drawings.tsx', import.meta.url),
+  'utf8',
+);
+const loadingUi = readFileSync(
+  new URL('../src/app/lab/drawings/loading.tsx', import.meta.url),
+  'utf8',
+);
+const galleryUi = readFileSync(
+  new URL('../src/components/lab/DrawingsGallery.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(drawingsUi.includes('block md:hidden'), true);
+assert.equal(drawingsUi.includes('hidden md:block lg:hidden'), true);
+assert.equal(drawingsUi.includes('hidden lg:block'), true);
+assert.equal(drawingsUi.includes('lg:flex-row lg:flex-wrap'), true);
+assert.equal(drawingsUi.includes('hidden lg:inline-block'), true);
+assert.equal(drawingsUi.includes('lg:hidden'), true);
+assert.equal(drawingsUi.includes('≤ 1.1 → 3 / 2 · &gt; 1.1 → 6 / 4'), true);
+assert.equal(loadingUi.includes('DrawingsFallback'), true);
+assert.equal(loadingUi.includes('DrawingsLoadingBody'), true);
+assert.equal(loadingUi.includes('mt-16'), false);
+assert.equal(galleryUi.includes('onImg'), true);
+assert.equal(galleryUi.includes('SWIPE_DEAD'), true);
+assert.equal(galleryUi.includes('tabIndex={-1}'), true);
+assert.equal(galleryUi.includes('overlayRef.current?.focus()'), true);
 
 assert.equal(IZKITO_YEAR, '2026');
 assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83');

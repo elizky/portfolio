@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "version": "0.6.1",
+  "version": "0.7.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -26,6 +26,7 @@
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.39.0",
     "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.3"
   }
