@@ -18,6 +18,7 @@ import {
   type Drawing,
 } from '@/lib/drawings';
 import type { Locale } from '@/lib/config';
+import { registerReveal } from '@/lib/scroll-reveal';
 
 const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const OPEN_MS = 280;
@@ -78,6 +79,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
     () => false,
   );
   const buttons = useRef(new Map<string, HTMLButtonElement>());
+  const gridRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const imgBoxRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef<{
@@ -211,6 +213,31 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
       shell?.removeAttribute('inert');
     };
   }, [open]);
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const frames = [...grid.querySelectorAll<HTMLElement>('.drawing-frame')];
+    const stops = frames.map((el, i) =>
+      registerReveal(el, {
+        kind: 'image',
+        persistKey: `${window.location.pathname}:drawing:${drawings[i]?.id ?? i}`,
+        onArm() {
+          el.dataset.reveal = 'pending';
+        },
+        onReveal(delayMs) {
+          if (delayMs === null) {
+            delete el.dataset.reveal;
+            el.style.removeProperty('--reveal-delay');
+            return;
+          }
+          el.style.setProperty('--reveal-delay', `${delayMs}ms`);
+          el.dataset.reveal = 'in';
+        },
+      }),
+    );
+    return () => stops.forEach((stop) => stop());
+  }, [drawings]);
 
   useLayoutEffect(() => {
     if (index === null) return;
@@ -393,7 +420,7 @@ export function DrawingsGallery({ drawings }: { drawings: Drawing[] }) {
 
   return (
     <>
-      <div className="drawings-grid">
+      <div className="drawings-grid" ref={gridRef}>
         {drawings.map((item, i) => {
           const span = drawingSpan(item.width, item.height);
           const text = copy(item, locale);

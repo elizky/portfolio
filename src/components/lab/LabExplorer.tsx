@@ -6,6 +6,7 @@ import {
   useState,
   useSyncExternalStore,
   type ReactNode,
+  type RefObject,
 } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -28,6 +29,94 @@ import { BlueprintNote, Bp } from '@/components/BlueprintNote';
 import { BlueprintDimension } from '@/components/BlueprintDimension';
 
 const FILTER_FADE_MS = 180;
+const FINE_HOVER = '(hover: hover) and (pointer: fine)';
+
+function useLabFluidHover(
+  listRef: RefObject<HTMLDivElement | null>,
+  fluidRef: RefObject<HTMLDivElement | null>,
+  resetKey: string,
+) {
+  useEffect(() => {
+    const listEl = listRef.current;
+    const fluidEl = fluidRef.current;
+    if (!listEl || !fluidEl) return;
+    const list = listEl;
+    const fluid = fluidEl;
+
+    const fine = window.matchMedia(FINE_HOVER);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let session = false;
+    let lastX = 0;
+    let lastY = 0;
+    let lastRow: HTMLElement | null = null;
+
+    function hide() {
+      session = false;
+      lastRow = null;
+      fluid.classList.remove('is-on', 'is-move');
+    }
+
+    function rowAt(x: number, y: number) {
+      for (const node of document.elementsFromPoint(x, y)) {
+        const row = node.closest('.lab-row');
+        if (row instanceof HTMLElement && list.contains(row)) return row;
+      }
+      return null;
+    }
+
+    function place(row: HTMLElement, slide: boolean) {
+      const listBox = list.getBoundingClientRect();
+      const rowBox = row.getBoundingClientRect();
+      fluid.style.width = `${rowBox.width}px`;
+      fluid.style.height = `${rowBox.height}px`;
+      fluid.style.borderRadius = getComputedStyle(row).borderRadius;
+      fluid.style.transform = `translateY(${rowBox.top - listBox.top}px)`;
+      if (slide && !reduce.matches) fluid.classList.add('is-move');
+      else fluid.classList.remove('is-move');
+      fluid.classList.add('is-on');
+      session = true;
+      lastRow = row;
+    }
+
+    function onPointer(event: PointerEvent) {
+      if (!fine.matches) return;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      const row = rowAt(lastX, lastY);
+      if (!row) {
+        if (session) hide();
+        return;
+      }
+      if (row === lastRow) return;
+      place(row, session);
+    }
+
+    function onScroll() {
+      if (!fine.matches || !session) return;
+      const row = rowAt(lastX, lastY);
+      if (!row) {
+        hide();
+        return;
+      }
+      place(row, row !== lastRow && !reduce.matches);
+    }
+
+    hide();
+    list.addEventListener('pointerenter', onPointer);
+    list.addEventListener('pointermove', onPointer);
+    list.addEventListener('pointerleave', hide);
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    fine.addEventListener('change', hide);
+    return () => {
+      hide();
+      list.removeEventListener('pointerenter', onPointer);
+      list.removeEventListener('pointermove', onPointer);
+      list.removeEventListener('pointerleave', hide);
+      window.removeEventListener('scroll', onScroll, true);
+      fine.removeEventListener('change', hide);
+    };
+  }, [listRef, fluidRef, resetKey]);
+}
 
 function HitTitle({
   item,
@@ -210,6 +299,8 @@ export function LabExplorer() {
   const [fading, setFading] = useState(false);
   const [ready, setReady] = useState(false);
   const fadeRef = useRef<number | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const fluidRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.dataset.labView = readLabView();
@@ -227,12 +318,20 @@ export function LabExplorer() {
     (item) => filter === 'all' || item.filter === filter,
   );
 
+  useLabFluidHover(listRef, fluidRef, `${view}:${filter}:${items.map((item) => item.id).join(',')}`);
+
+  function hideFluid() {
+    fluidRef.current?.classList.remove('is-on', 'is-move');
+  }
+
   function onView(next: LabView) {
+    hideFluid();
     writeLabView(next);
   }
 
   function onFilter(next: LabFilter) {
     if (next === filter) return;
+    hideFluid();
     setFading(true);
     if (fadeRef.current !== null) window.clearTimeout(fadeRef.current);
     fadeRef.current = window.setTimeout(() => {
@@ -394,10 +493,15 @@ export function LabExplorer() {
               <BlueprintNote className="mb-3 block">
                 :hover → bg #232323 · :active → scale(0.97) · :focus-visible → outline on row (::after)
               </BlueprintNote>
-              <div className="lab-list">
+              <div className="lab-list" ref={listRef}>
                 {items.map((item) => (
                   <LabRow key={item.id} item={item} />
                 ))}
+                <div
+                  ref={fluidRef}
+                  className="lab-fluid"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>

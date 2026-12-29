@@ -25,6 +25,7 @@ import {
   IZKITO_YEAR,
 } from '../src/lib/izkito.ts';
 import { getWork, WORK, WORK_SLUGS } from '../src/lib/work.ts';
+import { imageStagger, isBelowFirstScreen } from '../src/lib/scroll-reveal.ts';
 import {
   buildCsp,
   CANONICAL_HOST,
@@ -571,7 +572,7 @@ const pkg = JSON.parse(
   engines?: { node?: string };
   dependencies?: Record<string, string>;
 };
-assert.equal(pkg.version, '0.8.0');
+assert.equal(pkg.version, '0.9.0');
 assert.equal(pkg.engines?.node, '22.x');
 assert.equal(pkg.dependencies?.['@calcom/embed-react'], undefined);
 
@@ -807,5 +808,66 @@ assert.equal(llms.includes(es.meta.drawingsTitle), true);
 const jsonLdUi = readFileSync(new URL('../src/components/JsonLd.tsx', import.meta.url), 'utf8');
 assert.equal(jsonLdUi.includes('nonce={nonce}'), true);
 assert.equal(jsonLdUi.includes("headers()).get('x-nonce')"), true);
+
+assert.equal(imageStagger(0), 0);
+assert.equal(imageStagger(1), 40);
+assert.equal(imageStagger(2), 80);
+assert.equal(imageStagger(3), 120);
+assert.equal(imageStagger(4), 120);
+assert.equal(isBelowFirstScreen(800, 800), true);
+assert.equal(isBelowFirstScreen(799, 800), false);
+assert.equal(isBelowFirstScreen(0, 800), false);
+assert.equal(pkg.dependencies?.motion, undefined);
+assert.equal(pkg.dependencies?.['framer-motion'], undefined);
+assert.equal(pkg.dependencies?.['lucide-react'] !== undefined, true);
+
+const copyEmail = readFileSync(
+  new URL('../src/components/home/CopyEmail.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(copyEmail.includes('Check'), true);
+assert.equal(copyEmail.includes('copy-icons'), true);
+assert.equal(copyEmail.includes('clearTimeout'), true);
+assert.equal(copyEmail.includes('2000'), true);
+assert.equal(css.includes('.copy-icons'), true);
+assert.equal(css.includes('.lab-fluid'), true);
+assert.equal(css.includes('translateY(6px)'), true);
+assert.equal(css.includes("data-draw='pending'"), true);
+assert.equal(
+  /a\.lab-row:hover,\s*\.lab-row--ext:hover \{\s*background-color: #232323/.test(css),
+  false,
+);
+assert.equal(labExplorer.includes('lab-fluid'), true);
+assert.equal(labExplorer.includes('aria-hidden="true"'), true);
+const listBlock = labExplorer.slice(labExplorer.indexOf('className="lab-list"'));
+assert.equal(
+  listBlock.indexOf('{items.map') < listBlock.indexOf('className="lab-fluid"'),
+  true,
+);
+assert.equal(css.includes('.lab-row:first-child'), true);
+const scrollRevealSrc = readFileSync(
+  new URL('../src/lib/scroll-reveal.ts', import.meta.url),
+  'utf8',
+);
+assert.equal(
+  scrollRevealSrc.includes("el.closest('a, button, article.work-card')"),
+  true,
+);
+assert.equal(mediaSlot.includes('registerReveal'), true);
+assert.equal(mediaSlot.includes("'use client'"), true);
+const bpDim = readFileSync(
+  new URL('../src/components/BlueprintDimension.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(bpDim.includes('registerReveal'), true);
+assert.equal(bpDim.includes("kind: 'guide'"), true);
+assert.equal(bpDim.includes('bp-dimension-segment--start'), true);
+const drawingsGallery = readFileSync(
+  new URL('../src/components/lab/DrawingsGallery.tsx', import.meta.url),
+  'utf8',
+);
+assert.equal(drawingsGallery.includes('registerReveal'), true);
+assert.equal(drawingsGallery.includes("kind: 'image'"), true);
+assert.equal(drawingsGallery.includes('.lb-img'), true);
 
 console.log('design-tokens check ok');
