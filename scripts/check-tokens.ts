@@ -341,6 +341,8 @@ assert.equal(mediaSlot.includes('<picture'), true);
 assert.equal(mediaSlot.includes('(max-width: 639px)'), true);
 assert.equal(mediaSlot.includes("display: 'block'"), true);
 assert.equal(mediaSlot.includes("marginTop: '8px'"), true);
+assert.equal(mediaSlot.includes("sizes = '(min-width: 1024px) 50vw, 100vw'"), true);
+assert.equal(mediaSlot.includes('sizes={sizes}'), true);
 
 const selectedWork = readFileSync(
   new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
@@ -352,6 +354,12 @@ assert.equal(selectedWork.includes('#EDEDED'), true);
 assert.equal(selectedWork.includes("variant === 'index'"), true);
 assert.equal(selectedWork.includes('bitacorizky-screenshot.png'), true);
 assert.equal(selectedWork.includes('mobileSrc'), true);
+assert.equal(
+  selectedWork.includes(
+    '(min-width: 1280px) 712px, (min-width: 1024px) 66vw, 100vw',
+  ),
+  true,
+);
 
 const caseStudy = readFileSync(
   new URL('../src/components/work/CaseStudy.tsx', import.meta.url),
@@ -366,6 +374,10 @@ assert.equal(caseStudy.includes('col 1–4 · aspect: 16/9'), true);
 assert.equal(caseStudy.includes('hidden lg:block'), true);
 assert.equal(caseStudy.includes('kinecta.izky'), false);
 assert.equal(caseStudy.includes('project.hero?.src'), true);
+assert.equal(
+  caseStudy.includes('(min-width: 1280px) 1080px, 100vw'),
+  true,
+);
 assert.equal(caseStudy.includes('kinecta-patient-mobile.png'), true);
 
 const labExplorer = readFileSync(
@@ -505,6 +517,22 @@ assert.equal(izkitoCase.includes('media-slot--empty'), false);
 assert.equal(izkitoCase.toLowerCase().includes('oled'), false);
 assert.equal(izkitoCase.includes('17420'), false);
 assert.equal(izkitoCase.includes('127.0.0.1'), false);
+assert.equal(
+  izkitoCase.includes('(min-width: 1280px) 1080px, 100vw'),
+  true,
+);
+assert.equal(
+  izkitoCase.includes(
+    '(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw',
+  ),
+  true,
+);
+assert.equal(
+  izkitoCase.includes(
+    '(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw',
+  ),
+  true,
+);
 
 assert.equal(en.meta.izkitoTitle, 'Izkito');
 assert.equal(es.meta.izkitoTitle, 'Izkito');

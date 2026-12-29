@@ -61,40 +61,54 @@ function LetterNote({ project }: { project: WorkProject }) {
   );
 }
 
+const SIZES_FEATURED =
+  '(min-width: 1280px) 712px, (min-width: 1024px) 66vw, 100vw';
+const SIZES_COLS_5 =
+  '(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw';
+const SIZES_COLS_6 =
+  '(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw';
+const SIZES_COLS_7 =
+  '(min-width: 1280px) 700px, (min-width: 1024px) 54vw, 100vw';
+
 const SECONDARY_LAYOUT: Record<
   string,
-  { className: string; ratio: string; note: string }
+  { className: string; ratio: string; note: string; sizes: string }
 > = {
   calculizky: {
     className: 'col-span-4 lg:col-span-5',
     ratio: '4 / 5',
     note: 'col 1–5 · aspect: 4/5 · bg: #232323',
+    sizes: SIZES_COLS_5,
   },
   bitacorizky: {
     className: 'col-span-4 lg:col-span-6 lg:col-start-7 lg:mt-24',
     ratio: '16 / 10',
     note: 'empty col 6 · col 7–12 · aspect: 16/10 · margin-top: 96px',
+    sizes: SIZES_COLS_6,
   },
 };
 
 const INDEX_OTHER_LAYOUT: Record<
   string,
-  { className: string; ratio: string; note: string }
+  { className: string; ratio: string; note: string; sizes: string }
 > = {
   dividizky: {
     className: 'col-span-4 lg:col-span-6',
     ratio: '16 / 10',
     note: 'col 1–6 · aspect: 16/10 · bg: #232323',
+    sizes: SIZES_COLS_6,
   },
   'fondo-agencia': {
     className: 'col-span-4 lg:col-span-5 lg:col-start-8 lg:mt-[88px]',
     ratio: '4 / 3',
     note: 'empty col 7 · col 8–12 · aspect: 4/3 · margin-top: 88px',
+    sizes: SIZES_COLS_5,
   },
   fulbito: {
     className: 'col-span-4 lg:col-span-7 lg:col-start-2 lg:mt-16',
     ratio: '16 / 10',
     note: 'col 2–8 · aspect: 16/10 · bg: #232323 · margin-top: 64px',
+    sizes: SIZES_COLS_7,
   },
 };
 
@@ -216,6 +230,7 @@ export function SelectedWork({
             noteClassName="hidden lg:block"
             src={featured.image?.src}
             mobileSrc={featured.image?.mobileSrc}
+            sizes={SIZES_FEATURED}
             alt={t(`${featured.i18nKey}.name`)}
           />
           <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
@@ -236,6 +251,7 @@ export function SelectedWork({
             className: 'col-span-4 lg:col-span-6',
             ratio: '16 / 10',
             note: '16:10 · bg: #232323',
+            sizes: SIZES_COLS_6,
           };
           return (
             <article key={project.slug} className={cn('work-card', layout.className)}>
@@ -246,6 +262,7 @@ export function SelectedWork({
                 noteClassName="hidden lg:block"
                 src={project.image?.src}
                 mobileSrc={project.image?.mobileSrc}
+                sizes={layout.sizes}
                 caption={
                   project.slug === 'bitacorizky'
                     ? 'bitacorizky-screenshot.png'
@@ -266,6 +283,7 @@ export function SelectedWork({
               className: 'col-span-4 lg:col-span-6',
               ratio: '16 / 10',
               note: 'bg: #232323',
+              sizes: SIZES_COLS_6,
             };
             return (
               <article key={project.slug} className={cn('work-card', layout.className)}>
@@ -276,6 +294,7 @@ export function SelectedWork({
                   noteClassName="hidden lg:block"
                   src={project.image?.src}
                   mobileSrc={project.image?.mobileSrc}
+                  sizes={layout.sizes}
                   alt={t(`${project.i18nKey}.name`)}
                 />
                 <CopyBlock project={project} />
