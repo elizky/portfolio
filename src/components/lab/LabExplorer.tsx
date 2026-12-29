@@ -213,7 +213,7 @@ export function LabExplorer() {
               type="button"
               className="lab-toggle"
               data-view="gallery"
-              aria-pressed={view === 'gallery'}
+              aria-pressed={ready ? view === 'gallery' : undefined}
               onClick={() => onView('gallery')}
             >
               {t('viewGallery')}
@@ -222,7 +222,7 @@ export function LabExplorer() {
               type="button"
               className="lab-toggle"
               data-view="list"
-              aria-pressed={view === 'list'}
+              aria-pressed={ready ? view === 'list' : undefined}
               onClick={() => onView('list')}
             >
               {t('viewList')}

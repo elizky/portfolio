@@ -38,6 +38,7 @@ export const LAB_ITEMS: readonly LabItem[] = [
     filter: 'izkito',
     type: 'hardware',
     year: 2026,
+    href: '/lab/izkito',
     links: [],
   },
   {
