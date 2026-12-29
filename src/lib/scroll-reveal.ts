@@ -80,7 +80,7 @@ export function registerReveal(
   },
 ) {
   const rec: Rec = { el, ...options };
-  const focusRoot = el.closest('a, button') ?? el;
+  const focusRoot = el.closest('a, button, article.work-card') ?? el;
 
   const onFocus = () => finish(rec, null);
 

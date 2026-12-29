@@ -839,6 +839,20 @@ assert.equal(
 );
 assert.equal(labExplorer.includes('lab-fluid'), true);
 assert.equal(labExplorer.includes('aria-hidden="true"'), true);
+const listBlock = labExplorer.slice(labExplorer.indexOf('className="lab-list"'));
+assert.equal(
+  listBlock.indexOf('{items.map') < listBlock.indexOf('className="lab-fluid"'),
+  true,
+);
+assert.equal(css.includes('.lab-row:first-child'), true);
+const scrollRevealSrc = readFileSync(
+  new URL('../src/lib/scroll-reveal.ts', import.meta.url),
+  'utf8',
+);
+assert.equal(
+  scrollRevealSrc.includes("el.closest('a, button, article.work-card')"),
+  true,
+);
 assert.equal(mediaSlot.includes('registerReveal'), true);
 assert.equal(mediaSlot.includes("'use client'"), true);
 const bpDim = readFileSync(

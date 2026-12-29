@@ -494,14 +494,14 @@ export function LabExplorer() {
                 :hover → bg #232323 · :active → scale(0.97) · :focus-visible → outline on row (::after)
               </BlueprintNote>
               <div className="lab-list" ref={listRef}>
+                {items.map((item) => (
+                  <LabRow key={item.id} item={item} />
+                ))}
                 <div
                   ref={fluidRef}
                   className="lab-fluid"
                   aria-hidden="true"
                 />
-                {items.map((item) => (
-                  <LabRow key={item.id} item={item} />
-                ))}
               </div>
             </div>
           </div>
