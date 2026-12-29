@@ -2,7 +2,7 @@ export const IZKITO_HREF = '/lab/izkito';
 export const IZKITO_YEAR = '2026';
 export const IZKITO_ACCENT = '#00D4FF';
 export const IZKITO_STACK =
-  'C · ESP-IDF · FreeRTOS · LVGL 9 · Python · HTML · CSS · JavaScript · Canvas · Open-Meteo · dolarapi.com';
+  'C · ESP-IDF · FreeRTOS · LVGL 9 · ESP-SR WakeNet · Python · whisper.cpp · HTML · CSS · JavaScript · Canvas · Open-Meteo · dolarapi.com';
 export const IZKITO_HARDWARE = 'Waveshare ESP32-S3-Touch-LCD-1.83';
 
 export type IzkitoImage = {
