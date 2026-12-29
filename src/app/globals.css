@@ -429,7 +429,8 @@ a.cta-dash:active {
   cursor: pointer;
 }
 
-.lab-toggle[aria-pressed='true'] {
+html:not([data-lab-view='list']) .lab-toggle[data-view='gallery'],
+html[data-lab-view='list'] .lab-toggle[data-view='list'] {
   background: #232323;
   color: #ededed;
 }
@@ -842,7 +843,7 @@ html[data-lab-view='list'] .lab-view-list {
     border-color 150ms ease-out;
 }
 
-.lab-toggle {
+.lab-view-switch.is-ready .lab-toggle {
   transition:
     color 150ms ease-out,
     background-color 150ms ease-out,

@@ -118,10 +118,13 @@ export function LabExplorer() {
   );
   const [filter, setFilter] = useState<LabFilter>('all');
   const [fading, setFading] = useState(false);
+  const [ready, setReady] = useState(false);
   const fadeRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.labView = readLabView();
+    const id = window.setTimeout(() => setReady(true), 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -202,13 +205,14 @@ export function LabExplorer() {
         <div className="flex flex-col gap-2 md:items-end">
           <Bp d="display: flex · justify-between · items-center" />
           <div
-            className="lab-view-switch"
+            className={cn('lab-view-switch', ready && 'is-ready')}
             role="group"
             aria-label={t('viewLabel')}
           >
             <button
               type="button"
               className="lab-toggle"
+              data-view="gallery"
               aria-pressed={view === 'gallery'}
               onClick={() => onView('gallery')}
             >
@@ -217,6 +221,7 @@ export function LabExplorer() {
             <button
               type="button"
               className="lab-toggle"
+              data-view="list"
               aria-pressed={view === 'list'}
               onClick={() => onView('list')}
             >
