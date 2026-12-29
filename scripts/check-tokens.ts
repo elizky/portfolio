@@ -572,7 +572,7 @@ const pkg = JSON.parse(
   engines?: { node?: string };
   dependencies?: Record<string, string>;
 };
-assert.equal(pkg.version, '0.9.0');
+assert.equal(pkg.version, '0.9.1');
 assert.equal(pkg.engines?.node, '22.x');
 assert.equal(pkg.dependencies?.['@calcom/embed-react'], undefined);
 
