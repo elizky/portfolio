@@ -138,7 +138,7 @@ export function IzkitoCase() {
           ratio={ratio(IZKITO_IMAGES.cover)}
           src={IZKITO_IMAGES.cover.src}
           alt={tCase('coverAlt')}
-          caption={tCase('coverCaption')}
+          legend={tCase('coverCaption')}
           fit="contain"
           sizes="100vw"
           priority
@@ -196,7 +196,7 @@ export function IzkitoCase() {
           ratio={ratio(IZKITO_IMAGES.architecture)}
           src={IZKITO_IMAGES.architecture.src}
           alt={tCase('architectureAlt')}
-          caption={tCase('architectureCaption')}
+          legend={tCase('architectureCaption')}
           fit="contain"
           sizes="100vw"
         />
@@ -232,7 +232,7 @@ export function IzkitoCase() {
           noteClassName="hidden lg:block"
           src={IZKITO_IMAGES.processV1.src}
           alt={tCase('processV1Alt')}
-          caption={tCase('processV1Caption')}
+          legend={tCase('processV1Caption')}
           fit="contain"
         />
         <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
@@ -246,7 +246,7 @@ export function IzkitoCase() {
           noteClassName="hidden lg:block"
           src={IZKITO_IMAGES.processV2.src}
           alt={tCase('processV2Alt')}
-          caption={tCase('processV2Caption')}
+          legend={tCase('processV2Caption')}
           fit="contain"
         />
       </div>
@@ -277,7 +277,7 @@ export function IzkitoCase() {
           noteClassName="hidden lg:block"
           src={IZKITO_IMAGES.editor.src}
           alt={tCase('galleryEditorAlt')}
-          caption={tCase('galleryEditorCaption')}
+          legend={tCase('galleryEditorCaption')}
           fit="contain"
         />
         <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
@@ -291,7 +291,7 @@ export function IzkitoCase() {
           noteClassName="hidden lg:block"
           src={IZKITO_IMAGES.shapes.src}
           alt={tCase('galleryShapesAlt')}
-          caption={tCase('galleryShapesCaption')}
+          legend={tCase('galleryShapesCaption')}
           fit="contain"
         />
         <MediaSlot
@@ -302,7 +302,7 @@ export function IzkitoCase() {
           noteClassName="hidden lg:block"
           src={IZKITO_IMAGES.panel.src}
           alt={tCase('galleryPanelAlt')}
-          caption={tCase('galleryPanelCaption')}
+          legend={tCase('galleryPanelCaption')}
           fit="contain"
           sizes="100vw"
         />
