@@ -140,7 +140,7 @@ export function IzkitoCase() {
           alt={tCase('coverAlt')}
           legend={tCase('coverCaption')}
           fit="contain"
-          sizes="100vw"
+          sizes="(min-width: 1280px) 1080px, 100vw"
           priority
         />
         <Bp
@@ -198,7 +198,7 @@ export function IzkitoCase() {
           alt={tCase('architectureAlt')}
           legend={tCase('architectureCaption')}
           fit="contain"
-          sizes="100vw"
+          sizes="(min-width: 1280px) 1080px, 100vw"
         />
         <Bp
           from="lg"
@@ -234,6 +234,7 @@ export function IzkitoCase() {
           alt={tCase('processV1Alt')}
           legend={tCase('processV1Caption')}
           fit="contain"
+          sizes="(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw"
         />
         <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
           empty · 7
@@ -248,6 +249,7 @@ export function IzkitoCase() {
           alt={tCase('processV2Alt')}
           legend={tCase('processV2Caption')}
           fit="contain"
+          sizes="(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw"
         />
       </div>
 
@@ -279,6 +281,7 @@ export function IzkitoCase() {
           alt={tCase('galleryEditorAlt')}
           legend={tCase('galleryEditorCaption')}
           fit="contain"
+          sizes="(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw"
         />
         <BlueprintNote className="bp-note-empty col-span-1 hidden lg:block whitespace-nowrap">
           empty · 7
@@ -293,6 +296,7 @@ export function IzkitoCase() {
           alt={tCase('galleryShapesAlt')}
           legend={tCase('galleryShapesCaption')}
           fit="contain"
+          sizes="(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw"
         />
         <MediaSlot
           label={tCase('galleryPanelAlt')}
@@ -304,7 +308,7 @@ export function IzkitoCase() {
           alt={tCase('galleryPanelAlt')}
           legend={tCase('galleryPanelCaption')}
           fit="contain"
-          sizes="100vw"
+          sizes="(min-width: 1280px) 1080px, 100vw"
         />
       </div>
 
