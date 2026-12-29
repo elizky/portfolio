@@ -13,6 +13,7 @@ export function MediaSlot({
   mobileSrc,
   alt = '',
   fit = 'cover',
+  sizes = '(min-width: 1024px) 50vw, 100vw',
 }: {
   label: string;
   className?: string;
@@ -24,6 +25,7 @@ export function MediaSlot({
   mobileSrc?: string;
   alt?: string;
   fit?: 'cover' | 'contain';
+  sizes?: string;
 }) {
   const imgClass =
     fit === 'contain'
@@ -65,7 +67,7 @@ export function MediaSlot({
                 src={src}
                 alt={alt || label}
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes={sizes}
                 className={imgClass}
               />
             </span>

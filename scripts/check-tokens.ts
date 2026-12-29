@@ -302,6 +302,8 @@ assert.equal(mediaSlot.includes('<picture'), true);
 assert.equal(mediaSlot.includes('(max-width: 639px)'), true);
 assert.equal(mediaSlot.includes("display: 'block'"), true);
 assert.equal(mediaSlot.includes("marginTop: '8px'"), true);
+assert.equal(mediaSlot.includes("sizes = '(min-width: 1024px) 50vw, 100vw'"), true);
+assert.equal(mediaSlot.includes('sizes={sizes}'), true);
 
 const selectedWork = readFileSync(
   new URL('../src/components/home/SelectedWork.tsx', import.meta.url),
@@ -313,6 +315,12 @@ assert.equal(selectedWork.includes('#EDEDED'), true);
 assert.equal(selectedWork.includes("variant === 'index'"), true);
 assert.equal(selectedWork.includes('bitacorizky-screenshot.png'), true);
 assert.equal(selectedWork.includes('mobileSrc'), true);
+assert.equal(
+  selectedWork.includes(
+    '(min-width: 1280px) 712px, (min-width: 1024px) 66vw, 100vw',
+  ),
+  true,
+);
 
 const caseStudy = readFileSync(
   new URL('../src/components/work/CaseStudy.tsx', import.meta.url),
@@ -327,6 +335,10 @@ assert.equal(caseStudy.includes('col 1–4 · aspect: 16/9'), true);
 assert.equal(caseStudy.includes('hidden lg:block'), true);
 assert.equal(caseStudy.includes('kinecta.izky'), false);
 assert.equal(caseStudy.includes('project.hero?.src'), true);
+assert.equal(
+  caseStudy.includes('(min-width: 1280px) 1080px, 100vw'),
+  true,
+);
 assert.equal(caseStudy.includes('kinecta-patient-mobile.png'), true);
 
 const labExplorer = readFileSync(
@@ -418,6 +430,6 @@ assert.equal(sitemap.includes('/lab/design-system'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.5.5');
+assert.equal(pkg.version, '0.5.6');
 
 console.log('design-tokens check ok');

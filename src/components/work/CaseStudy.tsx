@@ -97,6 +97,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           className="col-span-4 lg:col-span-12"
           ratio="16 / 9"
           src={project.hero?.src ?? project.image?.src}
+          sizes="(min-width: 1280px) 1080px, 100vw"
           alt={t(`${project.i18nKey}.name`)}
         />
         <Bp
@@ -150,6 +151,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           caption={
             project.gallery ? 'kinecta-patient-mobile.png' : undefined
           }
+          sizes="(min-width: 1280px) 528px, (min-width: 1024px) 50vw, 100vw"
           alt={
             tCase.has('galleryPatientAlt')
               ? tCase('galleryPatientAlt')
@@ -170,6 +172,7 @@ export function CaseStudy({ project }: { project: WorkProject }) {
           }
           noteClassName="hidden lg:block"
           src={project.gallery?.plan.src}
+          sizes="(min-width: 1280px) 436px, (min-width: 1024px) 38vw, 100vw"
           alt={
             tCase.has('galleryPlanAlt')
               ? tCase('galleryPlanAlt')
