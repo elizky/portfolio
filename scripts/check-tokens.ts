@@ -482,7 +482,7 @@ assert.equal(sitemap.includes('${SITE_ORIGIN}/lab/izkito'), true);
 const pkg = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
 ) as { version: string };
-assert.equal(pkg.version, '0.6.0');
+assert.equal(pkg.version, '0.6.1');
 
 assert.equal(IZKITO_YEAR, '2026');
 assert.equal(IZKITO_HARDWARE, 'Waveshare ESP32-S3-Touch-LCD-1.83');
